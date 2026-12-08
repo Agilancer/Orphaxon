@@ -1,0 +1,8 @@
+# Godot
+.godot/
+*.translation
+export_credentials.cfg
+*.tmp
+
+# builds made outside the published folder
+build/
