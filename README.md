@@ -1,66 +1,50 @@
 # Orphaxon
 
-A 3D side-scrolling action platformer of exploration, made in Godot 4.7. A salvage diver comes down alone inside a dead machine-moon whose nerves still fire, and finds a way deeper by what he picks up on the way.
+A 3D side-scrolling action platformer, made in Godot 4.7. This build is its **test area**: the hero in a long white hallway that opens into a large white room with platforms and metal spheres to shoot.
 
 Play it in a browser, on a desktop or a phone: https://agilancer.github.io/Orphaxon/
-
-This is the first build: eight rooms, three kinds of creature, three abilities and one keeper.
-
-## Run
-
-Open the folder in Godot 4.7 and press Play, or:
-
-```
-godot --path .
-```
 
 ## Controls
 
 | | Keys | Gamepad | Touch |
 |---|---|---|---|
-| Move, aim | WASD or arrows | stick or d-pad | left thumb: a stick appears where it lands |
+| Move | A D or left/right | stick or d-pad | left thumb: a stick appears where it lands |
+| Aim up | W or up (with a direction: 45° up) | up | push the stick up |
+| Duck | S or down, standing still | down | pull the stick down |
+| Aim down | S or down in the air; with a direction, 45° down | down | pull the stick down |
 | Jump | Space (or K, Z) | A | JUMP |
 | Shoot | J or X | X or RB | SHOOT |
-| Dash (once found) | L, Shift or C | B or LB | DASH |
-| Pause | Esc or P | Start | the small button under the energy bar |
 
-Hold jump longer to jump higher. Hold up to aim up, up and a direction to aim between them; in the air, down aims down. On the ground, down crouches.
+Hold jump longer to jump higher. A jump made while moving is a somersault; firing or aiming opens it out.
 
-## What is in it
+## The hero
 
-- **The diver.** Runs, jumps, crouches, aims eight ways and fires. He finds the **Breaker Coil** (hold shoot to charge; a charged bolt shatters cracked stone), the **Vault Jets** (a second jump in the air) and the **Surge Drive** (a dash).
-- **Rooms.** The Landing, Conduit Run, Marrow Well, Breaker Vault, Cracked Gallery, Jet Shrine, a Haven to save in, and the Ganglion Chamber. The map in the corner fills in as he goes. What he can reach depends on what he carries: the gallery's wall needs the coil, the top of the well needs the jets.
-- **Creatures.** Crawlers that walk their floor, drifters that come at him, spitters rooted where they grew, and the Ganglion, which keeps the chamber at the top of the well.
-- **Saving.** Standing on a Haven's pedestal keeps the run and restores his energy. Dying wakes him at the last Haven.
+`assets/hero/source/armored_warrior.glb` is the model as it was made. `assets/hero/hero.glb` is what the game loads: the same model with the right hand's rig removed and a new set of animations.
 
-## How it is made
+- **The rig.** The model's right forearm is an arm cannon, but its automatic rig gave it a hand and twenty finger bones inside the cannon, which bent it. Those 21 bones are gone and everything they moved belongs to the forearm, so the cannon is one rigid piece.
+- **The animations.** The stock clips are replaced by twelve made for a side-on game, after the way the heroes of Super Metroid and Metroid Fusion move: a stance with the cannon held level and the off hand steadying it, a long-striding run with the cannon kept steady, a knee-tuck jump, a tight forward somersault, a kneel, five aims (ahead, 45° up, straight up, 45° down, straight down) and a recoil on each shot.
+- **How they combine.** Two clips play at once: one for the hips and legs (`stand`, `run`, `jump`, `fall`, `land`, `duck`) and one for the chest, head and arms (`aim_fwd`, `aim_dup`, `aim_up`, `aim_ddown`, `aim_down`), so he can run, jump or kneel while aiming any way. `spin` takes the whole body.
 
-Play is in the plane z = 0 of a 3D scene, seen by a long-lensed camera from the side. Everything is built in code from simple solids, so the project has no model, texture or audio files yet.
+`tools/blender/hero_anims.py` does all of it by code, run through Blender MCP: `from_source()` imports the source model, removes the hand rig, poses and keys every clip, and exports `hero.glb`. To change a pose, edit it there and run that again.
 
-- `levels/*.txt` are the rooms: a short header (name, place on the map, where each door leads), then rows of characters, one a metre tile. `scripts/level.gd` lists what each character means, and turns a map into one mesh, a few collision boxes, doors, hazards and inhabitants.
-- `scripts/player.gd` is the diver's movement and weapon, `scripts/hero_model.gd` his body and how it moves.
-- `scripts/enemy.gd` is every creature, `scripts/shot.gd` every bolt, `scripts/pickup.gd` everything he can take.
-- `scripts/game.gd` owns the run, the passage between rooms, the camera and saving. `scripts/hud.gd` is the interface, `scripts/touch.gd` the touch controls.
-- `scripts/sfx.gd` makes every sound and the music by arithmetic at start-up.
-- `shaders/block.gdshader` rules the stone into blocks and lights its nerves, `shaders/backdrop.gdshader` is the hollow behind the rooms.
+## The test area
 
-It uses the Compatibility renderer everywhere, so a desktop, a browser and a phone show the same picture. A room is about a hundred things to draw and ten thousand triangles.
+`levels/test_area.txt` is the map: rows of characters, one a metre tile (`#` wall, `=` platform, `.` open, `P` where he starts, `O` a sphere). `scripts/level.gd` turns it into one mesh, a few collision boxes and the spheres.
 
-## Adding a room
+- `scripts/player.gd`: movement, aiming and firing. `scripts/hero.gd`: the model and how its clips are blended.
+- `scripts/shot.gd`: a bolt. `scripts/sphere.gd`: a sphere, knocked by a bolt and swinging back to where it hangs.
+- `scripts/touch.gd`: the touch controls. `scripts/game.gd`: the room's light, the camera, and putting it together.
 
-Write `levels/<id>.txt` (copy one that exists), give it a `cell:` on the map that no other room covers (a screen of the map is 24 by 14 tiles), and link a door to it from a neighbour with `door N: <id> <its door>` in both files. A door is a digit in the left or right edge column at the foot of an opening three tiles tall.
+It uses the Compatibility renderer everywhere, so a desktop, a browser and a phone show the same picture.
 
-A step he must jump up to cannot be straight overhead: he needs open air beside it to rise past its edge. A plain jump clears four tiles, a jump with the jets about seven.
-
-## Testing
-
-`tools/play_test.gd` plays the game and checks what it sees: running, jumping, firing, a door, every room, each ability where it matters, saving, the keeper, dying and waking. It also photographs every room.
+## Run and test
 
 ```
-godot --path . --script res://tools/play_test.gd -- --mute --out=<dir>
+godot --path .
+godot --path . --script res://tools/demo_test.gd -- --out=<dir>
 ```
 
-Add `--touch --w=1600 --h=720` to run it at a phone's shape with the touch controls showing.
+The test plays the area and checks what it sees (running, both jumps, ducking, the five aims, firing, knocking a sphere, standing on a platform), photographing each. Add `--touch --w=1600 --h=720` for a phone's shape with the touch controls showing.
 
 ## The browser build
 

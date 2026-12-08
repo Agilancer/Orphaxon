@@ -1,38 +1,23 @@
-## A bolt in flight: the diver's (plain or charged) or something hostile's. It flies straight, stops at stone, and
-## strikes what it meets. Tiles and distances are asked directly; nothing here is a physics body.
+## A bolt from the arm cannon. It flies straight, stops at a wall, and knocks a sphere it meets.
 class_name Shot
 extends Node3D
 
+const COL := Color(0.45, 1.0, 0.5)
+
 var level: Level
 var vel := Vector2.ZERO
-var dmg := 1.0
-var hostile := false
-var big := false
-var life := 0.85
-var radius := 0.16
+var life := 0.9
+var radius := 0.2
 
 
-static func fire(lv: Level, at: Vector3, dir: Vector2, speed: float, damage: float, is_hostile: bool, is_big: bool) -> Shot:
+static func fire(lv: Level, at: Vector3, dir: Vector2, speed: float) -> Shot:
 	var s := Shot.new()
 	s.level = lv
 	s.vel = dir.normalized() * speed
-	s.dmg = damage
-	s.hostile = is_hostile
-	s.big = is_big
 	s.position = Vector3(at.x, at.y, 0.0)
-	if is_hostile:
-		s.radius = 0.24
-		s.life = 4.0
-		Art.part(s, Art.sphere(0.24, 10), Art.glow("shot_foe", Art.VIOLET, 2.6))
-		Art.part(s, Art.sphere(0.13, 8), Art.glow("shot_foe_core", Color(1, 0.85, 1), 3.0))
-	elif is_big:
-		s.radius = 0.4
-		s.life = 1.1
-		Art.part(s, Art.sphere(0.4, 12), Art.glow("shot_big", Art.AMBER, 2.6))
-		Art.part(s, Art.sphere(0.22, 8), Art.glow("shot_core", Color(1, 0.97, 0.85), 3.2))
-	else:
-		var m := Art.part(s, Art.capsule(0.09, 0.62), Art.glow("shot", Art.AMBER, 2.8), Vector3.ZERO, Vector3(0, 0, 90))
-		m.get_parent().rotation.z = dir.angle()
+	s.rotation.z = dir.angle()
+	Art.part(s, Art.capsule(0.11, 0.8), Art.glow("shot", COL, 1.25), Vector3.ZERO, Vector3(0, 0, 90))
+	Art.part(s, Art.capsule(0.055, 0.6), Art.glow("shot_core", Color(0.9, 1.0, 0.9), 1.6), Vector3.ZERO, Vector3(0, 0, 90))
 	lv.add_child(s)
 	return s
 
@@ -47,25 +32,15 @@ func _physics_process(delta: float) -> void:
 	for i in steps:
 		position += step
 		if level.solid_at(position):
-			if not hostile:
-				level.shot_struck(position, big)
 			_pop()
 			return
-		if hostile:
-			var p: Player = Game.inst.player
-			if p and not p.dead and position.distance_to(p.middle()) < radius + 0.42:
-				p.hurt(dmg, position.x - signf(vel.x) * 0.5)
+		for s in level.spheres:
+			if position.distance_to(s.centre()) < radius + s.radius:
+				s.hit(vel.normalized())
 				_pop()
 				return
-		else:
-			for e in level.enemies:
-				if is_instance_valid(e) and e.alive and position.distance_to(e.centre()) < radius + e.radius:
-					e.hit(dmg, position)
-					_pop()
-					return
 
 
 func _pop() -> void:
-	var col := Art.VIOLET if hostile else Art.AMBER
-	Art.burst(level, position + Vector3(0, 0, 0.5), col, 12 if big else 5, 7.0 if big else 4.0, 0.12 if big else 0.07, 0.4 if big else 0.25)
+	Art.burst(level, position + Vector3(0, 0, 0.5), COL, 6, 4.5, 0.07, 0.25)
 	queue_free()
