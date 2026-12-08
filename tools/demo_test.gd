@@ -1,5 +1,6 @@
 ## Windowed: plays the test area and checks what it sees, photographing each thing he does: standing, running, the
-## straight jump, the somersault, ducking, the five aims, firing, and knocking a sphere.
+## straight jump, the somersault, ducking, the five aims, firing, the run through the tunnel of caves, and knocking
+## a sphere.
 ## godot --path . --script res://tools/demo_test.gd -- --out=<dir> [--touch] [--w=1600 --h=720]
 extends SceneTree
 
@@ -53,8 +54,17 @@ func _run() -> void:
 	get_root().add_child(G)
 	await wait(1.2)
 	var p = G.player
-	check("he starts in the hallway, on its floor", p.is_on_floor() and p.global_position.x < 8.0, "at %.1f, %.1f" % [p.global_position.x, p.global_position.y])
-	check("the hallway is long and low, the room large", G.level.w > 80 and not G.level.solid(20, 23) and G.level.solid(20, 18) and not G.level.solid(70, 5))
+	var lv = G.level
+	check("he starts in the tunnel, on its floor", p.is_on_floor() and p.global_position.x < lv.x_min + 9.0, "at %.1f, %.1f" % [p.global_position.x, p.global_position.y])
+	check("the tunnel is one long piece of cave, the room large", lv.x_min < -85.0 and lv.get_node_or_null("Tunnel") != null and lv.get_node("Tunnel").find_children("*", "MeshInstance3D", true, false).size() == 1 and not lv.solid(25, 5), "%.1f m" % -lv.x_min)
+	var open_all := true
+	var x: float = lv.x_min + 0.5
+	while x < 0.0:
+		var f: float = lv.cave_floor(x)
+		if lv.cave_ceiling(x) - f < 2.4 or lv.solid_at(Vector3(x, f + 1.0, 0)) or not lv.solid_at(Vector3(x, f - 0.5, 0)):
+			open_all = false
+		x += 0.5
+	check("the tunnel is open to walk from end to end", open_all)
 	check("there are spheres to shoot", G.level.spheres.size() >= 4, "%d" % G.level.spheres.size())
 	await shot("01_stand")
 
@@ -90,7 +100,7 @@ func _run() -> void:
 		await physics_frame
 		top = maxf(top, p.global_position.y)
 	Input.action_release("jump")
-	check("in the hallway a jump reaches its ceiling", top - y0 > 3.0, "%.2f" % (top - y0))
+	check("in the tunnel a jump reaches toward its ceiling", top - y0 > 2.2, "%.2f" % (top - y0))
 	await wait(0.5)
 
 	# ducking
@@ -126,10 +136,41 @@ func _run() -> void:
 	release()
 	await wait(0.8)
 
-	# a sphere: stand before the one in the hallway and shoot it
+	# through the tunnel on foot: held right, he comes out into the room
+	p.place(Vector3(lv.x_min + 3.0, lv.cave_floor(lv.x_min + 3.0) + 0.05, 0.0))
+	await wait(0.3)
+	Input.action_press("move_right")
+	var stuck := 0.0
+	var last_x: float = p.global_position.x
+	var mid_shots := {}
+	var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/caves/caves.json"))
+	var joins: Array = meta["joins"]              # where the models that make the tunnel run into each other
+	mid_shots[lv.x_min + 14.0] = "10b_cave_first"
+	mid_shots[lv.x_min + (float(joins[0][0]) + float(joins[0][1])) * 0.5] = "10c_cave_join_1"
+	mid_shots[lv.x_min + 46.0] = "10d_cave_second"
+	mid_shots[lv.x_min + (float(joins[1][0]) + float(joins[1][1])) * 0.5] = "10e_cave_join_2"
+	mid_shots[lv.x_min + 76.0] = "10f_cave_third"
+	mid_shots[-2.5] = "10g_cave_to_room"
+	var t := 0.0
+	while p.global_position.x < 3.0 and t < 20.0:
+		await physics_frame
+		t += 1.0 / 60.0
+		stuck = stuck + 1.0 / 60.0 if p.global_position.x - last_x < 0.02 else 0.0
+		last_x = p.global_position.x
+		if stuck > 0.5:
+			break
+		for at in mid_shots.keys():
+			if last_x > at:
+				await shot(mid_shots[at])
+				mid_shots.erase(at)
+	release()
+	check("he runs the tunnel's whole length into the room", p.global_position.x >= 3.0, "reached %.1f in %.1f s" % [p.global_position.x, t])
+	await wait(0.4)
+
+	# a sphere: stand before the lowest one and shoot it
 	var s = G.level.spheres[0]
 	for k in G.level.spheres:
-		if k.global_position.x < s.global_position.x:
+		if k.global_position.y < s.global_position.y - 0.1 or (absf(k.global_position.y - s.global_position.y) <= 0.1 and k.global_position.x < s.global_position.x):
 			s = k
 	p.place(Vector3(s.global_position.x - 6.0, 2.02, 0.0))
 	p.facing = 1
@@ -151,8 +192,39 @@ func _run() -> void:
 	await wait(3.0)
 	check("and it swings back to where it hangs", s.global_position.distance_to(home) < 0.25, "%.2f m off" % s.global_position.distance_to(home))
 
+	# straight up into it from beneath: it is carried on his head, never passed through
+	p.place(Vector3(s.global_position.x, 2.02, 0.0))
+	await wait(0.4)
+	var nearest := 99.0
+	Input.action_press("jump")
+	for f in 70:
+		await physics_frame
+		var c: Vector3 = s.global_position
+		var q := Vector3(p.global_position.x, clampf(c.y, p.global_position.y + Player.R, p.global_position.y + Player.TALL - Player.R), 0.0)
+		nearest = minf(nearest, c.distance_to(q) - s.radius - Player.R)
+		if f == 16:
+			await shot("11b_sphere_from_beneath")
+	release()
+	check("jumping up beneath a sphere never puts him inside it", nearest > -0.03, "nearest %.2f m" % nearest)
+	# and running through where one hangs
+	await wait(2.5)
+	var low = s
+	p.place(Vector3(low.global_position.x - 5.0, 2.02, 0.0))
+	await wait(0.3)
+	nearest = 99.0
+	Input.action_press("move_right")
+	Input.action_press("jump")
+	for f in 60:
+		await physics_frame
+		var c: Vector3 = low.global_position
+		var q := Vector3(p.global_position.x, clampf(c.y, p.global_position.y + Player.R, p.global_position.y + Player.TALL - Player.R), 0.0)
+		nearest = minf(nearest, c.distance_to(q) - low.radius - Player.R)
+	release()
+	check("nor does a running jump through one", nearest > -0.03, "nearest %.2f m" % nearest)
+	await wait(2.5)
+
 	# on into the room, and up its platforms
-	p.place(Vector3(50.0, 2.02, 0.0))
+	p.place(Vector3(5.0, 2.02, 0.0))
 	await wait(0.6)
 	await shot("12_room")
 	y0 = p.global_position.y
@@ -164,7 +236,7 @@ func _run() -> void:
 	Input.action_release("jump")
 	check("in the open a held jump clears four tiles", top - y0 > 4.0 and top - y0 < 4.6, "%.2f" % (top - y0))
 	await wait(0.5)
-	p.place(Vector3(64.0, 14.05, 0.0))
+	p.place(Vector3(19.0, 14.05, 0.0))
 	await wait(0.6)
 	check("he can stand on a platform", p.is_on_floor() and p.global_position.y > 13.9)
 	await shot("13_platforms")

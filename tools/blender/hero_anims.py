@@ -6,10 +6,11 @@
 #
 # The game plays two clips at once:
 #   a BASE clip for the hips, the lowest spine bone and the legs: stand, run, jump, fall, land, duck
-#   an AIM clip for the chest, head and arms: aim_fwd, aim_dup (45 up), aim_up, aim_ddown (45 down), aim_down
+#   an AIM clip for the chest, head and arms: ready and ready_run (the cannon carried, between shots) and the firing poses
+#   aim_fwd, aim_dup (45 up), aim_up, aim_ddown (45 down), aim_down
 # Every base clip leaves the lowest spine bone at the same tilt, so an aim pose points the cannon the same way
-# whatever the legs are doing. Each aim clip starts kicked back (frame 0) and settles: restarting it is the recoil
-# of a shot. "spin" is the somersault of a moving jump and takes the whole body.
+# whatever the legs are doing. A shot's recoil is added by the game. "spin" is the somersault of a moving jump and
+# takes the whole body.
 import math
 
 import bpy
@@ -112,10 +113,13 @@ def hips(off=(0, 0, 0), lean=0.0, yaw=0.0, roll=0.0):
     upd()
 
 
-def chest_base():
-    """The lowest spine bone at its standard tilt, whatever the hips are doing (see the top of the file)."""
-    a = math.radians(CHEST_TILT)
+def chest_base(tilt=CHEST_TILT, yaw=0.0):
+    """The lowest spine bone at a set tilt and turn in the world, whatever the hips are doing: the chest rides the
+    hips' rise and fall but not their lean, so the cannon keeps its aim."""
+    a = math.radians(tilt)
     point("Spine", V(0, math.sin(a), math.cos(a)))
+    if yaw:
+        turn("Spine", (0, 0, 1), yaw)
 
 
 def two_bone(a, b, target, pole):
@@ -208,79 +212,125 @@ def finish(a, last, loop):
 
 # ---- the legs' clips ---------------------------------------------------------------------------------------------------
 
+STRIDE = 0.2              # how far ahead of and behind him a foot lands and leaves, model units
+CONTACT = 0.28            # the share of a run cycle a foot is on the ground
+RUN_FRAMES = 18
+
+
 def pose_stand(breath=0.0, sink=0.0):
+    """Feet apart, one ahead, knees soft, weight a little forward."""
     reset()
-    hips((0, 0.0, -0.022 - sink + breath * 0.003), lean=3.0 + sink * 60.0)
-    chest_base()
-    leg("Left", (0.0, 0.055, 0.0), out=4)
-    leg("Right", (0.0, -0.06, 0.0), out=8)
+    hips((0, -0.008, -0.036 - sink + breath * 0.006), lean=4.0 + sink * 55.0)
+    chest_base(6.0 + breath * 1.2)
+    leg("Left", (0.0, 0.09, 0.0), out=5)
+    leg("Right", (0.0, -0.11, 0.0), out=9)
 
 
 def stand():
     a = new_action("stand")
-    for f, br in ((0, 0.0), (20, 1.0), (40, 0.0)):
+    for f, br in ((0, 0.0), (10, 0.5), (20, 1.0), (30, 0.5), (40, 0.0)):
         pose_stand(br)
         key(f, LOWER)
     finish(a, 40, True)
 
 
+def _smooth(x):
+    x = max(0.0, min(1.0, x))
+    return x * x * (3.0 - 2.0 * x)
+
+
+def run_foot(ph):
+    """Where a foot's ankle is (forward, up, toes down in degrees) at phase ph of the cycle. On the ground it is
+    carried straight back at one speed, so that at the right playing rate it stays where it was planted; in the air
+    it trails long behind him an instant, drives through with the knee high, reaches, and is already coming back
+    when it lands."""
+    if ph < CONTACT:
+        s = ph / CONTACT
+        return STRIDE * (1.0 - 2.0 * s), 0.0, -12.0 * (1.0 - s) ** 2 + 30.0 * s ** 3
+    s = (ph - CONTACT) / (1.0 - CONTACT)
+    x = -STRIDE + (2.0 * STRIDE + 0.035) * _smooth((s - 0.1) / 0.72)
+    x -= 0.045 * math.sin(math.pi * min(1.0, s / 0.22)) if s < 0.22 else 0.0
+    x -= 0.035 * _smooth((s - 0.84) / 0.16)
+    z = 0.2 * math.sin(math.pi * s) ** 1.35 * (1.0 - 0.2 * s) + 0.012 * math.sin(math.pi * s)
+    toes = 30.0 + 26.0 * math.sin(math.pi * min(1.0, s * 2.0)) - 42.0 * s * s
+    return x, z, toes
+
+
 def pose_run(t):
-    """One instant of the run, t in 0..1 round the cycle. Long, high-kneed strides; the hips lean and swing, and the
-    chest is held steady over them."""
+    """One instant of the run, t in 0..1 round the cycle. He leans into it; the hips swing and roll, and the chest
+    turns against them."""
     reset()
-    stride = 0.175
-    bob = -0.04 - 0.02 * math.cos(4.0 * math.pi * t)
-    hips((0, 0.02, bob), lean=13.0, yaw=7.0 * math.sin(2.0 * math.pi * t), roll=3.0 * math.sin(2.0 * math.pi * t))
-    chest_base()
-    for side, ph in (("Right", t), ("Left", (t + 0.5) % 1.0)):
-        if ph < 0.4:
-            s = ph / 0.4                       # on the ground, carried back under him
-            x = stride * (1.0 - 2.0 * s)
-            z = 0.0
-            toes = -14.0 * (1.0 - s) ** 2 + 34.0 * s ** 3
-        else:
-            s = (ph - 0.4) / 0.6               # through the air: the heel kicks up behind, the knee drives forward
-            e = s * s * (3.0 - 2.0 * s)
-            x = stride * (-1.0 + 2.0 * e) + 0.03 * math.sin(math.pi * s)
-            z = 0.2 * math.sin(math.pi * s) ** 0.85 * (1.0 - 0.25 * s) + 0.03 * math.sin(math.pi * min(1.0, s * 1.6))
-            toes = 34.0 + 22.0 * math.sin(math.pi * min(1.0, s * 1.5)) - 70.0 * s ** 2
-        leg(side, (0.0 if side == "Right" else 0.0, x, z + (0.012 if ph < 0.4 else 0.0) * 0.0), toes=toes,
-            knee=V(0.1 if side == "Right" else -0.1, 1, 0.3))
+    swing = math.sin(2.0 * math.pi * t)
+    bob = -0.062 - 0.02 * math.cos(4.0 * math.pi * t)
+    hips((0, 0.03, bob), lean=14.0, yaw=8.0 * swing, roll=3.0 * swing)
+    chest_base(10.0, yaw=-5.0 * swing)
+    for side, ph in (("Right", t % 1.0), ("Left", (t + 0.5) % 1.0)):
+        x, z, toes = run_foot(ph)
+        leg(side, (0.0, x, z), toes=toes, knee=V(0.1 if side == "Right" else -0.1, 1, 0.3))
 
 
 def run():
     a = new_action("run")
-    n = 18
-    for f in range(n + 1):
-        pose_run((f % n) / n)
+    for f in range(RUN_FRAMES + 1):
+        pose_run((f % RUN_FRAMES) / RUN_FRAMES)
         key(f, LOWER)
-    finish(a, n, True)
+    finish(a, RUN_FRAMES, True)
+
+
+def pose_push():
+    """Leaving the ground: legs driven long, toes last to go."""
+    reset()
+    hips((0, 0.0, 0.012), lean=5.0)
+    chest_base(5.0)
+    leg("Left", (0.0, 0.05, 0.03), toes=46)
+    leg("Right", (0.0, -0.08, 0.02), toes=52)
 
 
 def pose_jump():
+    """Rising: the near knee drawn up, the far leg trailing."""
     reset()
-    hips((0, 0, 0.0), lean=-2.0)
-    chest_base()
-    leg("Right", (0.02, 0.13, 0.19), toes=28, knee=V(0.1, 1, 0.5))
-    leg("Left", (0.0, -0.07, 0.07), toes=40, knee=V(-0.05, 1, 0.2))
+    hips((0, 0, 0.0), lean=-1.0)
+    chest_base(4.0)
+    leg("Right", (0.02, 0.13, 0.2), toes=30, knee=V(0.1, 1, 0.5))
+    leg("Left", (0.0, -0.08, 0.08), toes=42, knee=V(-0.05, 1, 0.2))
 
 
 def pose_fall():
+    """Coming down: legs apart and bent to take the floor, the same foot ahead as when he stands."""
     reset()
-    hips((0, 0, 0.0), lean=2.0)
-    chest_base()
-    leg("Right", (0.01, 0.07, 0.035), toes=32, knee=V(0.1, 1, 0.3))
-    leg("Left", (0.0, -0.05, 0.02), toes=38)
+    hips((0, 0, 0.0), lean=5.0)
+    chest_base(7.0)
+    leg("Left", (-0.01, 0.12, 0.1), toes=16, knee=V(-0.1, 1, 0.3))
+    leg("Right", (0.01, -0.1, 0.065), toes=34, knee=V(0.1, 1, 0.1))
+
+
+def pose_air_down():
+    """In the air with the cannon aimed straight down: both legs drawn back and bent, shins trailing, so that
+    nothing of him is under the cannon's mouth."""
+    reset()
+    hips((0, 0, 0.0), lean=10.0)
+    chest_base(9.0)
+    leg("Right", (0.01, -0.2, 0.2), toes=50, knee=V(0.08, 1, -0.5))
+    leg("Left", (-0.01, -0.14, 0.15), toes=42, knee=V(-0.08, 1, -0.5))
+
+
+def air_down():
+    a = new_action("air_down")
+    pose_air_down()
+    key(0, LOWER)
+    key(10, LOWER)
+    finish(a, 10, False)
 
 
 def jump():
     a = new_action("jump")
-    pose_stand(0.0, 0.05)
+    pose_push()
     key(0, LOWER)
+    key(1, LOWER)
     pose_jump()
-    key(3, LOWER)
-    key(8, LOWER)
-    finish(a, 8, False)
+    key(5, LOWER)
+    key(9, LOWER)
+    finish(a, 9, False)
 
 
 def fall():
@@ -295,27 +345,29 @@ def fall():
 
 def land():
     a = new_action("land")
-    pose_stand(0.0, 0.11)
+    pose_stand(0.0, 0.1)
     key(0, LOWER)
-    pose_stand(0.0, 0.13)
+    pose_stand(0.0, 0.135)
     key(2, LOWER)
+    pose_stand(0.0, 0.03)
+    key(7, LOWER)
     pose_stand(0.0, 0.0)
-    key(9, LOWER)
-    finish(a, 9, False)
+    key(10, LOWER)
+    finish(a, 10, False)
 
 
 def pose_duck(breath=0.0):
-    """The kneel: the near (cannon side) knee down, the far foot planted ahead."""
+    """The kneel: the near (cannon side) knee down, the far foot planted ahead; his feet near where they stood."""
     reset()
-    hips((0, -0.03, -0.275 + breath * 0.003), lean=6.0)
-    chest_base()
-    leg("Left", (0.0, 0.15, 0.0), out=4, knee=V(-0.1, 1, 0.6))
-    leg("Right", (0.0, -0.2, 0.05), toes=62, knee=V(0.05, 1, -0.9))
+    hips((0, 0.03, -0.268 + breath * 0.004), lean=7.0)
+    chest_base(3.0 + breath * 1.0)
+    leg("Left", (0.0, 0.15, 0.0), out=4, knee=V(-0.1, 1, 0.5))
+    leg("Right", (0.0, -0.17, 0.05), toes=60, knee=V(0.05, 1, -0.9))
 
 
 def duck():
     a = new_action("duck")
-    for f, br in ((0, 0.0), (20, 1.0), (40, 0.0)):
+    for f, br in ((0, 0.0), (10, 0.5), (20, 1.0), (30, 0.5), (40, 0.0)):
         pose_duck(br)
         key(f, LOWER)
     finish(a, 40, True)
@@ -329,79 +381,161 @@ def left_reach(target, pole, hand_dir=None):
     point("LeftHand", Vector(hand_dir).normalized() if hand_dir is not None else fd)
 
 
-def pose_aim(kind, kick=0.0):
-    """The upper body for one aim. kick 1: thrown back by a shot. Built over the standing legs."""
+def fist_tucked(fwd=0.11, drop=-0.2):
+    """The off hand a closed fist held in at his side, inside his outline."""
+    point("LeftShoulder", V(-1, 0.1, -0.05))
+    left_reach(head("LeftArm") + V(-0.03, fwd, drop), V(-0.5, -1, -0.3), hand_dir=V(0.25, 1, 0.1))
+    curl_left_hand(74)
+
+
+def brace(cd, along=0.075, lift=0.068):
+    """The off hand laid flat on top of the cannon, behind its middle, fingers across it. If the cannon is out of
+    its reach, a fist at his side instead (a hand hovering short of the barrel is worse than none on it)."""
+    e = head("RightForeArm")
+    c = Vector(cd).normalized()
+    up = Vector((0, 0, 1))
+    top = up - c * up.dot(c)
+    if top.length < 0.2:
+        top = V(0, -1, 0) - c * V(0, -1, 0).dot(c)
+    top.normalize()
+    want = e + c * along + top * lift
+    left_reach(want, V(-0.6, -0.3, -0.7), hand_dir=c * 0.8 + V(0.6, 0, 0) - top * 0.12)
+    if (head("LeftHand") - want).length > 0.022:
+        fist_tucked()
+        return False
+    curl_left_hand(14)
+    return True
+
+
+def pose_aim(kind, breath=0.0, sw=0.0):
+    """The upper body for one aim, built over the standing legs.
+
+    ready      between shots: the cannon carried level and well out ahead of his chest, the off fist at his side
+    ready_run  the same on the run (sw: the off arm's swing, -1..1)
+    fwd, dup, ddown   firing: the cannon brought up and out along the aim at upper-chest height, the elbow a
+               little bent, its shoulder leading slightly, the head lowered a touch toward it, the off hand flat on
+               top of it (after a reference the client gave, taken less far at his word)
+    up, down   the elbow held out ahead of him and the cannon upright from it, clear in front of his visor; or
+               hanging straight down from it, clear of his chest and legs"""
     pose_stand()
-    curl_left_hand(38)
-    k = kick
-    if kind == "fwd":
-        pitch("Spine1", 2 - 2 * k)
-        pitch("Spine2", 3 - 2 * k)
-        point("RightShoulder", V(1, 0.06, -0.12))
-        point("RightArm", V(0.32, -0.12 - 0.1 * k, -0.94))
-        cd = V(-0.1, 1.0, 0.0 + 0.11 * k)
-        point("RightForeArm", cd)
-        point("LeftShoulder", V(-1, 0.25, -0.05))
-        e = head("RightForeArm")
-        left_reach(e + cd.normalized() * 0.145 + Vector((0, 0, 0.075)), V(-0.6, 0.2, -1), hand_dir=V(0.75, 0.55, -0.35))
+    z = (0, 0, 1)
+    b = breath
+    if kind in ("ready", "ready_run"):
+        pitch("Spine1", 2 + 1.0 * b)
+        pitch("Spine2", 3 + 0.8 * b)
+        point("RightShoulder", V(1, 0.22, -0.06 + 0.07 * b))
+        point("RightArm", V(0.2, 0.38 + 0.05 * sw, -0.9))
+        point("RightForeArm", V(0.03, 1.0, 0.05 + 0.04 * b - 0.04 * abs(sw)))
+        if kind == "ready":
+            fist_tucked()
+            point("LeftShoulder", V(-1, 0.1, -0.05 + 0.07 * b))
+        else:
+            # the off arm pumps against the legs
+            point("LeftShoulder", V(-1, 0.1 + 0.2 * sw, -0.05))
+            left_reach(head("LeftArm") + V(-0.04, 0.07 + 0.17 * sw, -0.19 + 0.05 * abs(sw)), V(-0.4, -1, -0.5),
+                       hand_dir=V(0.2, 1, 0.3 + 0.3 * sw))
+            curl_left_hand(74)
         pitch("Neck", 3)
-        pitch("Head", 2 - 3 * k)
+        pitch("Head", 2 - 1.0 * b)
+    elif kind == "fwd":
+        turn("Spine1", z, 5)
+        turn("Spine2", z, 5)
+        pitch("Spine1", 3)
+        pitch("Spine2", 4)
+        point("RightShoulder", V(1, 0.3, 0.14))
+        point("RightArm", V(0.06, 0.82, -0.56))
+        cd = V(-0.16, 1.0, 0.0)
+        point("RightForeArm", cd)
+        point("LeftShoulder", V(-1, 0.45, 0.05))
+        brace(cd)
+        turn("Neck", z, -5)
+        turn("Head", z, -4)
+        pitch("Neck", 4)
+        pitch("Head", 3)
     elif kind == "dup":
-        pitch("Spine1", -6 - 2 * k)
-        pitch("Spine2", -7 - 2 * k)
-        point("RightShoulder", V(1, 0.1, 0.02))
-        point("RightArm", V(0.3, 0.5 - 0.1 * k, -0.6))
-        cd = V(-0.06, 0.707 - 0.08 * k, 0.707 + 0.08 * k)
+        turn("Spine1", z, 5)
+        turn("Spine2", z, 5)
+        pitch("Spine1", -4)
+        pitch("Spine2", -5)
+        # the elbow ahead of his chest and below his chin, so the cannon rises from under his visor and not
+        # across it
+        point("RightShoulder", V(1, 0.5, 0.1))
+        point("RightArm", V(0.06, 0.85, -0.3))
+        cd = V(-0.13, 0.707, 0.707)
         point("RightForeArm", cd)
-        point("LeftShoulder", V(-1, 0.3, 0.05))
-        e = head("RightForeArm")
-        left_reach(e + cd.normalized() * 0.13 + V(0, 0.05, -0.06), V(-0.7, 0.1, -1), hand_dir=V(0.7, 0.5, 0.5))
+        point("LeftShoulder", V(-1, 0.45, 0.2))
+        brace(cd)
+        turn("Neck", z, -5)
+        turn("Head", z, -4)
         pitch("Neck", -8)
-        pitch("Head", -12)
+        pitch("Head", -11)
     elif kind == "up":
-        pitch("Spine1", -4 - 1.5 * k)
-        pitch("Spine2", -5 - 1.5 * k)
-        point("RightShoulder", V(1, 0.05, 0.3))
-        point("RightArm", V(0.3, 0.42, 0.72 - 0.12 * k))
-        cd = V(-0.04, 0.06 - 0.1 * k, 1.0)
-        point("RightForeArm", cd)
-        point("LeftShoulder", V(-1, 0.05, -0.1))
-        left_reach(head("LeftArm") + V(-0.07, 0.13, -0.2), V(-0.5, -0.9, -0.3), hand_dir=V(0.2, 1, 0.15))
-        pitch("Neck", -14)
-        pitch("Head", -18)
+        # the cannon's shoulder brought round ahead, the elbow out in front of him at shoulder height and the
+        # cannon upright from it: the arm stands clear in front of his visor, whichever side he is seen from, and
+        # its shoulder plate stays down off the helmet
+        turn("Spine1", z, 7)
+        turn("Spine2", z, 7)
+        pitch("Spine1", -2)
+        pitch("Spine2", -3)
+        point("RightShoulder", V(1, 0.8, 0.1))
+        point("RightArm", V(0.05, 1.0, 0.3))
+        point("RightForeArm", V(0.0, 0.03, 1.0))
+        fist_tucked(0.13, -0.19)
+        pitch("Neck", -9)
+        pitch("Head", -11)
     elif kind == "ddown":
-        pitch("Spine1", 7 - 2 * k)
-        pitch("Spine2", 8 - 2 * k)
-        point("RightShoulder", V(1, 0.08, -0.15))
-        point("RightArm", V(0.34, 0.12 - 0.1 * k, -0.92))
-        cd = V(-0.06, 0.707 + 0.07 * k, -0.707 + 0.07 * k)
+        turn("Spine1", z, 4)
+        turn("Spine2", z, 4)
+        pitch("Spine1", 7)
+        pitch("Spine2", 8)
+        point("RightShoulder", V(1, 0.35, -0.02))
+        point("RightArm", V(0.12, 0.72, -0.68))
+        cd = V(0.04, 0.707, -0.707)
         point("RightForeArm", cd)
-        point("LeftShoulder", V(-1, 0.25, -0.1))
-        e = head("RightForeArm")
-        left_reach(e + cd.normalized() * 0.14 + V(0, 0.05, 0.06), V(-0.7, 0.1, -1), hand_dir=V(0.75, 0.5, -0.6))
+        point("LeftShoulder", V(-1, 0.45, -0.08))
+        brace(cd)
+        turn("Neck", z, -4)
+        turn("Head", z, -4)
         pitch("Neck", 9)
-        pitch("Head", 12)
+        pitch("Head", 11)
     elif kind == "down":
-        pitch("Spine1", 6 - 2 * k)
-        pitch("Spine2", 6 - 2 * k)
-        point("RightShoulder", V(1, 0.05, -0.2))
-        point("RightArm", V(0.5, 0.18, -0.85 + 0.1 * k))
-        cd = V(-0.05, 0.1 - 0.08 * k, -1.0)
-        point("RightForeArm", cd)
-        point("LeftShoulder", V(-1, 0.0, 0.05))
-        left_reach(head("LeftArm") + V(-0.2, 0.1, -0.08), V(-0.3, -1, -0.4), hand_dir=V(-0.6, 0.8, -0.1))
-        pitch("Neck", 10)
+        # bent forward over the cannon, its shoulder brought round ahead and the elbow held out in front of him:
+        # the cannon hangs straight down clear of his chest, its mouth below his hips with nothing of him round it
+        # (in the air his legs are drawn back: air_down)
+        turn("Spine1", z, 6)
+        turn("Spine2", z, 6)
+        pitch("Spine1", 9)
+        pitch("Spine2", 10)
+        point("RightShoulder", V(1, 0.8, -0.15))
+        point("RightArm", V(0.08, 0.95, -0.4))
+        point("RightForeArm", V(0.0, 0.03, -1.0))
+        fist_tucked(0.1, -0.17)
+        pitch("Neck", 11)
         pitch("Head", 16)
+
+
+def ready():
+    a = new_action("ready")
+    for f, br in ((0, 0.0), (10, 0.5), (20, 1.0), (30, 0.5), (40, 0.0)):
+        pose_aim("ready", br)
+        key(f, UPPER)
+    finish(a, 40, True)
+
+
+def ready_run():
+    """The carry on the run, the same length as the run and in step with it."""
+    a = new_action("ready_run")
+    for f in range(RUN_FRAMES + 1):
+        t = (f % RUN_FRAMES) / RUN_FRAMES
+        pose_aim("ready_run", 0.0, math.cos(2.0 * math.pi * t))
+        key(f, UPPER)
+    finish(a, RUN_FRAMES, True)
 
 
 def aim(kind):
     a = new_action("aim_" + kind)
-    pose_aim(kind, 1.0)
+    pose_aim(kind)
     key(0, UPPER)
-    pose_aim(kind, -0.15)
-    key(4, UPPER)
-    pose_aim(kind, 0.0)
-    key(7, UPPER)
     key(10, UPPER)
     finish(a, 10, False)
 
@@ -409,24 +543,31 @@ def aim(kind):
 # ---- the somersault ----------------------------------------------------------------------------------------------------
 
 def spin():
-    """A tight tuck turning forward about the middle of the ball he makes, once every 12 frames."""
+    """A closed ball turning forward about its own middle, once every 12 frames: knees to the chest, heels to the
+    seat, the cannon folded across the shins and the off fist on them."""
     a = new_action("spin")
     reset()
-    hips((0, 0, 0.0), lean=18.0)
-    for n, d in (("Spine", 24), ("Spine1", 24), ("Spine2", 22), ("Neck", 16), ("Head", 18)):
+    lean0 = 20.0
+    hips((0, 0, 0.0), lean=lean0)
+    for n, d in (("Spine", 26), ("Spine1", 26), ("Spine2", 24), ("Neck", 18), ("Head", 20)):
         pitch(n, d)
-    # knees to the chest, heels under him
-    leg("Right", (0.03, 0.08, 0.39), toes=24, knee=V(0.2, 1, 1.25))
-    leg("Left", (-0.03, 0.06, 0.37), toes=28, knee=V(-0.2, 1, 1.25))
-    curl_left_hand(55)
-    # the cannon folded across his shins, the off arm round his knee
-    point("RightShoulder", V(1, 0.3, -0.15))
-    point("RightArm", V(0.3, 0.6, -0.75))
-    point("RightForeArm", V(-0.75, 0.6, 0.05))
-    point("LeftShoulder", V(-1, 0.35, -0.15))
-    left_reach(head("LeftArm") + V(0.12, 0.2, -0.17), V(-0.9, -0.2, -0.5))
+    # knees forward into the chest, heels drawn up under the seat
+    leg("Right", (0.03, -0.01, 0.365), toes=52, knee=V(0.18, 1, 0.22))
+    leg("Left", (-0.03, -0.03, 0.355), toes=54, knee=V(-0.18, 1, 0.22))
+    # the cannon folded down across the front of his shins, the off fist on the far shin
+    point("RightShoulder", V(1, 0.35, -0.25))
+    point("RightArm", V(0.3, 0.35, -0.88))
+    point("RightForeArm", V(-0.85, 0.3, -0.42))
+    point("LeftShoulder", V(-1, 0.4, -0.25))
+    shin = (head("LeftLeg") + head("LeftFoot")) * 0.5
+    left_reach(shin + V(-0.07, 0.04, 0.0), V(-1, -0.3, -0.4))
+    curl_left_hand(76)
     local = {b.name: b.rotation_quaternion.copy() for b in arm().pose.bones if b.name != P + "Hips"}
-    centre = V(0, 0.09, 0.07)                # the ball's middle, from the hips
+    # the middle of the ball: the mean of its joints, so that it turns in place
+    pts = [head(n) for n in ("Hips", "Spine2", "Head", "LeftLeg", "RightLeg", "LeftFoot", "RightFoot", "RightForeArm")]
+    c = sum(pts, Vector()) / len(pts)
+    h0 = head("Hips").copy()
+    rest = rest_head("Hips")
     n = 12
     bones = LOWER + UPPER
     for f in range(n + 1):
@@ -434,8 +575,9 @@ def spin():
         reset()
         for name, q in local.items():
             arm().pose.bones[name].rotation_quaternion = q
-        off = centre - Matrix.Rotation(math.radians(ang), 3, (1, 0, 0)) @ centre
-        hips((-off.x, -off.y, off.z), lean=18.0 + ang)
+        pos = c + Matrix.Rotation(math.radians(ang), 3, (1, 0, 0)) @ (h0 - c)
+        off = pos - rest
+        hips((-off.x, -off.y, off.z), lean=lean0 + ang)
         key(f, bones)
     finish(a, n, True)
 
@@ -450,8 +592,11 @@ def build_all():
     run()
     jump()
     fall()
+    air_down()
     land()
     duck()
+    ready()
+    ready_run()
     for k in ("fwd", "dup", "up", "ddown", "down"):
         aim(k)
     spin()
@@ -462,12 +607,14 @@ def build_all():
 
 def show(base, aim_kind=None, frame=0, kick=0.0):
     """Poses him as the game would: a base clip's frame with an aim over it. For looking at."""
-    fn = {"stand": pose_stand, "duck": pose_duck, "jump": pose_jump, "fall": pose_fall}
+    fn = {"stand": pose_stand, "duck": pose_duck, "jump": pose_jump, "fall": pose_fall, "push": pose_push,
+          "air_down": pose_air_down}
     if aim_kind:
-        pose_aim(aim_kind, kick)
+        t = frame / RUN_FRAMES
+        pose_aim(aim_kind, 0.0, math.cos(2.0 * math.pi * t))
         up = {n: pb(n).rotation_quaternion.copy() for n in UPPER}
     if base == "run":
-        pose_run(frame / 18.0)
+        pose_run(frame / RUN_FRAMES)
     else:
         fn[base]()
     if aim_kind:

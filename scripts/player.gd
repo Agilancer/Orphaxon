@@ -19,7 +19,7 @@ const BUFFER := 0.12                  # seconds before landing in which a jump p
 const FIRE_GAP := 0.15
 const SHOT_SPEED := 30.0
 const R := 0.38
-const TALL := 1.75
+const TALL := 1.85
 const LOW := 1.15
 
 var facing := 1
@@ -27,6 +27,7 @@ var aim := Vector2.RIGHT
 var ducking := false
 var spinning := false
 var hero: Hero
+var lamp: OmniLight3D                 # his own light (Game turns it up in the tunnel)
 var _shape: CapsuleShape3D
 var _col: CollisionShape3D
 var _coyote := 0.0
@@ -35,6 +36,7 @@ var _cut := false
 var _fire_cd := 0.0
 var _was_floor := true
 var _land := 0.0
+var _firing := 0.0                    # seconds the firing pose is held after a shot
 
 
 func _ready() -> void:
@@ -51,12 +53,14 @@ func _ready() -> void:
 	add_child(_col)
 	hero = Hero.new()
 	add_child(hero)
-	# his armour is dark: a light of his own, toward the camera, brings out its plates
-	var lamp := OmniLight3D.new()
-	lamp.light_energy = 2.2
-	lamp.omni_range = 7.0
-	lamp.omni_attenuation = 1.1
-	lamp.position = Vector3(0.6, 1.5, 3.2)
+	# his armour is dark: a light of his own (layer 2: it falls on him and nothing else), toward the camera and
+	# above, brings out its plates
+	lamp = OmniLight3D.new()
+	lamp.light_energy = 5.0
+	lamp.omni_range = 8.0
+	lamp.omni_attenuation = 0.8
+	lamp.light_cull_mask = 2
+	lamp.position = Vector3(0.9, 2.3, 3.4)
 	add_child(lamp)
 
 
@@ -85,6 +89,7 @@ func _physics_process(delta: float) -> void:
 	var down := iy < -0.45
 	var on_floor := is_on_floor()
 	_fire_cd -= delta
+	_firing = maxf(0.0, _firing - delta)
 	_land = maxf(0.0, _land - delta)
 	_buffer = maxf(0.0, _buffer - delta)
 	_coyote = COYOTE if on_floor else maxf(0.0, _coyote - delta)
@@ -130,26 +135,49 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	global_position.z = 0.0
 
+	# a sphere he runs or jumps into is carried ahead of him: it is kept at his surface, so no part of him is ever
+	# inside one
+	var lv := Game.inst.level
+	var lo := global_position.y + R
+	var hi := global_position.y + _shape.height - R
+	for sp in lv.spheres:
+		var c: Vector3 = sp.centre()
+		var q := Vector3(global_position.x, clampf(c.y, lo, hi), 0.0)      # the nearest point of his middle line
+		var to := c - q
+		var reach: float = sp.radius + R + 0.05
+		if to.length() < reach:
+			var dir := to.normalized() if to.length() > 0.02 else Vector3(facing, 0.0, 0.0)
+			sp.shove(q, dir, reach, velocity, facing)
+
 	if Input.is_action_pressed("shoot") and _fire_cd <= 0.0:
 		_fire()
+
+
+## Where the cannon's mouth is in each firing pose, from his feet: ahead of him, and up (tools/muzzle_probe.gd
+## measures these).
+const MUZZLE := {"aim_fwd": Vector2(0.93, 1.47), "aim_dup": Vector2(0.79, 1.94), "aim_up": Vector2(0.47, 2.3),
+	"aim_ddown": Vector2(0.77, 1.0), "aim_down": Vector2(0.52, 0.96)}
+const DUCK_DROP := 0.47
 
 
 func _fire() -> void:
 	_fire_cd = FIRE_GAP
 	spinning = false                      # firing opens the somersault out
 	hero.set_spin(false)
+	_firing = 0.7
+	var clip := _aim_clip()
+	hero.set_aim(clip, true)              # into the firing pose at once: the bolt leaves from the cannon's mouth
 	hero.recoil()
-	# from the cannon's mouth, but never from inside a wall he is standing against
-	var chest := global_position + Vector3(0, (0.75 if ducking else 1.2), 0)
-	var from := hero.muzzle()
-	from.z = 0.0
+	var m: Vector2 = MUZZLE[clip]
+	var from := global_position + Vector3(m.x * facing, m.y - (DUCK_DROP if ducking else 0.0), 0.0)
 	var lv := Game.inst.level
-	if lv.solid_at(from) or from.distance_to(chest) > 1.6:
-		from = chest + Vector3(aim.x, aim.y, 0) * 0.5
+	var chest := global_position + Vector3(0, (0.75 if ducking else 1.2), 0)
+	if lv.solid_at(from):
+		from = chest + Vector3(aim.x, aim.y, 0) * 0.45      # hard against a wall: from inside his reach
 	Shot.fire(lv, from, aim, SHOT_SPEED)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	var on_floor := is_on_floor()
 	hero.facing = facing
 	hero.set_spin(spinning)
@@ -158,20 +186,28 @@ func _process(_delta: float) -> void:
 	if ducking:
 		base = "duck"
 	elif not on_floor:
-		base = "jump" if velocity.y > 0.0 else "fall"
+		# aiming straight down in the air his legs are drawn back, out from under the cannon
+		base = "air_down" if aim.y < -0.9 else ("jump" if velocity.y > 0.0 else "fall")
 	elif speed > 0.6:
 		base = "run"
 	elif _land > 0.0:
 		base = "land"
 	hero.set_base(base)
-	hero.run_rate(clampf(speed / RUN, 0.5, 1.2) * 1.15)
-	var a := "aim_fwd"
+	hero.run(speed if base == "run" else 0.0, delta)
+	var clip := _aim_clip()
+	if clip == "ready" and base == "run":
+		clip = "ready_run"
+	hero.set_aim(clip)
+
+
+## The upper body's clip: the firing pose along the aim, or, aiming ahead with no shot lately, the cannon at rest.
+func _aim_clip() -> String:
 	if aim.y > 0.9:
-		a = "aim_up"
-	elif aim.y > 0.3:
-		a = "aim_dup"
-	elif aim.y < -0.9:
-		a = "aim_down"
-	elif aim.y < -0.3:
-		a = "aim_ddown"
-	hero.set_aim(a)
+		return "aim_up"
+	if aim.y > 0.3:
+		return "aim_dup"
+	if aim.y < -0.9:
+		return "aim_down"
+	if aim.y < -0.3:
+		return "aim_ddown"
+	return "aim_fwd" if _firing > 0.0 else "ready"
