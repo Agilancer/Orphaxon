@@ -1,7 +1,9 @@
 ## Playing by touch. The left thumb gets a stick that appears where it lands (pushed past a third of its reach it
 ## runs him; pushed up it aims up, down it ducks or aims down). The right thumb gets Jump and Shoot.
-## The pad presses the same input actions the keys do, so nothing else in the game knows about it. It turns itself
-## on at the first touch, and starts on for a phone. It is drawn again only when something on it changes.
+## The pad presses the same input actions the keys and a controller do, so nothing else in the game knows about it.
+## It turns itself on at the first touch (on a desktop's touch screen as on a phone) and starts on for a phone. It
+## steps aside while a controller is being used, on a phone as well, and for the keys on a desktop; the next touch
+## brings it back. It is drawn again only when something on it changes.
 class_name TouchPad
 extends Control
 
@@ -60,6 +62,8 @@ func _input(e: InputEvent) -> void:
 		set_active(true)
 	elif e is InputEventKey and e.pressed and active and not forced and not on_phone():
 		set_active(false)
+	elif active and not forced and ((e is InputEventJoypadButton and e.pressed) or (e is InputEventJoypadMotion and absf(e.axis_value) > 0.5)):
+		set_active(false)                 # a controller is in use: the pad's buttons are in the way
 	if not active:
 		return
 	if e is InputEventScreenTouch:
@@ -141,26 +145,34 @@ func _process(_delta: float) -> void:
 		queue_redraw()
 
 
+## Drawn to read on white walls and on dark rock alike: a dark see-through fill, a light ring with a dark edge
+## round it, and light lettering with a dark outline.
 func _draw() -> void:
 	var f := ThemeDB.fallback_font
-	var line := Color(0.15, 0.3, 0.45, 0.85)
+	var light := Color(0.9, 0.95, 1.0)
+	var edge := Color(0.02, 0.04, 0.07)
 	if _playing():
 		var held := _stick_id >= 0
 		var o := _stick_o if held else Vector2(250.0, size.y - 250.0)
-		var a := 0.8 if held else 0.4
-		draw_circle(o, STICK_R + 24.0, Color(0.1, 0.2, 0.3, 0.16 * a / 0.8))
-		draw_arc(o, STICK_R + 24.0, 0.0, TAU, 48, Color(line, 0.6 * a), 3.0, true)
+		var a := 1.0 if held else 0.6
+		draw_circle(o, STICK_R + 24.0, Color(edge, 0.3 * a))
+		draw_arc(o, STICK_R + 27.0, 0.0, TAU, 48, Color(edge, 0.55 * a), 3.0, true)
+		draw_arc(o, STICK_R + 24.0, 0.0, TAU, 48, Color(light, 0.8 * a), 3.0, true)
 		var k := o + _stick_v * STICK_R
-		draw_circle(k, 56.0, Color(0.12, 0.25, 0.36, 0.5 * a))
-		draw_arc(k, 56.0, 0.0, TAU, 36, Color(line, a), 3.0, true)
+		draw_circle(k, 56.0, Color(edge, 0.5 * a))
+		draw_arc(k, 59.0, 0.0, TAU, 36, Color(edge, 0.55 * a), 3.0, true)
+		draw_arc(k, 56.0, 0.0, TAU, 36, Color(light, 0.9 * a), 3.0, true)
 	for nm in _btn:
 		var b: Dictionary = _btn[nm]
 		var down: bool = _held.values().has(nm)
 		var c: Vector2 = b.c
 		var r: float = b.r
-		var col := Color(0.1, 0.55, 0.3) if nm == "jump" else Color(0.1, 0.4, 0.7)
-		draw_circle(c, r, Color(col, 0.5 if down else 0.22))
-		draw_arc(c, r - 2.0, 0.0, TAU, 48, Color(col, 1.0 if down else 0.7), 5.0 if down else 3.0, true)
+		var col := Color(0.25, 0.9, 0.55) if nm == "jump" else Color(0.35, 0.7, 1.0)
+		draw_circle(c, r, Color(col.darkened(0.75), 0.75 if down else 0.5))
+		draw_arc(c, r + 1.5, 0.0, TAU, 48, Color(edge, 0.6), 3.0, true)
+		draw_arc(c, r - 2.0, 0.0, TAU, 48, Color(col, 1.0 if down else 0.85), 6.0 if down else 4.0, true)
 		var fs := int(r * 0.34)
 		var ts := f.get_string_size(b.label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
-		draw_string(f, c + Vector2(-ts.x * 0.5, fs * 0.36), b.label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(col.darkened(0.45), 1.0 if down else 0.9))
+		var at := c + Vector2(-ts.x * 0.5, fs * 0.36)
+		draw_string_outline(f, at, b.label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 8, Color(edge, 0.85))
+		draw_string(f, at, b.label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, light)
