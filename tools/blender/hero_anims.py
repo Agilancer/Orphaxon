@@ -22,7 +22,8 @@ LEGS = [s + n for s in ("Left", "Right") for n in ("UpLeg", "Leg", "Foot", "ToeB
 LOWER = ["Hips", "Spine"] + LEGS
 FINGERS = ["LeftHand" + f + str(i) for f in ("Thumb", "Index", "Middle", "Ring", "Pinky") for i in (1, 2, 3)]
 UPPER = ["Spine1", "Spine2", "Neck", "Head", "LeftShoulder", "LeftArm", "LeftForeArm", "LeftHand",
-         "RightShoulder", "RightArm", "RightForeArm"] + FINGERS
+         "RightShoulder", "RightArm", "RightForeArm", "LeftPauldron", "RightPauldron"] + FINGERS
+PAULDRON_FOLLOW = 0.35    # how much of the upper arm's turn a shoulder plate takes (the rest of it stays with the collar)
 CHEST_TILT = 4.0          # degrees forward the lowest spine bone leans in every base clip
 _last = {}
 _cur = [None]             # the clip being keyed (kept off the armature while a pose is being made: see reset)
@@ -158,27 +159,31 @@ def leg(side, ankle, toes=0.0, knee=None, out=0.0):
     point(side + "ToeBase", Matrix.Rotation(math.radians(min(0.0, toes) * 0.0 + max(0.0, toes) * 0.25), 3, (1, 0, 0)) @ td)
 
 
+THUMB = ((0.92, 0.05, -0.38), (0.42, 0.80, -0.42), (-0.12, 0.98, 0.10))   # where the thumb's three bones point in the fist
+
+
 def left_fingers(amount):
     """The left hand's fingers, from laid out flat (0) to a closed fist (1). Each finger bends most at its middle
-    joint, as a finger does; the thumb comes round from the side of the hand and lies across the front of the
-    curled fingers, its tip tucked in against them."""
+    joint, as a finger does. The thumb folds as a thumb does: its root swings a little way in under the palm, and
+    its two joints do the rest, laying it across the front of the curled fingers."""
     mw3 = arm().matrix_world.to_3x3()
-    b1 = arm().data.bones[P + "LeftHandThumb1"]
-    d = (mw3 @ (b1.tail_local - b1.head_local)).normalized()
-    to = Vector((0.8, 0.24, -0.5)).normalized()        # where the thumb lies in the fist: along the fingers, under them
-    r1 = Matrix.Identity(3).lerp(d.rotation_difference(to).to_matrix(), amount)
-    w = Vector((0.0, 1.0, 0.45))
-    w = (w - to * w.dot(to)).normalized()
-    flex = r1.inverted() @ to.cross(w)                 # the thumb's own joints bend its tip in under the fingers
-    bend = (65.0, 85.0, 50.0)
+    bend = (78.0, 100.0, 62.0)
+    above = Matrix.Identity(3)
     for n in FINGERS:
         b = pb(n)
         rest = mw3 @ b.bone.matrix_local.to_3x3()
         j = int(n[-1]) - 1
         if "Thumb" in n:
-            rw = r1 if j == 0 else Matrix.Rotation(math.radians((22.0, 28.0)[j - 1] * amount), 3, flex)
+            d = (mw3 @ (b.bone.tail_local - b.bone.head_local)).normalized()
+            whole = Matrix.Identity(3).lerp(d.rotation_difference(Vector(THUMB[j]).normalized()).to_matrix(), amount)
+            rw = whole if j == 0 else above.inverted() @ whole
+            above = whole
         else:
-            rw = Matrix.Rotation(math.radians(bend[j] * amount), 3, (0, 1, 0))
+            # each finger curls about its own knuckle line (square to the finger as it lies), so that it rolls up
+            # into the palm and does not wind off to one side
+            first = arm().data.bones[P + n[:-1] + "1"]
+            lay = mw3 @ (first.tail_local - first.head_local)
+            rw = Matrix.Rotation(math.radians(bend[j] * amount), 3, Vector((0, 0, 1)).cross(lay).normalized())
         b.rotation_quaternion = (rest.inverted() @ rw @ rest).to_quaternion()
     upd()
 
@@ -217,7 +222,30 @@ def new_action(name):
     return a
 
 
+def pauldrons():
+    """The shoulder plates: each rides its collar bone and goes PAULDRON_FOLLOW of the way with its upper arm, as
+    one rigid piece (see rigid_plates)."""
+    mw = arm().matrix_world
+    mw3 = mw.to_3x3()
+    for side in ("Left", "Right"):
+        if P + side + "Pauldron" not in arm().pose.bones:
+            continue
+        turn_of = []
+        for n in (side + "Shoulder", side + "Arm"):
+            turn_of.append(((mw3 @ pb(n).matrix.to_3x3()) @ (mw3 @ pb(n).bone.matrix_local.to_3x3()).inverted()).to_quaternion())
+        q = turn_of[0].slerp(turn_of[1], PAULDRON_FOLLOW)
+        b = pb(side + "Pauldron")
+        b.rotation_quaternion = (1, 0, 0, 0)
+        upd()
+        h = (mw @ b.matrix).translation.copy()
+        rot = q.to_matrix() @ (mw3 @ b.bone.matrix_local.to_3x3())
+        b.matrix = mw.inverted() @ (Matrix.Translation(h) @ rot.to_4x4())
+    upd()
+
+
 def key(frame, bones):
+    if "LeftPauldron" in bones:
+        pauldrons()
     ad = arm().animation_data
     ad.action = _cur[0]
     if _cur[0].slots:
@@ -489,7 +517,7 @@ def fist_tucked(fwd=0.085, drop=-0.215):
     left_fingers(1.0)
 
 
-def brace(cd, along=0.075, lift=0.068):
+def brace(cd, along=0.03, lift=0.074, side=0.0):
     """The off hand laid flat on top of the cannon, behind its middle, fingers across it and a little bent over
     it, palm down on it. If the cannon is out of its reach, a fist at his side instead (a hand hovering short of
     the barrel is worse than none on it)."""
@@ -500,6 +528,9 @@ def brace(cd, along=0.075, lift=0.068):
     if top.length < 0.2:
         top = V(0, -1, 0) - c * V(0, -1, 0).dot(c)
     top.normalize()
+    if side:                                           # round toward his own side of the cannon, where he can reach
+        near = V(-1, 0, 0) - c * V(-1, 0, 0).dot(c)
+        top = (top * (1.0 - side) + near.normalized() * side).normalized()
     want = e + c * along + top * lift
     left_reach(want, V(-0.6, -0.3, -0.7), hand_dir=c * 0.8 + V(0.6, 0, 0) - top * 0.12, palm=-top)
     if (head("LeftHand") - want).length > 0.022:
@@ -560,32 +591,32 @@ def pose_aim(kind, breath=0.0, sw=0.0, t=0.0):
         pitch("Neck", 3)
         pitch("Head", 2 - 1.0 * b)
     elif kind == "fwd":
-        turn("Spine1", z, 5)
-        turn("Spine2", z, 5)
+        turn("Spine1", z, 9)
+        turn("Spine2", z, 9)
         pitch("Spine1", 3)
         pitch("Spine2", 4)
         point("RightShoulder", V(1, 0.3, 0.14))
-        point("RightArm", V(0.06, 0.82, -0.56))
-        cd = V(-0.16, 1.0, 0.0)
+        point("RightArm", V(-0.15, 0.82, -0.56))
+        cd = V(-0.05, 1.0, 0.0)
         point("RightForeArm", cd)
-        point("LeftShoulder", V(-1, 0.45, 0.05))
+        point("LeftShoulder", V(-1, 0.7, 0.05))
         brace(cd)
         turn("Neck", z, -5)
         turn("Head", z, -4)
         pitch("Neck", 4)
         pitch("Head", 3)
     elif kind == "dup":
-        turn("Spine1", z, 5)
-        turn("Spine2", z, 5)
+        turn("Spine1", z, 9)
+        turn("Spine2", z, 9)
         pitch("Spine1", -4)
         pitch("Spine2", -5)
         # the elbow ahead of his chest and below his chin, so the cannon rises from under his visor and not
         # across it
         point("RightShoulder", V(1, 0.5, 0.1))
-        point("RightArm", V(0.06, 0.85, -0.3))
-        cd = V(-0.13, 0.707, 0.707)
+        point("RightArm", V(-0.15, 0.85, -0.3))
+        cd = V(-0.04, 0.707, 0.707)
         point("RightForeArm", cd)
-        point("LeftShoulder", V(-1, 0.45, 0.2))
+        point("LeftShoulder", V(-1, 0.7, 0.2))
         brace(cd)
         turn("Neck", z, -5)
         turn("Head", z, -4)
@@ -606,16 +637,16 @@ def pose_aim(kind, breath=0.0, sw=0.0, t=0.0):
         pitch("Neck", -9)
         pitch("Head", -11)
     elif kind == "ddown":
-        turn("Spine1", z, 4)
-        turn("Spine2", z, 4)
+        turn("Spine1", z, 9)
+        turn("Spine2", z, 9)
         pitch("Spine1", 7)
         pitch("Spine2", 8)
         point("RightShoulder", V(1, 0.35, -0.02))
-        point("RightArm", V(0.12, 0.72, -0.68))
+        point("RightArm", V(-0.12, 0.72, -0.68))
         cd = V(0.04, 0.707, -0.707)
         point("RightForeArm", cd)
-        point("LeftShoulder", V(-1, 0.45, -0.08))
-        brace(cd)
+        point("LeftShoulder", V(-1, 0.7, -0.08))
+        brace(cd, side=0.5)
         turn("Neck", z, -4)
         turn("Head", z, -4)
         pitch("Neck", 9)
@@ -761,14 +792,14 @@ def preview(base, aim_kind, frames, kick=0.0):
 
 # ---- from the source model to the game's file --------------------------------------------------------------------------
 
-SOURCE = r"F:/ORPHAXON/assets/hero/source/armored_warrior.glb"
+SOURCE = r"F:/ORPHAXON/assets/hero/source/orphaxon.glb"
 OUT = r"F:/ORPHAXON/assets/hero/hero.glb"
 
 
 def remove_right_hand():
     """He has no right hand: the cannon is his forearm. Its hand and finger bones go, and what they moved is given
     to the forearm, so the cannon is one rigid piece."""
-    me = [o for o in bpy.data.objects if o.type == 'MESH' and len(o.vertex_groups) > 10][0]
+    me = bpy.data.objects.get("Hero") or [o for o in bpy.data.objects if o.type == 'MESH' and len(o.vertex_groups) > 10][0]
     me.name = "Hero"
     names = [b.name for b in arm().data.bones if b.name.startswith(P + "RightHand")]
     if not names:
@@ -790,11 +821,186 @@ def remove_right_hand():
     bpy.ops.object.mode_set(mode='OBJECT')
 
 
+def straighten():
+    """The model comes with its skeleton turned on its side under three empty parents (its own "up" is not up). The
+    turn is taken off the parents and put into the bones and the mesh themselves, so that the skeleton's own space
+    is the world's: x across him, z up, as everything that poses him here and turns him in the game expects."""
+    a = arm()
+    me = bpy.data.objects["Hero"]
+    for o in (me, a):
+        mw = o.matrix_world.copy()
+        o.parent = None
+        o.matrix_world = mw
+    for junk in [o for o in bpy.data.objects if o.type == 'EMPTY' and o.name in ("Node_0", "node_0", "RootNode")]:
+        bpy.data.objects.remove(junk)
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in (a, me):
+        o.hide_set(False)
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = a
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    me.parent = a
+    me.matrix_parent_inverse = a.matrix_world.inverted()
+    if not any(m.type == 'ARMATURE' for m in me.modifiers):
+        me.modifiers.new("Armature", 'ARMATURE').object = a
+    upd()
+
+
+def rigid_plates():
+    """The model is a body with separate pieces of armour on it, and as rigged each piece is skinned across two or
+    three bones, so a plate bends and smears when the joint under it turns. Every separate piece but the body and
+    the left hand is given to one bone, whole: the bone that already moved most of it. The two shoulder plates get
+    bones of their own (pauldrons), so that they can ride between the collar and the upper arm."""
+    a = arm()
+    me = bpy.data.objects["Hero"]
+    mesh = me.data
+    # the pieces: points joined by an edge, or standing in the same place (the mesh is split along its picture's seams)
+    parent = list(range(len(mesh.vertices)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for e in mesh.edges:
+        ra, rb = find(e.vertices[0]), find(e.vertices[1])
+        if ra != rb:
+            parent[ra] = rb
+    at = {}
+    for v in mesh.vertices:
+        k = (round(v.co.x, 5), round(v.co.y, 5), round(v.co.z, 5))
+        if k in at:
+            ra, rb = find(v.index), find(at[k])
+            if ra != rb:
+                parent[ra] = rb
+        else:
+            at[k] = v.index
+    pieces = {}
+    for v in mesh.vertices:
+        pieces.setdefault(find(v.index), []).append(v.index)
+    pieces = sorted(pieces.values(), key=len, reverse=True)
+    names = {g.index: g.name for g in me.vertex_groups}
+    # the shoulder plates' bones
+    bpy.context.view_layer.objects.active = a
+    bpy.ops.object.mode_set(mode='EDIT')
+    for side in ("Left", "Right"):
+        if P + side + "Pauldron" not in a.data.edit_bones:
+            eb = a.data.edit_bones.new(P + side + "Pauldron")
+            joint = a.data.edit_bones[P + side + "Arm"].head.copy()
+            eb.head = joint
+            eb.tail = joint + Vector((0, 0, 0.06))
+            eb.parent = a.data.edit_bones[P + side + "Shoulder"]
+    bpy.ops.object.mode_set(mode='OBJECT')
+    for side in ("Left", "Right"):
+        if P + side + "Pauldron" not in me.vertex_groups:
+            me.vertex_groups.new(name=P + side + "Pauldron")
+    mw = me.matrix_world
+    joints = {side: a.matrix_world @ a.data.bones[P + side + "Arm"].head_local for side in ("Left", "Right")}
+    from mathutils.kdtree import KDTree
+    done = []                                          # (points, bone) of the big pieces, for the small ones to find
+    for i, piece in enumerate(pieces[1:], 1):
+        if len(piece) < 300:
+            continue
+        total = {}
+        centre = Vector()
+        for vi in piece:
+            centre += mw @ mesh.vertices[vi].co
+            for g in mesh.vertices[vi].groups:
+                total[names[g.group]] = total.get(names[g.group], 0.0) + g.weight
+        centre /= len(piece)
+        lead = max(total, key=total.get)
+        if sum(w for n, w in total.items() if "LeftHand" in n) > 0.3 * len(piece):
+            continue                                   # the hand: its fingers bend
+        to = lead
+        if lead in (P + "Hips", P + "Spine", P + "Spine1") and total[lead] < 0.5 * len(piece):
+            to = P + "Spine"                           # what hangs at his waist: both sides alike
+        for side in ("Left", "Right"):
+            near = (centre - joints[side]).length < 0.09
+            if near and len(piece) > 800 and (side + "Arm" in lead or side + "Shoulder" in lead):
+                to = P + side + "Pauldron"
+        for vi in piece:
+            for g in list(mesh.vertices[vi].groups):
+                me.vertex_groups[g.group].remove([vi])
+        me.vertex_groups[to].add(piece, 1.0, 'REPLACE')
+        done.append((piece, to))
+        if len(piece) > 300:
+            print("piece of %5d points at (%.2f, %.2f, %.2f): whole to %s (was %d%% its)" % (
+                len(piece), centre.x, centre.y, centre.z, to.replace(P, ""), round(100 * total.get(lead, 0) / len(piece))))
+    # the small pieces (studs, clasps): each goes whole with the big piece it sits on; one that sits on none of
+    # them (it is on the body's own skin) is left skinned as it came
+    tree = KDTree(sum(len(pc) for pc, to in done))
+    owner = []
+    for pc, to in done:
+        for vi in pc:
+            tree.insert(mesh.vertices[vi].co, len(owner))
+            owner.append(to)
+    tree.balance()
+    moved = 0
+    for piece in pieces[1:]:
+        if len(piece) >= 300:
+            continue
+        votes = {}
+        for vi in piece:
+            co, idx, dist = tree.find(mesh.vertices[vi].co)
+            if dist < 0.004:
+                votes[owner[idx]] = votes.get(owner[idx], 0) + 1
+        if not votes or max(votes.values()) < 0.25 * len(piece):
+            continue
+        to = max(votes, key=votes.get)
+        for vi in piece:
+            for g in list(mesh.vertices[vi].groups):
+                me.vertex_groups[g.group].remove([vi])
+        me.vertex_groups[to].add(piece, 1.0, 'REPLACE')
+        moved += 1
+    print("small pieces made fast to a plate:", moved)
+
+
+def cannon_bone():
+    """Lays the right forearm's bone along the cannon's barrel. As rigged it points at where a hand would be, 14
+    degrees off the barrel, and everything that aims the cannon aims this bone. The barrel's line is taken from
+    the model: the middles of its cross-sections toward the mouth. Returns the middle of the cannon's mouth in the
+    bone's own space, for the game (hero.gd MOUTH)."""
+    import numpy as np
+    me = bpy.data.objects["Hero"]
+    a = arm()
+    gi = me.vertex_groups[P + "RightForeArm"].index
+    pts = np.array([list(me.matrix_world @ v.co) for v in me.data.vertices
+                    if any(g.group == gi and g.weight > 0.95 for g in v.groups)])
+    far = pts[:, 0].min()                              # the cannon reaches out along -x in the rest pose
+    mids = []
+    for x0 in np.arange(far + 0.005, far + 0.095, 0.01):
+        sl = pts[(pts[:, 0] >= x0) & (pts[:, 0] < x0 + 0.01)]
+        mids.append([x0 + 0.005, (sl[:, 1].min() + sl[:, 1].max()) / 2, (sl[:, 2].min() + sl[:, 2].max()) / 2])
+    mids = np.array(mids)
+    c = mids.mean(axis=0)
+    axis = np.linalg.svd(mids - c)[2][0]
+    if axis[0] > 0:
+        axis = -axis
+    proj = pts @ axis
+    tip = pts[proj > proj.max() - 0.006]
+    mouth = c + axis * ((tip @ axis).mean() - c @ axis)
+    bpy.context.view_layer.objects.active = a
+    bpy.ops.object.mode_set(mode='EDIT')
+    eb = a.data.edit_bones[P + "RightForeArm"]
+    length = eb.length
+    eb.tail = eb.head + (a.matrix_world.inverted().to_3x3() @ Vector(axis)) * length
+    bpy.ops.object.mode_set(mode='OBJECT')
+    fa = a.data.bones[P + "RightForeArm"]
+    loc = (a.matrix_world @ fa.matrix_local).inverted() @ Vector(mouth)
+    print("cannon's mouth in the forearm bone's space:", tuple(round(v, 4) for v in loc))
+    return loc
+
+
 def from_source():
     """The whole road: the model as it was given, to the file the game loads."""
     bpy.ops.wm.read_homefile(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=SOURCE)
+    bpy.data.objects[[o.name for o in bpy.data.objects if o.type == 'MESH' and len(o.vertex_groups) > 10][0]].name = "Hero"
+    straighten()
     remove_right_hand()
+    rigid_plates()
+    cannon_bone()
     build_all()
     export()
 

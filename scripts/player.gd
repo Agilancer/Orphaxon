@@ -69,6 +69,7 @@ func _ready() -> void:
 func place(at: Vector3) -> void:
 	global_position = Vector3(at.x, at.y, 0.0)
 	velocity = Vector3.ZERO
+	reset_physics_interpolation()         # put there, not slid there
 
 
 func _set_duck(on: bool) -> void:
@@ -177,7 +178,7 @@ func _on_fired(mouth: Vector3) -> void:
 		from = global_position + Vector3(0, (0.75 if ducking else 1.2), 0) + dir * 0.45
 		mouth = Vector3(from.x, from.y, mouth.z)
 	Shot.fire(lv, mouth, _shot_aim, SHOT_SPEED)
-	Shot.muzzle_flash(self, to_local(mouth), _shot_aim.angle())
+	Shot.muzzle_flash(self, get_global_transform_interpolated().affine_inverse() * mouth, _shot_aim.angle())
 
 
 func _process(delta: float) -> void:

@@ -141,7 +141,17 @@ static func soft(col: Color, additive := true) -> StandardMaterial3D:
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	m.albedo_texture = soft_tex()
 	m.albedo_color = col
+	keep("soft_add" if additive else "soft_mix", m)
 	return m
+
+
+## Holds on to the first material of a kind for as long as the game runs. Materials made alike share one compiled
+## shader, and the engine throws that away when the last of them goes: without this, the first effect after a quiet
+## moment would stop the game for a third of a second while it was compiled again.
+static var _kept := {}
+static func keep(kind: String, m: Material) -> void:
+	if not _kept.has(kind):
+		_kept[kind] = m
 
 
 static func quad(size: Vector2) -> QuadMesh:

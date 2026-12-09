@@ -164,9 +164,10 @@ static func ring(parent: Node3D, at: Vector3, angle: float, from: float, to: flo
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.albedo_color = Color(0.08, 0.88, 0.5, alpha)
+	Art.keep("ring", m)
 	var hoop := Art.part(r, Art.torus(0.86, 1.0), m, Vector3.ZERO, Vector3(0, 38, 90))
 	hoop.scale = Vector3.ONE * from
-	var tw := r.create_tween()
+	var tw := r.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tw.tween_property(hoop, "scale", Vector3.ONE * to, time).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	tw.parallel().tween_property(m, "albedo_color:a", 0.0, time)
 	tw.tween_callback(r.queue_free)
@@ -229,7 +230,7 @@ static func muzzle_flash(parent: Node3D, at: Vector3, angle: float) -> void:
 	lamp.position = Vector3(0.3, 0.1, 1.0)
 	f.add_child(lamp)
 	spark.scale = Vector3.ONE * 0.6
-	var tw := f.create_tween()
+	var tw := f.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tw.tween_property(spark, "scale", Vector3.ONE, 0.03)
 	tw.tween_property(spark, "scale", Vector3.ONE * 0.05, 0.06)
 	tw.parallel().tween_property(glow, "albedo_color:a", 0.0, 0.07)
@@ -255,7 +256,7 @@ static func flash(lv: Node3D, at: Vector3, size: float, angle := 0.0) -> void:
 	Art.part(f, Art.quad(Vector2(5.0, 5.0) * size), glow, Vector3(0, 0, 0.1))
 	spark.scale = Vector3.ONE * size * 0.6
 	lv.add_child(f)
-	var tw := f.create_tween()
+	var tw := f.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tw.tween_property(spark, "scale", Vector3.ONE * size, 0.03)
 	tw.tween_property(spark, "scale", Vector3.ONE * 0.01, 0.05)
 	tw.parallel().tween_property(glow, "albedo_color:a", 0.0, 0.06)
@@ -298,7 +299,7 @@ static func impact(lv: Level, at: Vector3, dir := Vector2.RIGHT) -> void:
 	r.add_child(lamp)
 	mark.scale = Vector3.ONE * 0.15
 	spikes.scale = Vector3.ONE * 0.25
-	var tw := r.create_tween()
+	var tw := r.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tw.tween_property(mark, "scale", Vector3.ONE * 0.8, 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 	tw.parallel().tween_property(hoop, "scale", Vector3(1, 0.15, 1), 0.15)
 	tw.parallel().tween_property(spikes, "scale", Vector3.ONE, 0.09).set_ease(Tween.EASE_OUT)
@@ -311,7 +312,12 @@ static func impact(lv: Level, at: Vector3, dir := Vector2.RIGHT) -> void:
 	spray(lv, at + Vector3(0, 0, 0.5), back, 18, 75.0, 10.0, 0.42)
 
 
-func _process(delta: float) -> void:
+## Everything about a bolt moves on the game's clock, and is drawn smoothly between its ticks.
+func _physics_process(delta: float) -> void:
+	life -= delta
+	if life <= 0.0:
+		queue_free()
+		return
 	_age += delta
 	# from the cannon's depth onto the plane of play; the star at its nose alive
 	_vis.position.z = lerpf(_vis.position.z, 0.0, 1.0 - exp(-delta * 9.0))
@@ -323,13 +329,6 @@ func _process(delta: float) -> void:
 	if _ring <= 0.0 and _gone > 0.5:
 		_ring = RING_EVERY
 		ring(level, position + Vector3(0, 0, _vis.position.z), rotation.z, 0.1, 0.42, 0.24, 0.7)
-
-
-func _physics_process(delta: float) -> void:
-	life -= delta
-	if life <= 0.0:
-		queue_free()
-		return
 	var steps := maxi(1, ceili(vel.length() * delta / 0.3))
 	var step := Vector3(vel.x, vel.y, 0.0) * delta / steps
 	for i in steps:
