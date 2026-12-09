@@ -111,6 +111,48 @@ static func torus(inner: float, outer: float) -> TorusMesh:
 	return _meshes[key]
 
 
+static var _soft: GradientTexture2D
+
+
+## A round patch of light, bright in its middle and gone at its rim: what glows and flares are drawn with.
+static func soft_tex() -> GradientTexture2D:
+	if _soft == null:
+		var g := Gradient.new()
+		g.set_color(0, Color(1, 1, 1, 1))
+		g.set_color(1, Color(1, 1, 1, 0))
+		g.add_point(0.35, Color(1, 1, 1, 0.42))
+		_soft = GradientTexture2D.new()
+		_soft.gradient = g
+		_soft.fill = GradientTexture2D.FILL_RADIAL
+		_soft.fill_from = Vector2(0.5, 0.5)
+		_soft.fill_to = Vector2(0.5, 0.0)
+		_soft.width = 64
+		_soft.height = 64
+	return _soft
+
+
+## A material of its own for a glow: a soft round patch of one colour, added to what is behind it (light on dark:
+## it does not show on white) or laid over it. Its colour's alpha can be faded.
+static func soft(col: Color, additive := true) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD if additive else BaseMaterial3D.BLEND_MODE_MIX
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.albedo_texture = soft_tex()
+	m.albedo_color = col
+	return m
+
+
+static func quad(size: Vector2) -> QuadMesh:
+	var key := "q%s" % size
+	if not _meshes.has(key):
+		var m := QuadMesh.new()
+		m.size = size
+		_meshes[key] = m
+	return _meshes[key]
+
+
 ## Adds one solid to a model.
 static func part(parent: Node3D, mesh: Mesh, m: Material, pos := Vector3.ZERO, rot_deg := Vector3.ZERO, scl := Vector3.ONE) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()

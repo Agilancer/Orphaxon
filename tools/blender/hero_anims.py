@@ -158,16 +158,47 @@ def leg(side, ankle, toes=0.0, knee=None, out=0.0):
     point(side + "ToeBase", Matrix.Rotation(math.radians(min(0.0, toes) * 0.0 + max(0.0, toes) * 0.25), 3, (1, 0, 0)) @ td)
 
 
-def curl_left_hand(deg):
-    """The left hand's fingers curled: his off hand is a loose fist, not a flat palm."""
+def left_fingers(amount):
+    """The left hand's fingers, from laid out flat (0) to a closed fist (1). Each finger bends most at its middle
+    joint, as a finger does; the thumb comes round from the side of the hand and lies across the front of the
+    curled fingers, its tip tucked in against them."""
     mw3 = arm().matrix_world.to_3x3()
+    b1 = arm().data.bones[P + "LeftHandThumb1"]
+    d = (mw3 @ (b1.tail_local - b1.head_local)).normalized()
+    to = Vector((0.8, 0.24, -0.5)).normalized()        # where the thumb lies in the fist: along the fingers, under them
+    r1 = Matrix.Identity(3).lerp(d.rotation_difference(to).to_matrix(), amount)
+    w = Vector((0.0, 1.0, 0.45))
+    w = (w - to * w.dot(to)).normalized()
+    flex = r1.inverted() @ to.cross(w)                 # the thumb's own joints bend its tip in under the fingers
+    bend = (65.0, 85.0, 50.0)
     for n in FINGERS:
         b = pb(n)
         rest = mw3 @ b.bone.matrix_local.to_3x3()
-        axis = (0, 1, 0) if "Thumb" not in n else (0.3, 0.6, -0.74)
-        k = deg * (0.6 if "Thumb" in n else 1.0)
-        rw = Matrix.Rotation(math.radians(k), 3, Vector(axis).normalized())
+        j = int(n[-1]) - 1
+        if "Thumb" in n:
+            rw = r1 if j == 0 else Matrix.Rotation(math.radians((22.0, 28.0)[j - 1] * amount), 3, flex)
+        else:
+            rw = Matrix.Rotation(math.radians(bend[j] * amount), 3, (0, 1, 0))
         b.rotation_quaternion = (rest.inverted() @ rw @ rest).to_quaternion()
+    upd()
+
+
+def left_hand(direction, palm):
+    """Lays the left hand along `direction` with its palm facing `palm` (both in the world): how the hand is
+    turned at the wrist is said outright, not left to chance."""
+    b = pb("LeftHand")
+    mw = arm().matrix_world
+    rest = mw.to_3x3() @ b.bone.matrix_local.to_3x3()
+    y0 = rest.col[1].normalized()                      # along the hand as modelled, and its palm: down
+    p0 = Vector((0, 0, -1))
+    p0 = (p0 - y0 * p0.dot(y0)).normalized()
+    y1 = Vector(direction).normalized()
+    p1 = Vector(palm)
+    p1 = (p1 - y1 * p1.dot(y1)).normalized()
+    was = Matrix((y0, p0, y0.cross(p0))).transposed()
+    now = Matrix((y1, p1, y1.cross(p1))).transposed()
+    h = (mw @ b.matrix).translation.copy()
+    b.matrix = mw.inverted() @ (Matrix.Translation(h) @ ((now @ was.inverted()) @ rest).to_4x4())
     upd()
 
 
@@ -212,8 +243,8 @@ def finish(a, last, loop):
 
 # ---- the legs' clips ---------------------------------------------------------------------------------------------------
 
-STRIDE = 0.2              # how far ahead of and behind him a foot lands and leaves, model units
-CONTACT = 0.28            # the share of a run cycle a foot is on the ground
+STRIDE = 0.24             # how far ahead of and behind him a foot lands and leaves, model units
+CONTACT = 0.26            # the share of a run cycle a foot is on the ground (the rest of the time he is in the air)
 RUN_FRAMES = 18
 
 
@@ -239,34 +270,93 @@ def _smooth(x):
     return x * x * (3.0 - 2.0 * x)
 
 
+def _through(pts, s):
+    """A smooth curve through the points (s, value...) at s: each value eased between its neighbours with the
+    slope the points either side of them give."""
+    for i in range(len(pts) - 1):
+        if s <= pts[i + 1][0] or i == len(pts) - 2:
+            p0 = pts[max(i - 1, 0)]
+            p1, p2 = pts[i], pts[i + 1]
+            p3 = pts[min(i + 2, len(pts) - 1)]
+            u = (s - p1[0]) / (p2[0] - p1[0])
+            out = []
+            for k in range(1, len(p1)):
+                m1 = (p2[k] - p0[k]) / (p2[0] - p0[0]) * (p2[0] - p1[0])
+                m2 = (p3[k] - p1[k]) / (p3[0] - p1[0]) * (p2[0] - p1[0])
+                out.append((2 * u ** 3 - 3 * u ** 2 + 1) * p1[k] + (u ** 3 - 2 * u ** 2 + u) * m1
+                           + (-2 * u ** 3 + 3 * u ** 2) * p2[k] + (u ** 3 - u ** 2) * m2)
+            return out
+
+
+def foot_turn(toes):
+    """What the ankle must do for the foot to turn `toes` degrees down about the ball of the foot, which stays
+    where it is on the ground: how far forward it travels, and how far it rises (a little more if the tip of the
+    toes would otherwise go lower than the ball)."""
+    mw = arm().matrix_world.to_3x3()
+    fb = arm().data.bones[P + "RightFoot"]
+    tb = arm().data.bones[P + "RightToeBase"]
+    d0 = mw @ (fb.tail_local - fb.head_local)
+    t0 = mw @ (tb.tail_local - tb.head_local)
+    d = Matrix.Rotation(math.radians(toes), 3, (1, 0, 0)) @ d0
+    t = Matrix.Rotation(math.radians(max(0.0, toes) * 0.25), 3, (1, 0, 0)) @ t0
+    ball = d0.z - d.z
+    return (d.y - d0.y) if toes > 0.0 else 0.0, max(0.0, ball, ball + t0.z - t.z)
+
+
+TRACK = 0.065             # how far to its own side of his middle line each foot runs, model units (14 cm in the game)
+TOE_OFF = 50.0            # degrees the toes point down as the foot leaves the ground
+HOP = 0.035               # how far both feet rise with him through each flight, model units
+
+
+def flight():
+    """A foot in the air, from leaving the ground to landing: (share of the flight, forward, up, toes down in
+    degrees). It leaves where the push-off left it, trails long behind him with the heel rising, folds heel to
+    seat, drives through knee first, reaches out ahead, and is already coming back when it lands."""
+    fwd, up = foot_turn(TOE_OFF)
+    return [
+        (0.00, -STRIDE + fwd, up, TOE_OFF),
+        (0.16, -STRIDE - 0.065, 0.19, 80.0),
+        (0.36, -0.17, 0.29, 74.0),
+        (0.56, 0.07, 0.23, 38.0),
+        (0.76, STRIDE + 0.02, 0.16, 6.0),
+        (0.91, STRIDE + 0.045, 0.07, -12.0),
+        (1.00, STRIDE, 0.0, -14.0),
+    ]
+
+
 def run_foot(ph):
-    """Where a foot's ankle is (forward, up, toes down in degrees) at phase ph of the cycle. On the ground it is
-    carried straight back at one speed, so that at the right playing rate it stays where it was planted; in the air
-    it trails long behind him an instant, drives through with the knee high, reaches, and is already coming back
-    when it lands."""
+    """Where a foot's ankle is (forward, up, toes down in degrees) at phase ph of the cycle. On the ground the foot
+    is carried straight back at one speed, so that at the right playing rate it stays where it was planted: it
+    lands heel first, and leaves off the toes, turning about the ball of the foot while the heel peels up. In the
+    air it follows flight(), and rises with the rest of him while neither foot is down."""
     if ph < CONTACT:
         s = ph / CONTACT
-        return STRIDE * (1.0 - 2.0 * s), 0.0, -12.0 * (1.0 - s) ** 2 + 30.0 * s ** 3
-    s = (ph - CONTACT) / (1.0 - CONTACT)
-    x = -STRIDE + (2.0 * STRIDE + 0.035) * _smooth((s - 0.1) / 0.72)
-    x -= 0.045 * math.sin(math.pi * min(1.0, s / 0.22)) if s < 0.22 else 0.0
-    x -= 0.035 * _smooth((s - 0.84) / 0.16)
-    z = 0.2 * math.sin(math.pi * s) ** 1.35 * (1.0 - 0.2 * s) + 0.012 * math.sin(math.pi * s)
-    toes = 30.0 + 26.0 * math.sin(math.pi * min(1.0, s * 2.0)) - 42.0 * s * s
-    return x, z, toes
+        toes = -14.0 * (1.0 - s) ** 2 + TOE_OFF * s ** 3
+        fwd, up = foot_turn(toes)
+        return STRIDE * (1.0 - 2.0 * s) + fwd, up, toes
+    x, z, toes = _through(flight(), (ph - CONTACT) / (1.0 - CONTACT))
+    lift = -math.cos(4.0 * math.pi * (ph - CONTACT * 0.5))
+    return x, z + HOP * max(0.0, lift - 0.07) / 0.93, toes
 
 
 def pose_run(t):
-    """One instant of the run, t in 0..1 round the cycle. He leans into it; the hips swing and roll, and the chest
-    turns against them."""
+    """One instant of the run, t in 0..1 round the cycle (the right foot lands at 0, the left at a half). A sprint:
+    he leans hard into it, is off the ground for nearly half of every stride and rises through each flight, his
+    hips swing and roll with the legs and his chest turns against them."""
     reset()
-    swing = math.sin(2.0 * math.pi * t)
-    bob = -0.062 - 0.02 * math.cos(4.0 * math.pi * t)
-    hips((0, 0.03, bob), lean=14.0, yaw=8.0 * swing, roll=3.0 * swing)
-    chest_base(10.0, yaw=-5.0 * swing)
+    swing = math.cos(2.0 * math.pi * (t - CONTACT * 0.5))          # +1 with the right foot under him, -1 the left
+    lift = -math.cos(4.0 * math.pi * (t - CONTACT * 0.5))          # lowest over each planted foot, highest in flight
+    reach = math.cos(2.0 * math.pi * t)                            # +1 as the right leg reaches ahead and lands
+    hips((0, 0.04, -0.056 + 0.042 * lift), lean=19.0 - 2.0 * lift, yaw=10.0 * reach, roll=3.5 * swing)
+    chest_base(17.0 - 1.5 * lift, yaw=-7.0 * reach)
+    # His legs run under his hips, as a runner's do: the model stands with its feet half a metre apart, and
+    # carried into the run that is a straddle. Each foot tracks TRACK to its own side of his middle line, and the
+    # knees point the way he is going.
     for side, ph in (("Right", t % 1.0), ("Left", (t + 0.5) % 1.0)):
         x, z, toes = run_foot(ph)
-        leg(side, (0.0, x, z), toes=toes, knee=V(0.1 if side == "Right" else -0.1, 1, 0.3))
+        out = 1.0 if side == "Right" else -1.0
+        own = -rest_head(side + "Foot").x            # how far to its own side the foot stands at rest
+        leg(side, (out * TRACK - own, x, z), toes=toes, knee=V(out * 0.02, 1, 0.3))
 
 
 def run():
@@ -375,22 +465,34 @@ def duck():
 
 # ---- the chest, head and arms ------------------------------------------------------------------------------------------
 
-def left_reach(target, pole, hand_dir=None):
+def left_reach(target, pole, hand_dir=None, palm=None, wrist=0.0):
+    """The left arm reaches its wrist to the target, the elbow pushed toward the pole. The hand carries on along
+    the forearm (bent back `wrist` degrees, or laid along hand_dir if that is given), its palm facing `palm`."""
     two_bone("LeftArm", "LeftForeArm", target, pole)
     fd = (head("LeftHand") - head("LeftForeArm")).normalized()
-    point("LeftHand", Vector(hand_dir).normalized() if hand_dir is not None else fd)
+    d = Vector(hand_dir).normalized() if hand_dir is not None else fd
+    if palm is None:
+        point("LeftHand", d)
+        return
+    p = Vector(palm)
+    if hand_dir is None and wrist:
+        back = -(p - fd * p.dot(fd)).normalized()                  # the back of the hand
+        d = (fd * math.cos(math.radians(wrist)) + back * math.sin(math.radians(wrist))).normalized()
+    left_hand(d, p)
 
 
-def fist_tucked(fwd=0.11, drop=-0.2):
-    """The off hand a closed fist held in at his side, inside his outline."""
+def fist_tucked(fwd=0.085, drop=-0.215):
+    """The off hand a closed fist carried at his side: the forearm hanging a little ahead of the elbow, the wrist
+    straight, the palm toward his body and the thumb on top."""
     point("LeftShoulder", V(-1, 0.1, -0.05))
-    left_reach(head("LeftArm") + V(-0.03, fwd, drop), V(-0.5, -1, -0.3), hand_dir=V(0.25, 1, 0.1))
-    curl_left_hand(74)
+    left_reach(head("LeftArm") + V(-0.035, fwd, drop), V(-0.55, -1, -0.25), palm=V(1, 0.1, 0), wrist=8.0)
+    left_fingers(1.0)
 
 
 def brace(cd, along=0.075, lift=0.068):
-    """The off hand laid flat on top of the cannon, behind its middle, fingers across it. If the cannon is out of
-    its reach, a fist at his side instead (a hand hovering short of the barrel is worse than none on it)."""
+    """The off hand laid flat on top of the cannon, behind its middle, fingers across it and a little bent over
+    it, palm down on it. If the cannon is out of its reach, a fist at his side instead (a hand hovering short of
+    the barrel is worse than none on it)."""
     e = head("RightForeArm")
     c = Vector(cd).normalized()
     up = Vector((0, 0, 1))
@@ -399,42 +501,62 @@ def brace(cd, along=0.075, lift=0.068):
         top = V(0, -1, 0) - c * V(0, -1, 0).dot(c)
     top.normalize()
     want = e + c * along + top * lift
-    left_reach(want, V(-0.6, -0.3, -0.7), hand_dir=c * 0.8 + V(0.6, 0, 0) - top * 0.12)
+    left_reach(want, V(-0.6, -0.3, -0.7), hand_dir=c * 0.8 + V(0.6, 0, 0) - top * 0.12, palm=-top)
     if (head("LeftHand") - want).length > 0.022:
         fist_tucked()
         return False
-    curl_left_hand(14)
+    left_fingers(0.22)
     return True
 
 
-def pose_aim(kind, breath=0.0, sw=0.0):
-    """The upper body for one aim, built over the standing legs.
+def _mix(a, b, k):
+    return (a * (1.0 - k) + b * k).normalized()
+
+
+def pose_aim(kind, breath=0.0, sw=0.0, t=0.0):
+    """The upper body for one aim, built over the standing legs (ready_run: over the run itself at t).
 
     ready      between shots: the cannon carried level and well out ahead of his chest, the off fist at his side
-    ready_run  the same on the run (sw: the off arm's swing, -1..1)
+    ready_run  sprinting between shots: both arms pump against the legs, the cannon swinging from low behind his
+               hip to up ahead of his chest, the off fist the other way; his head stays up, looking ahead
     fwd, dup, ddown   firing: the cannon brought up and out along the aim at upper-chest height, the elbow a
                little bent, its shoulder leading slightly, the head lowered a touch toward it, the off hand flat on
                top of it (after a reference the client gave, taken less far at his word)
     up, down   the elbow held out ahead of him and the cannon upright from it, clear in front of his visor; or
                hanging straight down from it, clear of his chest and legs"""
-    pose_stand()
     z = (0, 0, 1)
     b = breath
-    if kind in ("ready", "ready_run"):
+    if kind == "ready_run":
+        pose_run(t)
+        pump = -math.cos(2.0 * math.pi * t)     # +1 as the left leg reaches ahead: cannon arm forward, off arm back
+        k = 0.5 + 0.5 * pump
+        # the chest turns further against the hips, with the arms
+        turn("Spine1", z, 4.0 * pump)
+        turn("Spine2", z, 5.0 * pump)
+        pitch("Spine1", 1)
+        pitch("Spine2", 2)
+        point("RightShoulder", _mix(V(1, -0.1, -0.08), V(1, 0.4, 0.04), k))
+        point("RightArm", _mix(V(0.2, -0.5, -0.86), V(0.16, 0.6, -0.78), k))
+        point("RightForeArm", _mix(V(0.05, 0.9, -0.44), V(-0.08, 0.88, 0.46), k))
+        point("LeftShoulder", _mix(V(-1, 0.35, 0.02), V(-1, -0.12, -0.06), k))
+        la = head("LeftArm")
+        # the elbow stays bent, as a runner's does: the fist comes up in front of his chest and back to his hip
+        fist = (la + V(-0.02, 0.135, -0.045)) * (1.0 - k) + (la + V(-0.06, -0.085, -0.185)) * k
+        left_reach(fist, V(-0.5, -1, -0.45), palm=V(1, 0.1, 0), wrist=6.0)       # a fist, thumb on top, wrist straight
+        left_fingers(1.0)
+        # the head up out of the lean, looking where he is going
+        pitch("Neck", -8)
+        pitch("Head", -9)
+        return
+    pose_stand()
+    if kind == "ready":
         pitch("Spine1", 2 + 1.0 * b)
         pitch("Spine2", 3 + 0.8 * b)
         point("RightShoulder", V(1, 0.22, -0.06 + 0.07 * b))
-        point("RightArm", V(0.2, 0.38 + 0.05 * sw, -0.9))
-        point("RightForeArm", V(0.03, 1.0, 0.05 + 0.04 * b - 0.04 * abs(sw)))
-        if kind == "ready":
-            fist_tucked()
-            point("LeftShoulder", V(-1, 0.1, -0.05 + 0.07 * b))
-        else:
-            # the off arm pumps against the legs
-            point("LeftShoulder", V(-1, 0.1 + 0.2 * sw, -0.05))
-            left_reach(head("LeftArm") + V(-0.04, 0.07 + 0.17 * sw, -0.19 + 0.05 * abs(sw)), V(-0.4, -1, -0.5),
-                       hand_dir=V(0.2, 1, 0.3 + 0.3 * sw))
-            curl_left_hand(74)
+        point("RightArm", V(0.2, 0.38, -0.9))
+        point("RightForeArm", V(0.03, 1.0, 0.05 + 0.04 * b))
+        fist_tucked()
+        point("LeftShoulder", V(-1, 0.1, -0.05 + 0.07 * b))
         pitch("Neck", 3)
         pitch("Head", 2 - 1.0 * b)
     elif kind == "fwd":
@@ -523,11 +645,11 @@ def ready():
 
 
 def ready_run():
-    """The carry on the run, the same length as the run and in step with it."""
+    """The arms and chest of the sprint, the same length as the run and in step with it."""
     a = new_action("ready_run")
     for f in range(RUN_FRAMES + 1):
         t = (f % RUN_FRAMES) / RUN_FRAMES
-        pose_aim("ready_run", 0.0, math.cos(2.0 * math.pi * t))
+        pose_aim("ready_run", t=t)
         key(f, UPPER)
     finish(a, RUN_FRAMES, True)
 
@@ -561,7 +683,7 @@ def spin():
     point("LeftShoulder", V(-1, 0.4, -0.25))
     shin = (head("LeftLeg") + head("LeftFoot")) * 0.5
     left_reach(shin + V(-0.07, 0.04, 0.0), V(-1, -0.3, -0.4))
-    curl_left_hand(76)
+    left_fingers(1.0)
     local = {b.name: b.rotation_quaternion.copy() for b in arm().pose.bones if b.name != P + "Hips"}
     # the middle of the ball: the mean of its joints, so that it turns in place
     pts = [head(n) for n in ("Hips", "Spine2", "Head", "LeftLeg", "RightLeg", "LeftFoot", "RightFoot", "RightForeArm")]
@@ -609,6 +731,9 @@ def show(base, aim_kind=None, frame=0, kick=0.0):
     """Poses him as the game would: a base clip's frame with an aim over it. For looking at."""
     fn = {"stand": pose_stand, "duck": pose_duck, "jump": pose_jump, "fall": pose_fall, "push": pose_push,
           "air_down": pose_air_down}
+    if base == "run" and aim_kind == "ready_run":
+        pose_aim("ready_run", t=frame / RUN_FRAMES)       # made over the run itself
+        return
     if aim_kind:
         t = frame / RUN_FRAMES
         pose_aim(aim_kind, 0.0, math.cos(2.0 * math.pi * t))
@@ -675,9 +800,6 @@ def from_source():
 
 
 def export():
-    for o in list(bpy.data.objects):
-        if o.type == 'MESH' and o.name != "Hero":
-            bpy.data.objects.remove(o)        # the importer's bone-shape sphere
     a = bpy.data.actions.get("_preview")
     if a:
         bpy.data.actions.remove(a)
