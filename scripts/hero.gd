@@ -26,7 +26,7 @@ const SCALE := HEIGHT / MODEL_HEIGHT
 const BASES := ["stand", "run", "jump", "fall", "air_down", "land", "duck"]
 const AIMS := ["ready", "ready_run", "aim_fwd", "aim_dup", "aim_up", "aim_ddown", "aim_down"]
 const LOOPS := ["stand", "run", "duck", "spin", "ready", "ready_run"]
-const CANNON := 0.262                 # elbow to muzzle, as modelled
+const MOUTH := Vector3(0.0193, 0.2442, 0.0196)   # the middle of the cannon's mouth in the forearm bone's own space, as modelled (hero_anims.py cannon_bone)
 const RUN_CLIP := 0.6                 # the run clip's length, seconds
 const RUN_GROUND := 0.48 * SCALE / 0.26   # metres of floor one run cycle covers: a foot's travel on the ground over its share of the cycle
 const CHEST_TWIST := 15.0             # degrees his chest is turned toward the camera
@@ -231,14 +231,24 @@ func snap(dir: int) -> void:
 	facing = dir
 	_yaw = PI * 0.5 * dir
 	_model.rotation.y = _yaw
+	if _model.is_inside_tree():
+		_model.reset_physics_interpolation()       # at once: not swept round between two steps
+
+
+## The turn is made on the game's clock (and drawn smoothly between its steps), like everything else that moves him.
+func _physics_process(delta: float) -> void:
+	# he faces along the tunnel, and turns through facing the camera (yaw 0), never through showing it his back
+	_yaw = lerpf(_yaw, PI * 0.5 * facing, 1.0 - exp(-delta * 18.0))
+	_model.rotation.y = _yaw
 
 
 ## The cannon's mouth, in the world.
 func muzzle() -> Vector3:
 	if _forearm < 0:
 		return global_position + Vector3(0, 1.2, 0)
-	var xf := skel.global_transform * skel.get_bone_global_pose(_forearm)
-	return xf.origin + xf.basis.y.normalized() * CANNON * SCALE
+	# where the skeleton is drawn this frame (between two steps of the game's clock), not where the last step left it
+	var xf := skel.get_global_transform_interpolated() * skel.get_bone_global_pose(_forearm)
+	return xf * MOUTH
 
 
 func _process(delta: float) -> void:
@@ -248,9 +258,6 @@ func _process(delta: float) -> void:
 		_snap -= 1
 		if _snap == 0:
 			_aim_tr.xfade_time = AIM_FADE
-	# he faces along the tunnel, and turns through facing the camera (yaw 0), never through showing it his back
-	_yaw = lerpf(_yaw, PI * 0.5 * facing, 1.0 - exp(-delta * 18.0))
-	_model.rotation.y = _yaw
 	# his chest toward the camera, whichever way he faces (none of it in the somersault, or square on in the turn).
 	# Facing right the cannon is the arm nearer the camera, and the turn draws its shoulder back: raised, the arm
 	# would cover his helmet, and hung straight down it would lie against his body. So for those aims the turn is

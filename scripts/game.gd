@@ -15,6 +15,7 @@ var cam: Camera3D
 var _cam_at := Vector2.ZERO
 var _view := VIEW_HALL
 var _floor_y := 0.0               # the height he last stood at: the camera rides this, not every jump
+var _lead := 1.0                  # how far ahead of him the camera looks, eased from one side to the other as he turns
 var _rim: DirectionalLight3D
 var _contact: MeshInstance3D      # the dark under his feet in the tunnel
 var _contact_mat: StandardMaterial3D
@@ -93,6 +94,10 @@ func _ready() -> void:
 	cam.fov = CAM_FOV
 	cam.near = 1.0
 	cam.far = 90.0
+	# The game's clock ticks 60 times a second whatever the screen's rate; what moves on it (he, the bolts, the
+	# spheres) is drawn smoothly between ticks (project setting physics_interpolation). The camera is moved every
+	# frame from where he is drawn, so it is left out of that.
+	cam.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_child(cam)
 	cam.make_current()
 
@@ -106,6 +111,13 @@ func _ready() -> void:
 	_floor_y = level.start.y
 	_cam_at = _cam_goal()
 	_place_cam()
+	# The first bolt, flash and burst would each stop the game for a moment while their looks are made ready. One of
+	# each is set off now, far behind the rock in front of the camera, where it is drawn but cannot be seen.
+	var hidden := level.start + Vector3(3.0, 2.0, -30.0)
+	Shot.fire(level, hidden, Vector2.RIGHT, 0.1).life = 0.15
+	Shot.muzzle_flash(level, hidden, 0.0)
+	Shot.flash(level, hidden, 0.5)
+	Shot.impact(level, hidden)
 
 	# In the tunnel his shadow is lost on the dark rock, so there he has a soft dark patch under his feet instead.
 	var grad := Gradient.new()
@@ -129,6 +141,7 @@ func _ready() -> void:
 	_contact.mesh = disc
 	_contact.material_override = _contact_mat
 	_contact.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_contact.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF      # placed every frame, like the camera
 	add_child(_contact)
 
 	var ui := CanvasLayer.new()
@@ -172,17 +185,22 @@ func _cam_goal() -> Vector2:
 	var half_h := _view * 0.5
 	var vs := get_viewport().get_visible_rect().size
 	var half_w := half_h * vs.x / maxf(1.0, vs.y)
-	var p := player.global_position
+	var p := _drawn()
 	if player.is_on_floor():
 		_floor_y = p.y
 	var y := _floor_y + _view * 0.24
 	y = clampf(y, p.y + 1.0 - half_h * 0.55, p.y + 1.0 + half_h * 0.62)
-	var goal := Vector2(p.x + player.facing * 1.6, y)
+	var goal := Vector2(p.x + _lead * 1.6, y)
 	# at the tunnel's far end the picture stops a little short of the rock's end, so that nothing past it shows
 	# behind the cave's back wall
 	goal.x = clampf(goal.x, level.x_min + half_w * 1.12, level.w - half_w)
 	goal.y = level.h * 0.5 if level.h <= half_h * 2.0 else clampf(goal.y, half_h, level.h - half_h)
 	return goal
+
+
+## Where he is drawn this frame: between two ticks of the game's clock.
+func _drawn() -> Vector3:
+	return player.get_global_transform_interpolated().origin
 
 
 func _place_cam() -> void:
@@ -191,18 +209,21 @@ func _place_cam() -> void:
 
 
 func _process(delta: float) -> void:
-	var want := VIEW_ROOM if player.global_position.x > level.room_x + 1.5 else VIEW_HALL
+	var p := _drawn()
+	var want := VIEW_ROOM if p.x > level.room_x + 1.5 else VIEW_HALL
 	_view = lerpf(_view, want, 1.0 - exp(-delta * 2.2))
+	# The camera keeps him at a fixed place in the picture along the way he runs (anything looser shows as him
+	# sliding about the screen); only the look ahead swings over, slowly, when he turns.
+	_lead = lerpf(_lead, float(player.facing), 1.0 - exp(-delta * 2.5))
 	var goal := _cam_goal()
-	_cam_at.x = lerpf(_cam_at.x, goal.x, 1.0 - exp(-delta * 6.0))
+	_cam_at.x = lerpf(_cam_at.x, goal.x, 1.0 - exp(-delta * 14.0))
 	_cam_at.y = lerpf(_cam_at.y, goal.y, 1.0 - exp(-delta * 5.0))
 	_place_cam()
 	# On the dark rock of the tunnel his own lights are turned up, so his whole outline stands off it, and the patch
 	# under his feet is shown; both ease out through the doorway into the room.
-	var p := player.global_position
 	var deep := clampf(-p.x / 3.0, 0.0, 1.0)
-	_rim.light_energy = lerpf(2.6, 5.5, deep)
-	player.lamp.light_energy = lerpf(5.0, 11.0, deep)
+	_rim.light_energy = lerpf(2.6, 4.2, deep)
+	player.lamp.light_energy = lerpf(5.0, 5.5, deep)
 	_contact.visible = deep > 0.0
 	if _contact.visible:
 		var ground := level.cave_floor(p.x)

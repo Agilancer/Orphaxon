@@ -2,13 +2,13 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cke1q4g37l1h7"
+uid="uid://8ei0s7hvwm56"
 path="res://.godot/imported/hero_armored_warrior_3d_model_basecolor.jpg-59d191e880e5f085893800feb377e228.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "27ca52a74ed96d2b7604f8859e4cfc22"
+"md5": "c87e2f85040c17cb19773521654a3642"
 }
 
 [deps]
@@ -39,5 +39,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=1024
+process/size_limit=0
 detect_3d/compress_to=1
