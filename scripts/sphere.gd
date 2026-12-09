@@ -41,8 +41,8 @@ func hit(dir: Vector2, at: Vector3) -> void:
 	_spin = Vector3(randf_range(-1, 1), randf_range(-1, 1), -dir.x * 3.0) * 4.0
 	_squash = 1.0
 	_squash_dir = Vector3(dir.x, dir.y, 0.0).normalized()
-	Shot.flash(level, at + Vector3(0, 0, 0.3), 0.5)
-	Art.burst(level, at + Vector3(0, 0, 0.3), Shot.COL, 10, 7.0, 0.14, 0.32)
+	Shot.flash(level, at + Vector3(0, 0, 0.3), 0.5, dir.angle())
+	Shot.spray(level, at + Vector3(0, 0, 0.3), (-dir).angle(), 12, 70.0, 8.0, 0.34)
 
 
 ## Carried ahead of his body: from the point `from` of him it is put `reach` away along dir, and given his speed that

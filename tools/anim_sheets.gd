@@ -23,6 +23,12 @@ func _init() -> void:
 	_run.call_deferred()
 
 
+## The upper body's clip, and with it where the cannon is to point (the hero holds the barrel to that line).
+func aim(n: String, at_once := false) -> void:
+	h.set_aim(n, at_once)
+	h.set_aim_angle(deg_to_rad({"aim_dup": 45.0, "aim_up": 90.0, "aim_ddown": -45.0, "aim_down": -90.0}.get(n, 0.0)))
+
+
 func wait(sec: float) -> void:
 	await create_timer(sec, true, false, true).timeout       # in real time, whatever the game's speed
 
@@ -46,7 +52,7 @@ func strip(name: String, setup: Callable, n: int, gap: float, settle := 0.35) ->
 	run_speed = 0.0
 	h.set_spin(false)
 	h.set_base("stand")
-	h.set_aim("ready")
+	aim("ready")
 	h.facing = 1
 	await wait(0.4)
 	var pre = setup.call(0)
@@ -93,10 +99,15 @@ func _run() -> void:
 		return func(i: int):
 			if i == 0:
 				h.set_base(b)
-				h.set_aim(a)
+				aim(a)
 				run_speed = Player.RUN if b == "run" else 0.0
 	await strip("01_stand", base.call("stand", "ready"), 5, 0.27)
 	await strip("02_run", base.call("run", "ready_run"), 10, 0.038)
+	# the run seen from in front of him (the game never shows it so, but it is where his legs' spacing is judged)
+	var side_view: Transform3D = G.cam.global_transform
+	G.cam.look_at_from_position(at + Vector3(6.5, 0.15, 0.0), at, Vector3.UP)
+	await strip("02c_run_from_the_front", base.call("run", "ready_run"), 10, 0.038)
+	G.cam.global_transform = side_view
 	await strip("02b_run_firing", base.call("run", "aim_fwd"), 5, 0.076)
 	await strip("03_run_aim_45_up", base.call("run", "aim_dup"), 5, 0.076)
 	await strip("04_run_aim_45_down", base.call("run", "aim_ddown"), 5, 0.076)
@@ -104,15 +115,15 @@ func _run() -> void:
 	var order := ["ready", "aim_fwd", "aim_dup", "aim_up", "aim_ddown"]
 	var aims := func(i: int):
 		if i > 0:
-			h.set_aim(order[i - 1])
-			return create_timer(0.03, true, false, true).timeout
+			aim(order[i - 1])
+			return create_timer(1.5, true, false, true).timeout      # 0.15 s of game time: the pose settled
 	await strip("06_stand_aims", aims, 5, 0.3)
 	var recoil := func(i: int):
 		if i == 1:
-			h.set_aim("aim_fwd", true)     # a shot: from the ready carry into the firing pose at once, kicked back, settling
+			aim("aim_fwd", true)     # a shot: from the ready carry into the firing pose at once, kicked back, settling
 			h.recoil()
 		elif i == 9:
-			h.set_aim("ready")
+			aim("ready")
 	await strip("07_fire_from_ready", recoil, 10, 0.04, 0.5)
 	var jump := func(i: int):
 		if i == 1:
@@ -126,7 +137,7 @@ func _run() -> void:
 			h.set_base("jump")
 		elif i == 2:
 			h.set_base("air_down")      # as the game does it: the legs go back as the aim goes down, and the shot
-			h.set_aim("aim_down", true)   # takes the pose at once
+			aim("aim_down", true)   # takes the pose at once
 			h.recoil()
 	await strip("09b_jump_then_fire_down", down_shot, 8, 0.04)
 	await strip("09c_jump_aim_45_down", base.call("jump", "aim_ddown"), 5, 0.1)
@@ -153,8 +164,8 @@ func _run() -> void:
 		if i == 0:
 			h.set_base("duck")
 		else:
-			h.set_aim(order[i - 1])
-			return create_timer(0.03, true, false, true).timeout
+			aim(order[i - 1])
+			return create_timer(1.5, true, false, true).timeout      # 0.15 s of game time: the pose settled
 	await strip("13_duck_aims", duck_aims, 5, 0.3)
 	var land := func(i: int):
 		if i == 0:
@@ -174,14 +185,27 @@ func _run() -> void:
 		if i == 0:
 			h.facing = -1
 			h.set_base("run")
-			h.set_aim("ready_run")
+			aim("ready_run")
 			run_speed = Player.RUN
 	await strip("16_run_facing_left", left, 5, 0.076)
 	var left_aims := func(i: int):
 		if i == 0:
 			h.facing = -1
 		else:
-			h.set_aim(["ready", "aim_fwd", "aim_dup", "aim_up", "aim_ddown"][i - 1])
-			return create_timer(0.03, true, false, true).timeout
+			aim(["ready", "aim_fwd", "aim_dup", "aim_up", "aim_ddown"][i - 1])
+			return create_timer(1.5, true, false, true).timeout      # 0.15 s of game time: the pose settled
 	await strip("17_aims_facing_left", left_aims, 5, 0.3)
+	# his left hand close up, facing left (it is the hand toward the camera then): in the carry and each aim, on the
+	# run, and facing right in the firing pose, where it lies on the cannon
+	var wide: Transform3D = G.cam.global_transform
+	G.cam.global_position = Vector3(at.x - 0.25, at.y + 0.2, 0.75 / tan(deg_to_rad(15.0)))
+	await strip("18_left_hand_aims", left_aims, 5, 0.3)
+	await strip("19_left_hand_run", left, 10, 0.038)
+	G.cam.global_position = Vector3(at.x + 0.45, at.y + 0.3, 0.75 / tan(deg_to_rad(15.0)))
+	var right_fire := func(i: int):
+		if i > 0:
+			aim(["aim_fwd", "aim_dup", "aim_ddown", "ready", "aim_fwd"][i - 1])
+			return create_timer(1.5, true, false, true).timeout
+	await strip("20_left_hand_on_the_cannon", right_fire, 5, 0.3)
+	G.cam.global_transform = wide
 	quit()

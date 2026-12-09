@@ -37,6 +37,7 @@ var _fire_cd := 0.0
 var _was_floor := true
 var _land := 0.0
 var _firing := 0.0                    # seconds the firing pose is held after a shot
+var _shot_aim := Vector2.RIGHT        # his aim when the shot now leaving was fired
 
 
 func _ready() -> void:
@@ -53,6 +54,7 @@ func _ready() -> void:
 	add_child(_col)
 	hero = Hero.new()
 	add_child(hero)
+	hero.fired.connect(_on_fired)
 	# his armour is dark: a light of his own (layer 2: it falls on him and nothing else), toward the camera and
 	# above, brings out its plates
 	lamp = OmniLight3D.new()
@@ -153,28 +155,29 @@ func _physics_process(delta: float) -> void:
 		_fire()
 
 
-## Where the cannon's mouth is in each firing pose, from his feet: ahead of him, and up (tools/muzzle_probe.gd
-## measures these).
-const MUZZLE := {"aim_fwd": Vector2(0.93, 1.47), "aim_dup": Vector2(0.79, 1.94), "aim_up": Vector2(0.47, 2.3),
-	"aim_ddown": Vector2(0.77, 1.0), "aim_down": Vector2(0.52, 0.96)}
-const DUCK_DROP := 0.47
-
-
 func _fire() -> void:
 	_fire_cd = FIRE_GAP
 	spinning = false                      # firing opens the somersault out
 	hero.set_spin(false)
 	_firing = 0.7
-	var clip := _aim_clip()
-	hero.set_aim(clip, true)              # into the firing pose at once: the bolt leaves from the cannon's mouth
-	hero.recoil()
-	var m: Vector2 = MUZZLE[clip]
-	var from := global_position + Vector3(m.x * facing, m.y - (DUCK_DROP if ducking else 0.0), 0.0)
+	hero.snap(facing)                     # a shot does not wait for him to come round: he faces the way it goes
+	hero.set_aim(_aim_clip(), true)       # and is in the firing pose at once
+	hero.set_aim_angle(atan2(aim.y, absf(aim.x)))
+	_shot_aim = aim
+	hero.shoot()                          # the bolt leaves from the cannon's mouth as it is drawn: _on_fired
+
+
+## The bolt, from the cannon's mouth and along his aim. The flash at the mouth rides with him.
+func _on_fired(mouth: Vector3) -> void:
 	var lv := Game.inst.level
-	var chest := global_position + Vector3(0, (0.75 if ducking else 1.2), 0)
-	if lv.solid_at(from):
-		from = chest + Vector3(aim.x, aim.y, 0) * 0.45      # hard against a wall: from inside his reach
-	Shot.fire(lv, from, aim, SHOT_SPEED)
+	var dir := Vector3(_shot_aim.x, _shot_aim.y, 0.0)
+	var from := Vector3(mouth.x, mouth.y, 0.0)
+	if lv.solid_at(from) or lv.solid_at(from + dir * 0.4):
+		# hard against a wall: from inside his reach
+		from = global_position + Vector3(0, (0.75 if ducking else 1.2), 0) + dir * 0.45
+		mouth = Vector3(from.x, from.y, mouth.z)
+	Shot.fire(lv, mouth, _shot_aim, SHOT_SPEED)
+	Shot.muzzle_flash(self, to_local(mouth), _shot_aim.angle())
 
 
 func _process(delta: float) -> void:
@@ -198,6 +201,7 @@ func _process(delta: float) -> void:
 	if clip == "ready" and base == "run":
 		clip = "ready_run"
 	hero.set_aim(clip)
+	hero.set_aim_angle(atan2(aim.y, absf(aim.x)))
 
 
 ## The upper body's clip: the firing pose along the aim, or, aiming ahead with no shot lately, the cannon at rest.

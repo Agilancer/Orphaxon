@@ -125,6 +125,24 @@ func _run() -> void:
 		await shot(step[0])
 		release()
 		await wait(0.25)
+	# turning and firing on the same frame: the bolt leaves from the cannon on the side he now faces
+	for round_trip in 2:
+		for way in ["move_left", "move_right"]:
+			var sign_x := -1.0 if way == "move_left" else 1.0
+			var old: Array = G.level.get_children()
+			Input.action_press(way)
+			Input.action_press("shoot")
+			var seen := 0.0
+			for f in 6:
+				await physics_frame
+				await process_frame
+				for c in G.level.get_children():
+					if c is Shot and seen == 0.0 and not old.has(c):
+						# the bolt's tail, against him: on the side he is turning to, and flying that way
+						seen = (c.global_position.x - p.global_position.x) * sign_x - Shot.NOSE if signf(c.vel.x) == sign_x else -1.0
+			release()
+			check("a shot fired on the turn (%s) leaves from the side he turns to" % way, seen > 0.3, "from %.2f m ahead of him" % seen)
+			await wait(0.35)
 	# straight down, in the air
 	Input.action_press("jump")
 	await wait(0.25)
