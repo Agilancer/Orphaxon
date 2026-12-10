@@ -8,14 +8,18 @@ Two parts can be played: **the line**, five rooms from the landing pad to the la
 
 ## Play it
 
+**On a phone, or in any browser:** https://agilancer.github.io/Orphaxon/. This is the whole game with smaller pictures and controls for the thumbs. It fetches about 130 MB at the start and 46 MB more at the lift to Level Four. Hold a phone on its side.
+
+**The full game, for PC, with every picture at 8K:** get this repository and Godot 4.7.2, then
+
 ```
 godot --path . --import
 godot --path .
 ```
 
-Godot 4.7.2. The first import takes about twelve minutes and fills `.godot/` with 28 GB, because every picture is 8192 × 8192. The game wants a graphics card with 8 GB or more, and takes about a minute to read an area in.
+The first import takes about twelve minutes and fills `.godot/` with 28 GB, because every picture is 8192 × 8192. The game wants a graphics card with 8 GB or more, and takes about a minute to read an area in.
 
-The browser page, https://agilancer.github.io/Orphaxon/, is still the early test area: the game itself is too large for a browser.
+The PC game never uses the smaller pictures. They are made from the 8K ones by `python tools/phone_build.py <godot>`, in a folder of their own; HANDOFF.md says how.
 
 ## Controls
 
@@ -28,7 +32,7 @@ The browser page, https://agilancer.github.io/Orphaxon/, is still the early test
 | Down through a gallery | down and jump | the same | the same |
 | Shoot; hold to charge, once he can | J or X | X or RB | SHOOT |
 | Missile | V or I | LB | MISSILE |
-| Change weapon | Q or C, or 1 to 5 | RT | HEAD |
+| Change weapon | Q or C, or 1 to 5 | RT | WEAPON |
 | Dash | Shift or L | B or LT | DASH |
 | Use, read, take | E or Enter | Y | the button that appears |
 | Map | M or Tab | Back | the small map |

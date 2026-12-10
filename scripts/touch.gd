@@ -50,7 +50,7 @@ func _layout() -> void:
 		"use": {"c": Vector2(w - 400.0, hh - 385.0), "r": 84.0, "label": "READ", "action": "use"},
 		"dash": {"c": Vector2(w - 190.0, hh - 420.0), "r": 70.0, "label": "DASH", "action": "dash"},
 		"missile": {"c": Vector2(w - 640.0, hh - 120.0), "r": 66.0, "label": "MISSILE", "action": "missile"},
-		"beam": {"c": Vector2(w - 600.0, hh - 290.0), "r": 60.0, "label": "HEAD", "action": "beam"},
+		"beam": {"c": Vector2(w - 600.0, hh - 290.0), "r": 68.0, "label": "WEAPON", "action": "beam"},
 		"map": {"c": Vector2(w - 173.0, 110.0), "r": 130.0, "label": "", "action": "map"},
 	}
 
@@ -201,7 +201,7 @@ func _draw() -> void:
 		draw_circle(c, r, Color(col.darkened(0.75), 0.75 if down else 0.5))
 		draw_arc(c, r + 1.5, 0.0, TAU, 48, Color(edge, 0.6), 3.0, true)
 		draw_arc(c, r - 2.0, 0.0, TAU, 48, Color(col, 1.0 if down else 0.85), 6.0 if down else 4.0, true)
-		var fs := int(r * 0.34)
+		var fs := maxi(int(r * 0.34), 27)
 		var ts := f.get_string_size(b.label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
 		var at := c + Vector2(-ts.x * 0.5, fs * 0.36)
 		draw_string_outline(f, at, b.label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 8, Color(edge, 0.85))

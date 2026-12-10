@@ -137,6 +137,8 @@ func build(id: String) -> void:
 	var r := Room.read(id)
 	rooms[id] = r
 	_furnish(r)
+	if Pace.plain:
+		Pace.dim(r)
 
 
 func _lights() -> void:
@@ -188,7 +190,7 @@ func _lights() -> void:
 	_fill.rotation_degrees = Vector3(-34.0, -28.0, 0.0)
 	_fill.light_specular = 0.3
 	add_child(_fill)
-	RenderingServer.directional_shadow_atlas_set_size(4096, true)
+	RenderingServer.directional_shadow_atlas_set_size(2048 if Packs.light() else 4096, true)
 	_rim = DirectionalLight3D.new()                        # on him alone, from behind and above
 	_rim.rotation_degrees = Vector3(-38.0, 172.0, 0.0)
 	_rim.light_color = Color(0.7, 0.86, 1.0)
@@ -619,6 +621,7 @@ func _bring(which: String) -> void:
 	_spots = []
 	await get_tree().process_frame
 	area = which
+	await Packs.fetch(which, self)
 	var need := World.sheets(which)
 	Room.forget()
 	sheets_now = need
@@ -632,10 +635,60 @@ func _bring(which: String) -> void:
 		await get_tree().process_frame
 	level = rooms[AREAS[which][0]]
 	add_child(level)
+	await warm()
 	for n: Node in [self, player]:
 		n.set_process(true)
 		n.set_physics_process(true)
 	hud.going(false)
+
+
+## The light copy: every room of the area, what lives in it and every kind of shot is drawn once behind the dark. A
+## browser works out how a thing is to be drawn when it is first seen, and the game would stand still for it.
+func warm() -> void:
+	if not Packs.light():
+		return
+	var kept := state.duplicate(true)
+	var eye := Camera3D.new()
+	eye.fov = LENS
+	eye.far = 500.0
+	add_child(eye)
+	eye.make_current()
+	player.set_physics_process(false)
+	var vs := get_viewport().get_visible_rect().size
+	var first := true
+	for id: String in rooms:
+		var r: Room = rooms[id]
+		_go_to(id, Vector2(r.w * 0.5, r.h * 0.5))
+		r.process_mode = Node.PROCESS_MODE_DISABLED
+		var wide := maxf(r.h + 2.0, (r.w + 2.0) * vs.y / maxf(1.0, vs.x))
+		eye.position = Vector3(r.w * 0.5, r.h * 0.5, wide * 0.5 / tan(deg_to_rad(LENS * 0.5)) + 2.0)
+		var old := r.get_children()
+		if first:
+			first = false
+			var at := Vector3(r.w * 0.5, r.h * 0.5, 0.0)
+			for k in Beam.KEYS.size():
+				var here := at + Vector3(0.0, 1.5 * k, 0.0)
+				Shot.fire(r, here, Vector2.RIGHT, 0.1, 1, k)
+				Shot.fire(r, here, Vector2.RIGHT, 0.1, 3, k)
+				Shot.muzzle_flash(r, here, 0.0, k)
+				Shot.flash(r, here, 0.5, 0.0, k)
+				Shot.impact(r, here, Vector2.RIGHT, k)
+				Shot.ring(r, here, 0.0, 0.1, 0.4, 0.3, 0.85, k)
+			Missile.fire_one(r, at, Vector2.RIGHT)
+			Art.burst(r, at, Shot.GLOW)
+		for i in 2:
+			await get_tree().process_frame
+		print("PHONE warmed ", id)
+		for c in r.get_children():
+			if not c in old:
+				c.queue_free()
+		r.process_mode = Node.PROCESS_MODE_INHERIT
+	state = kept
+	player.set_physics_process(true)
+	if rooms.has(state.room):
+		_go_to(state.room, Vector2(state.x, state.y))
+	cam.make_current()
+	eye.queue_free()
 
 
 ## He and the lift he stands on, from one height to another (metres from its place).
@@ -707,6 +760,41 @@ func begin(anew: bool) -> void:
 	await hud.fade(0.0, 1.6 if anew else 0.5)
 	playing = true
 	busy = false
+
+
+## Straight to a place with everything he can find, for the tests: "store:35:3"; or to one after another, eight seconds
+## each: "store:35:3,power:20:3".
+func visit(places: String) -> void:
+	state = fresh()
+	for k: String in Thing.Pickup.BY_HAND:
+		state.gear[k] = true
+	state.charge = true
+	state.missiles = 10
+	state.missiles_most = 10
+	_snap = state.duplicate(true)
+	state.energy = 9999                                    # nothing is to kill him while it looks round
+	for where in places.split(","):
+		var p := where.split(":")
+		await _bring(area_of(p[0]))
+		player.outfit(state)
+		_go_to(p[0], Vector2(float(p[1]), float(p[2])))
+		hud.show_play(true)
+		await hud.fade(0.0, 0.3)
+		playing = true
+		print("PHONE at ", where)
+		if where != places:
+			await get_tree().create_timer(8.0).timeout
+	for what in Packs.said("show").split(",", false):       # "got_three": the card for a thing found; else a page to read
+		if what.begins_with("got_"):
+			hud.got(what.substr(4))
+		else:
+			hud.read([what])
+		print("PHONE shows ", what)
+		await get_tree().create_timer(4.0).timeout
+		hud._turn()
+		while hud.page_up and what != "":
+			await get_tree().create_timer(2.5).timeout
+			hud._turn()
 
 
 ## Puts a room's blocks and doors as `state` says they are.
@@ -942,7 +1030,7 @@ func _cam_goal() -> Vector2:
 		_floor_y = p.y
 	var y := _floor_y + _view * (0.24 if r.outside else 0.31)      # indoors, only a strip of hull under his floor
 	y = clampf(y, p.y + 1.0 - half_h * 0.55, p.y + 1.0 + half_h * 0.62)
-	var goal := Vector2(p.x + _lead * 1.6, y)
+	var goal := Vector2(p.x + _lead * (3.0 if TouchPad.on_phone() else 1.6), y)      # on a phone the buttons lie over what is ahead
 	# it goes a good way past a side wall, so that a door in one is seen square on its edge
 	var past := 3.5
 	goal.x = r.w * 0.5 if r.w + past * 2.0 <= half_w * 2.0 else clampf(goal.x, half_w - past, r.w - half_w + past)

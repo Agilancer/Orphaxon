@@ -34,6 +34,8 @@ var _say_t := 0.0
 var _hint_t := 0.0
 var _hint_key := ""
 var _pages: PackedStringArray = []
+var _page_id := ""
+var _rest := ""                     # of a page too long for a phone, what comes after it is turned
 var _hurt := 0.0
 var _hurt_rect: TextureRect              # red at the edges of the picture, and none over him
 var _shown := 99.0
@@ -172,10 +174,15 @@ func _rect(col: Color, to: Control) -> ColorRect:
 	return r
 
 
+## How high a line of text is to be: on a phone nothing is smaller than it can be read in the hand.
+static func sz(size: int) -> int:
+	return maxi(31, roundi(size * 1.25)) if TouchPad.on_phone() and size < 50 else size
+
+
 func _label(kind: String, size: int, col: Color, to: Control = null) -> Label:
 	var l := Label.new()
 	l.add_theme_font_override("font", font(kind))
-	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_font_size_override("font_size", sz(size))
 	l.add_theme_color_override("font_color", col)
 	l.add_theme_color_override("font_outline_color", Color(DARK, 0.92))
 	l.add_theme_constant_override("outline_size", 10)
@@ -193,9 +200,15 @@ func _layout() -> void:
 	_say.size = Vector2(s.x * 0.8, 110)
 	_say.position = Vector2(s.x * 0.1, s.y - 190)
 	_say.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	if TouchPad.on_phone():                                # below are his thumbs
+		_say.position.y = 44.0
+		_say.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+		_say.autowrap_mode = TextServer.AUTOWRAP_WORD      # between his strength and the map
+		_say.size.x = minf(s.x - 2.0 * 480.0, 1440.0)
+		_say.position.x = (s.x - _say.size.x) * 0.5
 	_hint.size = Vector2(s.x, 40)
 	_hint.position = Vector2(0, s.y - 64)
-	_boss_bar.size = Vector2(minf(760.0, s.x * 0.5), 60)
+	_boss_bar.size = Vector2(minf(760.0, s.x - 2.0 * 740.0 if TouchPad.on_phone() else s.x * 0.5), 60)
 	_boss_bar.position = Vector2((s.x - _boss_bar.size.x) * 0.5, s.y - 92)
 	_foot.size = Vector2(s.x, 40)
 	_foot.position = Vector2(0, s.y - 78)
@@ -263,13 +276,14 @@ func _hint_text() -> String:
 		"shut": return "IT WILL NOT OPEN"
 		"out": return "NO MISSILES LEFT"
 		"more": return "FIVE MORE MISSILES"
-		"charge": return "HOLD THE FIRE BUTTON, THEN LET GO"
+		"charge": return "HOLD %s, THEN LET GO" % ("SHOOT" if TouchPad.active else "THE FIRE BUTTON")
 		"tank": return "ENERGY TANK"
 	return ""
 
 
 ## Opens a page, or several one after another. The game waits until the last is closed.
 func read(ids: PackedStringArray, black := false) -> void:
+	_rest = ""
 	_pages = ids.duplicate()
 	_page_bg.color = Color(DARK, 1.0 if black else 0.9)
 	page_up = true
@@ -287,7 +301,7 @@ func _how(what: String) -> String:
 		t = t % key
 	if Beam.key_of(what) > 0:
 		t += "
-" + Story.body("how_heads") % ("HEAD" if touch else ("RT" if pad else "Q"))
+" + (Story.body("how_heads_touch") if touch else Story.body("how_heads") % ("RT" if pad else "Q"))
 	return t
 
 
@@ -349,6 +363,7 @@ func _make_got() -> void:
 
 ## Something new to wear, or a new head for the cannon: the game waits while he looks at it.
 func got(what: String) -> void:
+	_rest = ""
 	_pages = []
 	page_up = true
 	get_tree().paused = true
@@ -417,8 +432,8 @@ func _draw_boss() -> void:
 	var x := (_boss_bar.size.x - w) * 0.5
 	var f := spaced("small", 7)
 	var n := Story.body(_boss.notice)
-	_boss_bar.draw_string_outline(f, Vector2(0, 26), n, HORIZONTAL_ALIGNMENT_CENTER, _boss_bar.size.x, 25, 10, Color(DARK, 0.9 * _boss_in))
-	_boss_bar.draw_string(f, Vector2(0, 26), n, HORIZONTAL_ALIGNMENT_CENTER, _boss_bar.size.x, 25, Color(INK, _boss_in))
+	_boss_bar.draw_string_outline(f, Vector2(0, 26), n, HORIZONTAL_ALIGNMENT_CENTER, _boss_bar.size.x, sz(25), 10, Color(DARK, 0.9 * _boss_in))
+	_boss_bar.draw_string(f, Vector2(0, 26), n, HORIZONTAL_ALIGNMENT_CENTER, _boss_bar.size.x, sz(25), Color(INK, _boss_in))
 	_boss_bar.draw_rect(Rect2(x - 2, 40, w + 4, 10), Color(DARK, 0.8))
 	_boss_bar.draw_rect(Rect2(x, 42, w, 6), Color(0.25, 0.08, 0.06))
 	_boss_bar.draw_rect(Rect2(x, 42, w * clampf(_boss_hp, 0.0, 1.0), 6), Color(0.90, 0.30, 0.18))
@@ -436,6 +451,7 @@ func forget_maps() -> void:
 
 ## A few words on the dark.
 func card(words: String) -> void:
+	_rest = ""
 	_pages = []
 	page_up = true
 	get_tree().paused = true
@@ -447,14 +463,19 @@ func card(words: String) -> void:
 	_head.text = ""
 	_text.visible = true
 	_text.add_theme_font_override("normal_font", font("type"))
-	_text.add_theme_font_size_override("normal_font_size", 44)
+	_text.add_theme_font_size_override("normal_font_size", sz(44))
 	_text.size = Vector2(_root.size.x, 80)
 	_text.position = Vector2(0, _root.size.y * 0.44)
 	_text.text = "[center]%s[/center]" % words
 
 
+const GAP := "\n\n"                                      # between two paragraphs
+
+
 func _turn() -> void:
-	if _pages.is_empty():
+	var more := _rest                                      # what did not go on a phone's page the first time
+	_rest = ""
+	if more == "" and _pages.is_empty():
 		page_up = false
 		_page.visible = false
 		_got.visible = false
@@ -465,15 +486,19 @@ func _turn() -> void:
 			world.deaf = 0.18
 		closed.emit()
 		return
-	var id := _pages[0]
-	_pages.remove_at(0)
+	_page.modulate.a = 0.0
+	if more == "":
+		_page_id = _pages[0]
+		_pages.remove_at(0)
+	var id := _page_id
 	world.state.read[id] = true
 	var s := _root.size
 	var hand: bool = id in ["place_58", "place_61", "place_80", "far_side", "letter_1", "letter_2", "letter_3", "parcel", "bunk"]
 	var pic := "res://assets/paint/%s.png" % id
 	_page.visible = true
 	_head.text = Story.head(id)
-	var wide := minf(980.0, s.x * 0.62)
+	var big := sz(34 if hand else 33)
+	var wide := minf(980.0 * big / 33.0, s.x * 0.62)
 	var painted := hand and ResourceLoader.exists(pic) and id == "far_side"
 	_pic.visible = painted
 	_text.visible = not painted
@@ -485,18 +510,25 @@ func _turn() -> void:
 		_head.position = Vector2((s.x - wide) * 0.5, s.y * 0.2 - 60)
 	else:
 		_text.add_theme_font_override("normal_font", font("hand" if hand else "type"))
-		_text.add_theme_font_size_override("normal_font_size", 34 if hand else 33)
-		_text.text = Story.marked(id)
+		_text.add_theme_font_size_override("normal_font_size", big)
+		var words := more if more != "" else Story.marked(id)
+		_text.text = words
 		_text.size = Vector2(wide, 10)
 		_text.position = Vector2((s.x - wide) * 0.5, 0)
 		_text.fit_content = true
 		await get_tree().process_frame
 		var h := float(_text.get_content_height())
+		while h > s.y - 230.0 and TouchPad.on_phone() and words.contains(GAP):      # turned over at a paragraph
+			var cut := words.rfind(GAP)
+			_rest = words.substr(cut + 2) + (GAP + _rest if _rest != "" else "")
+			words = words.left(cut)
+			_text.text = words
+			await get_tree().process_frame
+			h = float(_text.get_content_height())
 		_text.position.y = maxf(120.0, (s.y - h) * 0.46)
 		_head.position = Vector2(_text.position.x, _text.position.y - 62)
 	_head.size = Vector2(wide, 30)
 	_foot.text = _use_key()
-	_page.modulate.a = 0.0
 	var tw := create_tween()
 	tw.tween_property(_page, "modulate:a", 1.0, 0.25)
 
@@ -558,7 +590,8 @@ func _process(delta: float) -> void:
 			_queue.remove_at(0)
 		_hint_t -= delta
 	_say.modulate.a = clampf(_say_t / 0.3, 0.0, 1.0)
-	_say.position.y = _root.size.y - 190.0 - 70.0 * smoothstep(0.0, 1.0, _boss_in)         # clear of the name of what he fights
+	if not TouchPad.on_phone():
+		_say.position.y = _root.size.y - 190.0 - 70.0 * smoothstep(0.0, 1.0, _boss_in)         # clear of the name of what he fights
 	_hint.text = _hint_text() if _hint_t > 0.0 else ""
 	_hurt = maxf(0.0, _hurt - delta * 2.5)
 	_hurt_rect.modulate.a = _hurt * 0.7
@@ -576,7 +609,7 @@ func _process(delta: float) -> void:
 		if _got_t > 9.0:
 			_turn()
 	if _line.visible:
-		var k := Kit.arrived(World.sheets_now)
+		var k := Packs.part * 0.75 if Packs.part < 1.0 else Kit.arrived(World.sheets_now)
 		_line.size = Vector2(_root.size.x * 0.22 * k, 2.0)
 		_line.position = Vector2(_root.size.x * 0.39, _root.size.y * 0.9)
 	if map_up:
@@ -619,8 +652,8 @@ func _draw_bar() -> void:
 				_bar.draw_rect(Rect2(x - 3, 59, 42, 16), Color(INK, 0.9), false, 1.5)
 			x += 46.0
 		var nm: String = Beam.NAMES[world.player.beam]
-		_bar.draw_string_outline(f, Vector2(86, 104), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 27, 8, Color(DARK, 0.9))
-		_bar.draw_string(f, Vector2(86, 104), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 27, Beam.look(world.player.beam).glow)
+		_bar.draw_string_outline(f, Vector2(86, 104), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, sz(27), 8, Color(DARK, 0.9))
+		_bar.draw_string(f, Vector2(86, 104), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, sz(27), Beam.look(world.player.beam).glow)
 	if world.player.missiles_most > 0:
 		var m := "%02d" % world.player.missiles
 		var at := Vector2(408, 46)
@@ -628,8 +661,8 @@ func _draw_bar() -> void:
 		_bar.draw_rect(Rect2(at.x, at.y - 20, 9, 20), steel)
 		_bar.draw_colored_polygon(PackedVector2Array([at + Vector2(0, -21), at + Vector2(9, -21), at + Vector2(4.5, -30)]), Color(0.9, 0.25, 0.16))
 		_bar.draw_colored_polygon(PackedVector2Array([at + Vector2(-4, 0), at + Vector2(13, 0), at + Vector2(9, -7), at + Vector2(0, -7)]), steel)
-		_bar.draw_string_outline(f, at + Vector2(22, 0), m, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, 8, Color(DARK, 0.9))
-		_bar.draw_string(f, at + Vector2(22, 0), m, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, steel)
+		_bar.draw_string_outline(f, at + Vector2(22, 0), m, HORIZONTAL_ALIGNMENT_LEFT, -1, sz(30), 8, Color(DARK, 0.9))
+		_bar.draw_string(f, at + Vector2(22, 0), m, HORIZONTAL_ALIGNMENT_LEFT, -1, sz(30), steel)
 
 
 ## A room as the map draws it: its open tiles, and their edge.
@@ -705,13 +738,13 @@ func _draw_map() -> void:
 			var b := Rect2(r.map_at, Vector2(r.w, mini(r.h, 18)))
 			box = b if first else box.merge(b)
 			first = false
-	var k := minf(minf(_map.size.x * 0.86 / box.size.x, _map.size.y * 0.66 / box.size.y), 14.0)
+	var k := minf(minf(_map.size.x * 0.86 / box.size.x, _map.size.y * 0.66 / box.size.y), 26.0)
 	var middle := box.get_center()
 	_draw_rooms(_map, middle, k, true)
 	var h := _him()
 	var b2 := 0.55 + 0.45 * sin(Time.get_ticks_msec() * 0.006)
 	_map.draw_circle(Vector2(h.x - middle.x, middle.y - h.y) * k + _map.size * 0.5, 9.0, Color(1.0, 0.85, 0.4, b2))
 	var f := spaced("small", 4)
-	_map.draw_string(f, Vector2(60, 84), "SELKIRK", HORIZONTAL_ALIGNMENT_LEFT, -1, 34, INK)
-	_map.draw_string(f, Vector2(60, 118), (world.level as Room).title.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, AMBER)
-	_map.draw_string(font("small"), Vector2(60, _map.size.y - 56), "L  LIGHTER     S  SAVE     M  MAP     B  SUIT BOOTH     C  CAGE", HORIZONTAL_ALIGNMENT_LEFT, -1, 28, DIM)
+	_map.draw_string(f, Vector2(60, 84), "SELKIRK", HORIZONTAL_ALIGNMENT_LEFT, -1, sz(34), INK)
+	_map.draw_string(f, Vector2(60, 118), (world.level as Room).title.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, sz(22), AMBER)
+	_map.draw_string(font("small"), Vector2(60, _map.size.y - 56), "L  LIGHTER     S  SAVE     M  MAP     B  SUIT BOOTH     C  CAGE", HORIZONTAL_ALIGNMENT_LEFT, -1, sz(28), DIM)

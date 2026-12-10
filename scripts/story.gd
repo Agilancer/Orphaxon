@@ -35,13 +35,19 @@ static func has(which: String) -> bool:
 
 
 static func head(which: String) -> String:
-	assert(has(which), "no such text: " + which)
-	return _texts[which].head
+	return _the(which).head
 
 
 static func body(which: String) -> String:
-	assert(has(which), "no such text: " + which)
-	return _texts[which].body
+	return _the(which).body
+
+
+# has() reads the file in, so it must not stand inside an assert: an exported game leaves those out
+static func _the(which: String) -> Dictionary:
+	if has(which):
+		return _texts[which]
+	push_error("no such text: " + which)
+	return {"head": "", "body": ""}
 
 
 ## With its crossings-out marked for a RichTextLabel.

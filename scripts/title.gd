@@ -32,6 +32,9 @@ var _prompts: Array[Label] = []
 
 
 func _ready() -> void:
+	Packs.noise()
+	if Packs.light():
+		get_tree().root.add_child.call_deferred(Pace.new())
 	process_priority = 10                             # after the game has placed its camera, which this one goes by
 	var layer := CanvasLayer.new()
 	layer.layer = 20
@@ -84,6 +87,7 @@ func _ready() -> void:
 
 ## Everything the rooms are made of, then the rooms, a frame between them so that the logo keeps moving.
 func _load() -> void:
+	await Packs.fetch("top", self)
 	_sheets = World.sheets()
 	Kit.ask(_sheets)
 	while _got < 1.0:
@@ -96,6 +100,7 @@ func _load() -> void:
 		await get_tree().process_frame
 	add_child(g)
 	g.hud.show_play(false)
+	await g.warm()
 	cam = Camera3D.new()
 	cam.near = g.cam.near
 	cam.far = g.cam.far
@@ -107,6 +112,8 @@ func _load() -> void:
 	for i in 4:                                       # the first pictures of a place take long to draw: not in sight
 		await get_tree().process_frame
 	ready_ = true
+	if Packs.light():
+		print("PHONE ready after %d s" % (Time.get_ticks_msec() / 1000))
 
 
 func _gradient(g: Gradient, from: Vector2, to: Vector2, fill: GradientTexture2D.Fill) -> GradientTexture2D:
@@ -146,7 +153,7 @@ func _layout() -> void:
 	_glow.size = gs
 	_glow.pivot_offset = gs * 0.5
 	_glow.position = r.position + r.size * CORE - gs * 0.5
-	var size_ := int(34.0 * maxf(1.0, _ui.size.y / 1800.0))
+	var size_ := int(Hud.sz(34) * maxf(1.0, _ui.size.y / 1800.0))
 	var y := _ui.size.y * (0.925 if _ui.size.x > _ui.size.y else 0.95)
 	for i in 2:
 		_prompts[i].add_theme_font_size_override("font_size", size_)
@@ -172,6 +179,7 @@ func _input(e: InputEvent) -> void:
 			_choice = 1 if e.position.y > _prompts[1].position.y else 0
 	if key or button or point:
 		started = true
+		Packs.no_note()
 		get_viewport().set_input_as_handled()
 
 
@@ -200,7 +208,13 @@ func _process(delta: float) -> void:
 		set_process_input(false)
 		game.cam.make_current()
 		cam.queue_free()
-		game.begin(not _saved or _choice == 1)
+		if Packs.said("window") == "":
+			Packs.whole_screen()
+		var to := Packs.said("at")
+		if to != "":
+			game.visit(to)
+		else:
+			game.begin(not _saved or _choice == 1)
 		_ui.get_parent().queue_free()
 
 
@@ -212,7 +226,7 @@ func _look() -> void:
 	_logo.scale = Vector2.ONE * (1.0 + 0.04 * smoothstep(0.0, 1.0, _gone))
 	_glow.modulate.a = up * smoothstep(0.0, 1.2, _all) * (0.55 + 0.35 * sin(_all * 2.1))
 	var s := _ui.size
-	_line.size = Vector2(s.x * 0.22 * _got, 2.0)
+	_line.size = Vector2(s.x * 0.22 * (Packs.part * 0.75 if Packs.part < 1.0 else lerpf(0.75 if Packs.light() else 0.0, 1.0, _got)), 2.0)
 	_line.position = Vector2(s.x * 0.39, s.y * 0.9)
 	_line.modulate.a = 1.0 - smoothstep(0.0, 0.6, _t)
 	var on := (1.0 - smoothstep(0.0, 0.4, _gone)) * smoothstep(OPEN, OPEN + 0.5, _t)

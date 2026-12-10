@@ -5,3 +5,4 @@
 *.res binary
 *.pck binary
 *.wasm binary
+*.zip binary
