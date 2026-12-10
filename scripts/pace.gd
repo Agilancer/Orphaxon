@@ -19,6 +19,7 @@ var _good := 0.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	get_viewport().mesh_lod_threshold = 5.0                # points by which a shape may be out before a finer one is taken
 	_draw_at(0.75 if TouchPad.on_phone() else 1.0)
 	var held := Packs.said("pace")                         # the tests hold it at one size: --pace=0.6
 	if held != "":
@@ -88,6 +89,8 @@ func _without(what: PackedStringArray) -> void:
 	while true:
 		if w.level != seen and w.level != null:
 			seen = w.level
+			print("PHONE holds %d MB of pictures, %d MB of shapes, %d MB else" % [Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1e6,
+				Performance.get_monitor(Performance.RENDER_BUFFER_MEM_USED) / 1e6, OS.get_static_memory_usage() / 1e6])
 			_off(w, what)
 		await get_tree().process_frame
 

@@ -3,7 +3,7 @@
 @tool
 extends EditorScenePostImport
 
-const FINE := 0.010                   # metres: a phone shows about 98 points to the metre
+const FINE := 0.06                    # as Godot reckons it, which counts the turn of the light too: no difference can be seen
 
 
 func _post_import(scene: Node) -> Object:

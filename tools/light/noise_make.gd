@@ -30,14 +30,25 @@ func _init() -> void:
 	_out.resize(DEEP)
 	WorkerThreadPool.wait_for_group_task_completion(WorkerThreadPool.add_group_task(_slice, DEEP))
 	for z in DEEP:
-		var im := Image.create_from_data(DEEP, DEEP, false, Image.FORMAT_RGF, _out[z].to_byte_array())
-		im.convert(Image.FORMAT_RGH)
-		deep.append(im)
 		var l := PackedFloat32Array()
 		l.resize(DEEP * DEEP)
 		for i in DEEP * DEEP:
 			l[i] = _out[z][i * 2 + 1]
 		_tall.append(l)
+	const HALF := DEEP / 2                                 # only the corners of meshes read this one
+	for z in HALF:
+		var l := PackedFloat32Array()
+		for y in HALF:
+			for x in HALF:
+				var a := Vector2.ZERO
+				for c in 8:
+					var i := ((y * 2 + ((c >> 1) & 1)) * DEEP + x * 2 + (c & 1)) * 2
+					a += Vector2(_out[z * 2 + (c >> 2)][i], _out[z * 2 + (c >> 2)][i + 1]) / 8.0
+				l.append(a.x)
+				l.append(a.y)
+		var im := Image.create_from_data(HALF, HALF, false, Image.FORMAT_RGF, l.to_byte_array())
+		im.convert(Image.FORMAT_RGH)
+		deep.append(im)
 	var r := Resource.new()
 	r.set_meta("flat", flat)
 	r.set_meta("sum", sum)
