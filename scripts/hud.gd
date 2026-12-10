@@ -276,7 +276,7 @@ func _hint_text() -> String:
 		"shut": return "IT WILL NOT OPEN"
 		"out": return "NO MISSILES LEFT"
 		"more": return "FIVE MORE MISSILES"
-		"charge": return "HOLD THE FIRE BUTTON, THEN LET GO"
+		"charge": return "HOLD %s, THEN LET GO" % ("SHOOT" if TouchPad.active else "THE FIRE BUTTON")
 		"tank": return "ENERGY TANK"
 	return ""
 
@@ -301,7 +301,7 @@ func _how(what: String) -> String:
 		t = t % key
 	if Beam.key_of(what) > 0:
 		t += "
-" + Story.body("how_heads") % ("HEAD" if touch else ("RT" if pad else "Q"))
+" + (Story.body("how_heads_touch") if touch else Story.body("how_heads") % ("RT" if pad else "Q"))
 	return t
 
 
@@ -738,7 +738,7 @@ func _draw_map() -> void:
 			var b := Rect2(r.map_at, Vector2(r.w, mini(r.h, 18)))
 			box = b if first else box.merge(b)
 			first = false
-	var k := minf(minf(_map.size.x * 0.86 / box.size.x, _map.size.y * 0.66 / box.size.y), 14.0)
+	var k := minf(minf(_map.size.x * 0.86 / box.size.x, _map.size.y * 0.66 / box.size.y), 26.0)
 	var middle := box.get_center()
 	_draw_rooms(_map, middle, k, true)
 	var h := _him()

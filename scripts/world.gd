@@ -1030,7 +1030,7 @@ func _cam_goal() -> Vector2:
 		_floor_y = p.y
 	var y := _floor_y + _view * (0.24 if r.outside else 0.31)      # indoors, only a strip of hull under his floor
 	y = clampf(y, p.y + 1.0 - half_h * 0.55, p.y + 1.0 + half_h * 0.62)
-	var goal := Vector2(p.x + _lead * 1.6, y)
+	var goal := Vector2(p.x + _lead * (3.0 if TouchPad.on_phone() else 1.6), y)      # on a phone the buttons lie over what is ahead
 	# it goes a good way past a side wall, so that a door in one is seen square on its edge
 	var past := 3.5
 	goal.x = r.w * 0.5 if r.w + past * 2.0 <= half_w * 2.0 else clampf(goal.x, half_w - past, r.w - half_w + past)

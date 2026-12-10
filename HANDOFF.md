@@ -97,6 +97,7 @@ About 8,800 lines of GDScript in `scripts/`. Every file begins with a comment sa
 | The people in the line | `walker.gd` |
 | Screen, map, pages, hints | `hud.gd`; the words come through `story.gd` from `story/script.md` |
 | Title, touch | `title.gd`, `touch.gd` |
+| Phones only | `packs.gd` (fetches an area's pictures when he gets there; `Packs.light()` says whether this is the light copy), `pace.gd` (draws smaller or larger so that it keeps up) |
 | The old test area | `level.gd`, `sphere.gd`, `test_area.gd`, `scenes/test_area.tscn` |
 
 **Areas.** `World.AREAS` says which rooms are in memory together: `top` and `four`. The lift swaps them. A new area needs a line there and a way in: `use lift … to=room,x,y` reads the other area in while the screen is dark. An ordinary `exit` goes only to rooms of the same area. The sheets an area needs are worked out from its room files.
@@ -176,6 +177,7 @@ godot --path . --resolution 1600x900 --script res://tools/gear_look.gd -- --out=
 | `bash tools/play.sh [--from=road] [--to=store]` | plays the whole game and prints PASS or FAIL, photographs to `build/plays/`. About fifteen minutes for all of it. `--to` stops before the section it names. Sections, in order: `pad gate hall rest gate2 hall2 back four road face store freezer hanging roost power locks glove harm tanks touch` |
 | `bash tools/look.sh rooms…` | photographs rooms |
 | `bash tools/check.sh` | parses every script |
+| `node tools/light/phone_test.mjs build/phone build/pics [script.mjs]` | opens the phone build in a Chrome of its own, set up as a phone on its side, and plays the opening by touch. Its head lists the switches: `AT=store:35:3` begins there, `FORM=etc2` shows the pictures real phones get, `CHIP=` picks a weaker graphics chip |
 | `tools/gear_look.gd` | every weapon in his hand, and both maps |
 | `tools/title_test.gd` | the title screen, saving and continuing |
 | `tools/kit_look.gd` | every piece of the kit beside the hero |
@@ -186,9 +188,39 @@ The bot cannot be hurt while it plays (except in the section `harm`), so the tes
 
 ## The public site
 
-https://agilancer.github.io/Orphaxon/ serves `play/` from `main`. It is **still the old test area**: the new game's 8K pictures are far too large for a browser. `_config.yml` keeps everything but `play/` out of the published site, because Pages allows 1 GB; if you add a folder to the root, add it there too.
+https://agilancer.github.io/Orphaxon/ serves `play/` from `main`. `_config.yml` keeps everything but `play/` out of the published site, because Pages allows 1 GB; if you add a folder to the root, add it there too. `python tools/web_build.py <godot>` builds **the old test area** into `play/`; the whole game is built by the script below. GitHub takes no file over 100 MB.
 
-`python tools/web_build.py <godot>` rebuilds `play/`. Do that only once there is a small version of the kit, or the site will get a game without its pictures (`export_presets.cfg` leaves the kit out).
+### The game on phones
+
+The owner wants the whole game to be playable on a phone, in the browser, with the 8K originals left alone. So there are two copies of the pictures: the 8K ones in `assets/`, for the desktop, and light ones that are made from them and never kept in git.
+
+```
+python tools/phone_build.py <godot> [--web-only]
+```
+
+makes a light copy of the project in `build/phone_src` and the page in `build/phone` (about a minute; the first time, longer). `--web-only` leaves the pictures as they were, for when only scripts changed. To publish, put what is in `build/phone` into `play/`.
+
+| | Size |
+|---|---|
+| the page, the engine, rooms, scripts | 67 MB, less on the way because Pages packs it |
+| the line's pictures and shapes (`top_*.zip`) | 63 MB, fetched at the start |
+| Level Four's (`four_*.zip`) | 46 MB, fetched at the lift |
+| on the graphics chip | about 190 MB of pictures and 70 MB of shapes, against 7,300 MB on the desktop |
+
+Each area's file is there twice, `etc2` for phones and `s3tc` for computers; a visitor fetches one of them.
+
+What is different in the light copy, and why:
+
+- **Pictures** are made as large as each piece can appear on a phone's screen, and no larger. Pieces no room uses are left out (`tools/light/light_mesh.gd`), and shapes lose the detail too fine to see.
+- **Ground, rock and walls** have shaders of their own (`tools/light/shaders`). They read their noise from pictures made beforehand (`noise_make.gd`), where the desktop works it out for every point. This alone doubled the speed on a weak chip. Change the desktop's `ground` or `rock` shader and you must change these too.
+- **The size of the picture** follows the speed (`pace.gd`): between 440 and 1080 points high. It changes the whole canvas. Godot's own 3D scaling crashed AMD's driver on Windows in nearly half of the starts.
+- **Every room and monster is drawn once behind the dark** when an area arrives (`World.warm`). Without that the game stood still for two seconds the first time he ran.
+- **`tools/light/early.js`** runs before the engine and leaves out shader variants the game never uses, which took loading from 36 s to 11 s. If the console ever says that one of them is wanted, take it off the list there.
+- **Words** are larger (`Hud.sz`), a long page turns at a paragraph, and the spoken line is at the top, clear of the thumbs.
+
+Two traps. A shape with bones must not be packed (`ARRAY_FLAG_COMPRESS_ATTRIBUTES`), or the monster comes out torn. And nothing the game needs may be called inside an `assert`: exported games leave those lines out, and the story once went missing that way.
+
+Measured on 10 December 2026 in a Chrome set up as a phone, all thirteen rooms: 52 to 88 frames a second on the small graphics chip inside a desktop processor, 83 to 132 on an RX 9070 XT, and no crash in ten starts. **It has not been on a real phone yet.** Try that first, an iPhone as well: Safari has been tried by nobody, and it gives a page less memory than Chrome does.
 
 ## What is not done
 
@@ -196,7 +228,7 @@ In the order I would take it:
 
 1. **Play it by hand** for difficulty: damage, boss health, how much the animals drop. The bot needs about 95 seconds for the Gut, 46 for Lamps and 103 for No Number and, since its health was raised, about 90 for Washing with the plain shot. A boss's health and touch are in its file's `make()`; what its blows do is beside each blow.
 2. **A loop between the branches.** The best place: the lamp room's floor (`roost`, about x 28 to 31) lies over the Face on the map. Make a shaft down into `face` (its map would grow from 17 to 27 high), closed until the lamp mother is dead. With the glove it would then be a second way to both. Bosses shut doors, not holes, so `World.shut` must learn to close `u` and `d` exits first.
-3. **A smaller kit for weaker machines and the browser**: `process/size_limit=2048` in the pictures' `.import` files gives a sixteenth of the memory with nothing made anew. Keep the 8K originals. Ask the owner first, because of rule 3.
+3. **The phone version on real phones**: see [The game on phones](#the-game-on-phones). It is built and tested in a browser, but no phone has run it. The same light copy would also serve weak desktops, if the owner wants that (rule 3).
 4. **Parts 3 to 9**, whose text is written in `script.md`: the house, the ward, the workings, power, Signals, Level Six, and the pad again with its clock. `STORY.md` says what must be learned where. The kit already has the lab, medical, quarters, greenhouse and control-room pieces for them.
 5. **Sound.** There is none at all, no music and no effects. `STORY.md` relies on it in places (the speaker, the calls).
 6. An ending that uses `certificate` (the figures always come to 212); now the game stops after the fourth boss with *End of part two*.

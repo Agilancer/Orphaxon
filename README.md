@@ -15,7 +15,7 @@ godot --path .
 
 Godot 4.7.2. The first import takes about twelve minutes and fills `.godot/` with 28 GB, because every picture is 8192 × 8192. The game wants a graphics card with 8 GB or more, and takes about a minute to read an area in.
 
-The browser page, https://agilancer.github.io/Orphaxon/, is still the early test area: the game itself is too large for a browser.
+**On a phone, or in any browser:** `python tools/phone_build.py <godot>` makes a light copy of the whole game in `build/phone`, with smaller pictures and controls for the thumbs. The 8K originals stay as they are. HANDOFF.md says how it works. The public page, https://agilancer.github.io/Orphaxon/, is still the early test area until that copy is put there.
 
 ## Controls
 
@@ -28,7 +28,7 @@ The browser page, https://agilancer.github.io/Orphaxon/, is still the early test
 | Down through a gallery | down and jump | the same | the same |
 | Shoot; hold to charge, once he can | J or X | X or RB | SHOOT |
 | Missile | V or I | LB | MISSILE |
-| Change weapon | Q or C, or 1 to 5 | RT | HEAD |
+| Change weapon | Q or C, or 1 to 5 | RT | WEAPON |
 | Dash | Shift or L | B or LT | DASH |
 | Use, read, take | E or Enter | Y | the button that appears |
 | Map | M or Tab | Back | the small map |

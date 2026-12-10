@@ -262,6 +262,11 @@ GOES THROUGH WALLS
 
 %s CHANGES WEAPON
 
+## how_heads_touch
+> The same, on a phone, where the button itself says WEAPON.
+
+TAP WEAPON TO CHANGE HEADS
+
 ## pump_door
 [IN PENCIL, ON A DOOR ON LEVEL FOUR]
 > Oyelaran, on his way down to Six with the charges.

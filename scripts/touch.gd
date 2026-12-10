@@ -50,7 +50,7 @@ func _layout() -> void:
 		"use": {"c": Vector2(w - 400.0, hh - 385.0), "r": 84.0, "label": "READ", "action": "use"},
 		"dash": {"c": Vector2(w - 190.0, hh - 420.0), "r": 70.0, "label": "DASH", "action": "dash"},
 		"missile": {"c": Vector2(w - 640.0, hh - 120.0), "r": 66.0, "label": "MISSILE", "action": "missile"},
-		"beam": {"c": Vector2(w - 600.0, hh - 290.0), "r": 60.0, "label": "HEAD", "action": "beam"},
+		"beam": {"c": Vector2(w - 600.0, hh - 290.0), "r": 68.0, "label": "WEAPON", "action": "beam"},
 		"map": {"c": Vector2(w - 173.0, 110.0), "r": 130.0, "label": "", "action": "map"},
 	}
 
