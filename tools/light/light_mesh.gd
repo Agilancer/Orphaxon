@@ -69,7 +69,8 @@ func _thin(from: Mesh, s: int, to: ArrayMesh) -> int:
 	var lods := {}
 	for size: float in coarser:
 		lods[size] = _moved(coarser[size], place)
-	to.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, b, [], lods, Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES)
+	# what has bones cannot be packed: it comes out torn
+	to.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, b, [], lods, 0 if a[Mesh.ARRAY_BONES] else Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES)
 	to.surface_set_material(to.get_surface_count() - 1, from.surface_get_material(s))
 	to.surface_set_name(to.get_surface_count() - 1, from.surface_get_name(s) if from is ArrayMesh else "")
 	return idx.size() / 3
