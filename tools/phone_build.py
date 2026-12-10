@@ -41,6 +41,7 @@ HEAD = """<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="manifest" href="manifest.json">
+<script src="early.js"></script>
 <style>html, body { overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none }
 #turn { display: none }
 @media (orientation: portrait) and (pointer: coarse) { #turn { display: flex; position: fixed; inset: 0; z-index: 9;
@@ -273,6 +274,7 @@ if not os.path.exists(noise) or os.path.getmtime(noise) < os.path.getmtime(maker
     run("--script", "res://noise_make.gd")
     assert os.path.exists(noise), "the noise was not made"
 run("--export-release", "Web", os.path.join(OUT, "index.html"))
+shutil.copy(os.path.join(ROOT, "tools", "light", "early.js"), OUT)
 with open(os.path.join(OUT, "manifest.json"), "w") as h:
     json.dump(MANIFEST, h)
 if "--web-only" not in sys.argv:

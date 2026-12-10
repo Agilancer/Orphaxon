@@ -6,7 +6,7 @@
 // The script is a module whose default export is async (p) => {...}; see phone_play.mjs. No profile of yours is used.
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
-import { mkdtempSync, mkdirSync, writeFileSync, existsSync, readFileSync, statSync } from "node:fs";
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync, existsSync, readFileSync, statSync, readdirSync, copyFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -19,7 +19,10 @@ if (!where.startsWith("http")) {
     const f = join(where, new URL(q.url, "http://x").pathname.slice(1) || "index.html");
     if (!existsSync(f) || statSync(f).isDirectory()) { r.writeHead(404).end(); return; }
     let b = readFileSync(f);
-    if (f.endsWith("index.html") && process.env.AT) b = Buffer.from(b.toString().replace('"args":[]', `"args":["--","--at=${process.env.AT}"${(process.env.SAY ?? "").split(" ").filter(Boolean).map((x) => `,"${x}"`).join("")}]`));
+    if (f.endsWith("index.html") && (process.env.AT || process.env.SAY)) {
+      const say = ["--", ...(process.env.AT ? ["--at=" + process.env.AT] : []), ...(process.env.SAY ?? "").split(" ").filter(Boolean)];
+      b = Buffer.from(b.toString().replace('"args":[]', '"args":' + JSON.stringify(say)));
+    }
     r.writeHead(200, { "Content-Type": kind[f.split(".").pop()] ?? "application/octet-stream", "Content-Length": b.length }).end(b);
   });
   await new Promise((ok) => s.listen(0, "127.0.0.1", ok));
@@ -28,10 +31,10 @@ if (!where.startsWith("http")) {
 const exe = [process.env.CHROME, "C:/Program Files/Google/Chrome/Application/chrome.exe",
   "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"].find((f) => f && existsSync(f));
 mkdirSync(out, { recursive: true });
-const port = 9333;
+const port = 9300 + (process.pid % 600);              // so that two of these do not talk to one browser
 const dir = mkdtempSync(join(tmpdir(), "phone-"));
 const b = spawn(exe, ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, "--no-first-run",
-  `--use-angle=${process.env.ANGLE ?? "d3d11"}`, "--enable-gpu", ...(process.env.CHIP ? [`--use-adapter-luid=${process.env.CHIP}`] : []), "--ignore-gpu-blocklist", "--mute-audio", "--window-size=915,412", "about:blank"], { stdio: "ignore" });
+  `--use-angle=${process.env.ANGLE ?? "d3d11"}`, "--enable-gpu", ...(process.env.CHIP ? [`--use-adapter-luid=${process.env.CHIP}`] : []), "--ignore-gpu-blocklist", "--mute-audio", ...(process.env.CHATTER ? ["--enable-logging=stderr", "--v=0"] : []), "--window-size=915,412", "about:blank"], { stdio: ["ignore", "ignore", process.env.CHATTER ? "inherit" : "ignore"] });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let tab;
 for (let i = 0; i < 60 && !tab; i++) {
@@ -54,7 +57,17 @@ ws.addEventListener("message", (m) => {
   if (d.method === "Inspector.targetCrashed") { console.log("THE PAGE CRASHED"); done(1); }
 });
 const send = (method, params = {}) => new Promise((r) => { const n = ++id; wait.set(n, r); ws.send(JSON.stringify({ id: n, method, params })); });
-function done(code) { try { b.kill(); } catch {} process.exit(code); }
+async function done(code) {                              // the browser's folder goes with it: each is a hundred megabytes
+  if (code) await sleep(1500);
+  const r = join(dir, "Crashpad", "reports");
+  for (const f of existsSync(r) ? readdirSync(r).filter((f) => f.endsWith(".dmp")) : []) { copyFileSync(join(r, f), join(out, f)); console.log("a crash dump:", f); }
+  try { b.kill(); } catch {}
+  for (let i = 0; i < 20; i++) {
+    await sleep(250);
+    try { rmSync(dir, { recursive: true, force: true }); break; } catch {}
+  }
+  process.exit(code);
+}
 await send("Runtime.enable"); await send("Page.enable"); await send("Inspector.enable");
 await send("Emulation.setDeviceMetricsOverride", { width: 915, height: 412, deviceScaleFactor: +(process.env.DPR ?? 2.625), mobile: true,
   screenOrientation: { type: "landscapePrimary", angle: 90 } });
@@ -85,10 +98,20 @@ const p = {
   until: async (re, s = 120) => { const t = Date.now(); while (Date.now() - t < s * 1000) { if (log.some((l) => re.test(l))) return (Date.now() - t) / 1000; await sleep(200); } return -1; },
 };
 const t0 = Date.now();
+// SHADERS=1 keeps a list of every program the browser builds in window.built, with what it cost and how often it drew
+if (process.env.SHADERS) await send("Page.addScriptToEvaluateOnNewDocument", { source: `
+  window.built = []; { const P = WebGL2RenderingContext.prototype, src = new WeakMap(), att = new WeakMap();
+  const ss = P.shaderSource; P.shaderSource = function (s, t) { src.set(s, t); return ss.call(this, s, t); };
+  const at = P.attachShader; P.attachShader = function (p, s) { (att.get(p) ?? att.set(p, []).get(p)).push(s); return at.call(this, p, s); };
+  const known = new WeakMap(), up = P.useProgram; P.useProgram = function (p) { const k = p && known.get(p); now = k; return up.call(this, p); }; let now; for (const f of ['drawElements', 'drawElementsInstanced', 'drawArrays', 'drawArraysInstanced']) { const o = P[f]; P[f] = function (...a) { if (now) now.used++; return o.apply(this, a); }; }
+  const gp = P.getProgramParameter; P.getProgramParameter = function (p, w) { const t = performance.now(), r = gp.call(this, p, w), d = performance.now() - t;
+    if (w === 35714) { const s = src.get(att.get(p)?.[0]) ?? "", f = src.get(att.get(p)?.[1]) ?? "";
+      const me = { used: 0, t: Math.round(t), d: Math.round(d), def: [...s.matchAll(/^#define ([A-Z0-9_]+)\s*$/gm)].map((m) => m[1]).join(" "), n: f.length, h: (f.match(/m_[a-z_]+/g) ?? []).slice(0, 4).join(" ") }; known.set(p, me); window.built.push(me); }
+    return r; }; }` });
 await send("Page.navigate", { url: page });
 try {
   await (await import(pathToFileURL(resolve(script ?? "tools/light/phone_play.mjs")).href)).default(p);
 } catch (e) { console.log("FAIL", e); }
 writeFileSync(join(out, "console.txt"), log.join("\n"));
 console.log(`done in ${Math.round((Date.now() - t0) / 1000)} s`);
-done(0);
+await done(0);

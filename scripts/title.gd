@@ -100,6 +100,7 @@ func _load() -> void:
 		await get_tree().process_frame
 	add_child(g)
 	g.hud.show_play(false)
+	await g.warm()
 	cam = Camera3D.new()
 	cam.near = g.cam.near
 	cam.far = g.cam.far
@@ -206,7 +207,8 @@ func _process(delta: float) -> void:
 		set_process_input(false)
 		game.cam.make_current()
 		cam.queue_free()
-		Packs.whole_screen()
+		if Packs.said("window") == "":
+			Packs.whole_screen()
 		var to := Packs.said("at")
 		if to != "":
 			game.visit(to)

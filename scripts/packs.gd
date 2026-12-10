@@ -56,8 +56,10 @@ static func noise() -> void:
 	if not light():
 		return
 	var r := load("res://noise.res") as Resource
+	if said("bare") == "1":
+		return
 	_noise = [ImageTexture.create_from_image(r.get_meta("flat")), ImageTexture.create_from_image(r.get_meta("sum")),
-		_solid(r.get_meta("deep"), false), _solid(r.get_meta("slope"), true)]
+		_solid(r.get_meta("deep"), false), _solid(r.get_meta("slope"), true) if said("bare") != "2" else null]
 	RenderingServer.global_shader_parameter_set("noise_flat", _noise[0])
 	RenderingServer.global_shader_parameter_set("noise_sum", _noise[1])
 	RenderingServer.global_shader_parameter_set("noise_deep", _noise[2])

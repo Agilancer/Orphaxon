@@ -635,10 +635,60 @@ func _bring(which: String) -> void:
 		await get_tree().process_frame
 	level = rooms[AREAS[which][0]]
 	add_child(level)
+	await warm()
 	for n: Node in [self, player]:
 		n.set_process(true)
 		n.set_physics_process(true)
 	hud.going(false)
+
+
+## The light copy: every room of the area, what lives in it and every kind of shot is drawn once behind the dark. A
+## browser works out how a thing is to be drawn when it is first seen, and the game would stand still for it.
+func warm() -> void:
+	if not Packs.light():
+		return
+	var kept := state.duplicate(true)
+	var eye := Camera3D.new()
+	eye.fov = LENS
+	eye.far = 500.0
+	add_child(eye)
+	eye.make_current()
+	player.set_physics_process(false)
+	var vs := get_viewport().get_visible_rect().size
+	var first := true
+	for id: String in rooms:
+		var r: Room = rooms[id]
+		_go_to(id, Vector2(r.w * 0.5, r.h * 0.5))
+		r.process_mode = Node.PROCESS_MODE_DISABLED
+		var wide := maxf(r.h + 2.0, (r.w + 2.0) * vs.y / maxf(1.0, vs.x))
+		eye.position = Vector3(r.w * 0.5, r.h * 0.5, wide * 0.5 / tan(deg_to_rad(LENS * 0.5)) + 2.0)
+		var old := r.get_children()
+		if first:
+			first = false
+			var at := Vector3(r.w * 0.5, r.h * 0.5, 0.0)
+			for k in Beam.KEYS.size():
+				var here := at + Vector3(0.0, 1.5 * k, 0.0)
+				Shot.fire(r, here, Vector2.RIGHT, 0.1, 1, k)
+				Shot.fire(r, here, Vector2.RIGHT, 0.1, 3, k)
+				Shot.muzzle_flash(r, here, 0.0, k)
+				Shot.flash(r, here, 0.5, 0.0, k)
+				Shot.impact(r, here, Vector2.RIGHT, k)
+				Shot.ring(r, here, 0.0, 0.1, 0.4, 0.3, 0.85, k)
+			Missile.fire_one(r, at, Vector2.RIGHT)
+			Art.burst(r, at, Shot.GLOW)
+		for i in 2:
+			await get_tree().process_frame
+		print("PHONE warmed ", id)
+		for c in r.get_children():
+			if not c in old:
+				c.queue_free()
+		r.process_mode = Node.PROCESS_MODE_INHERIT
+	state = kept
+	player.set_physics_process(true)
+	if rooms.has(state.room):
+		_go_to(state.room, Vector2(state.x, state.y))
+	cam.make_current()
+	eye.queue_free()
 
 
 ## He and the lift he stands on, from one height to another (metres from its place).

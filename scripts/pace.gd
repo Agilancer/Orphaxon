@@ -1,17 +1,21 @@
-## In the light copy: keeps the game running evenly on whatever it runs on. The 3D picture is drawn smaller when the frames
-## come too slowly, and larger again when there is time to spare; what is written on the screen stays sharp. Where that is
-## not enough, the shadows and the glow go. (A phone is asked for its full size only if it can keep up with it.)
+## In the light copy: keeps the game running evenly on whatever it runs on. The picture is drawn smaller when the frames
+## come too slowly, and larger again when there is time to spare; the browser stretches it over the screen. Where that is
+## not enough, the shadows and the glow go.
+## It is the page's canvas that is made smaller, not the 3D picture inside it (Viewport.scaling_3d_scale): that needs a
+## second picture of full size, which a phone can ill afford, and AMD's driver for Windows crashes over it every other time.
 class_name Pace
 extends Node
 
-const LEAST := 0.45
+const LEAST := 440.0                  # points from the top of the screen to its foot
+const FIRST := 800.0                  # what a phone is tried with
+const MOST := 1080.0
 const SLOW := 1.0 / 50.0              # seconds to a frame: longer than this, and the picture gets smaller
 const EASY := 1.0 / 57.0
 
-static var scale_now := 1.0
+static var tall := MOST               # how many points high the picture is now
 static var plain := false             # no shadows and no glow
 
-var _most := 1.0
+var _most := MOST
 var _sum := 0.0
 var _n := 0
 var _good := 0.0
@@ -20,8 +24,8 @@ var _good := 0.0
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_viewport().mesh_lod_threshold = 5.0                # points by which a shape may be out before a finer one is taken
-	_draw_at(0.75 if TouchPad.on_phone() else 1.0)
-	var held := Packs.said("pace")                         # the tests hold it at one size: --pace=0.6
+	_draw_at(FIRST if TouchPad.on_phone() else MOST)
+	var held := Packs.said("pace")                         # the tests hold it at one size: --pace=700
 	if held != "":
 		_draw_at(float(held))
 		set_process(false)
@@ -43,24 +47,31 @@ func _process(delta: float) -> void:
 	_n = 0
 	if each > SLOW:
 		_good = 0.0
-		_most = maxf(LEAST, scale_now - 0.05)              # it has been shown not to keep up with this one
-		if scale_now > LEAST:
-			_draw_at(maxf(LEAST, scale_now * clampf(sqrt(SLOW / each), 0.7, 0.94)))
+		_most = maxf(LEAST, tall - 40.0)                   # it has been shown not to keep up with this one
+		if tall > LEAST:
+			_draw_at(maxf(LEAST, tall * clampf(sqrt(SLOW / each), 0.7, 0.94)))
 		elif not plain:
 			_plain()
 	elif each < EASY:
 		_good += 1.5
-		if _good > 9.0 and scale_now < _most - 0.02:
+		if _good > 9.0 and tall < _most - 20.0:
 			_good = 0.0
-			_draw_at(minf(_most, scale_now + 0.08))
+			_draw_at(minf(_most, tall + 80.0))
 
 
+## The page is told that its screen has fewer points to the inch than it has; the engine makes its canvas accordingly.
 func _draw_at(to: float) -> void:
-	scale_now = to
-	var v := get_viewport()
-	v.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
-	v.scaling_3d_scale = to
-	print("PHONE drawn at %.2f of %s" % [to, v.get_window().size])
+	tall = to
+	print("PHONE drawn %d points high" % to)
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("""(() => {
+			const w = window;
+			if (!w.orphaxonPoints) {
+				const real = Object.getOwnPropertyDescriptor(w, "devicePixelRatio") ?? Object.getOwnPropertyDescriptor(Window.prototype, "devicePixelRatio");
+				Object.defineProperty(w, "devicePixelRatio", { configurable: true, get: () => Math.min(real.get.call(w), w.orphaxonPoints / Math.min(w.innerWidth, w.innerHeight)) });
+			}
+			w.orphaxonPoints = %f;
+		})()""" % to, true)
 
 
 func _plain() -> void:
