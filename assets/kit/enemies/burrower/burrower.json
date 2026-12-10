@@ -1,0 +1,31 @@
+{
+ "burrower": {
+  "triangles": 40852,
+  "bones": 17,
+  "moves": {
+   "burst": 2.8,
+   "idle": 2.4,
+   "slither": 1.2
+  },
+  "loops": [
+   "idle",
+   "slither"
+  ],
+  "speed": {},
+  "size": [
+   1.25,
+   1.18,
+   4.4
+  ],
+  "low": [
+   -0.63,
+   0.0,
+   -2.2
+  ],
+  "high": [
+   0.63,
+   1.18,
+   2.2
+  ]
+ }
+}

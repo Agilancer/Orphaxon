@@ -1,0 +1,8 @@
+{
+ "wall_screen": {"base": "wall", "triangles": 11000, "was": 267584, "size": [4.0, 1.85, 0.53], "low": [-2.0, -0.92, -0.0], "high": [2.0, 0.92, 0.53], "straightened": {"flat": 83, "share": 0.665, "off_square": [2.38, 1.15], "ripple": [0.43, 0.21]}},
+ "hologram_table": {"base": "floor", "triangles": 13000, "was": 483706, "size": [2.6, 0.76, 2.49], "low": [-1.3, 0.0, -1.28], "high": [1.3, 0.76, 1.21], "straightened": {"flat": 78, "share": 0.719, "off_square": [1.33, 0.96], "ripple": [2.42, 0.46]}},
+ "server_rack": {"base": "floor", "triangles": 13000, "was": 469562, "size": [1.06, 2.4, 1.03], "low": [-0.54, -0.0, -0.5], "high": [0.52, 2.4, 0.53], "straightened": {"flat": 72, "share": 0.59, "off_square": [3.18, 1.3], "ripple": [1.06, 0.45]}},
+ "radio_desk": {"base": "floor", "triangles": 13000, "was": 339762, "size": [2.0, 1.45, 1.09], "low": [-1.0, -0.0, -0.54], "high": [1.0, 1.45, 0.56], "straightened": {"flat": 82, "share": 0.657, "off_square": [2.69, 1.85], "ripple": [2.19, 0.66]}},
+ "dish": {"base": "floor", "triangles": 8000, "was": 129370, "size": [1.36, 2.2, 1.23], "low": [-0.75, 0.0, -0.52], "high": [0.61, 2.2, 0.71], "straightened": {"flat": 32, "share": 0.098, "off_square": [4.36, 5.62], "ripple": [1.1, 0.51]}},
+ "command_chair": {"base": "floor", "triangles": 12000, "was": 298440, "size": [0.94, 1.5, 1.02], "low": [-0.46, 0.0, -0.52], "high": [0.48, 1.5, 0.5], "straightened": {"flat": 76, "share": 0.397, "off_square": [3.72, 3.55], "ripple": [2.1, 0.82]}}
+}

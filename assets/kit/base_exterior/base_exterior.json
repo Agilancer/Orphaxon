@@ -1,0 +1,8 @@
+{
+ "antenna_mast": {"base": "floor", "triangles": 14000, "was": 138362, "size": [3.69, 13.98, 3.7], "low": [-1.85, -0.0, -1.85], "high": [1.84, 13.98, 1.85], "straightened": {"flat": 13, "share": 0.167, "off_square": [2.21, 2.27], "ripple": [1.26, 0.16]}},
+ "landing_pad": {"base": "floor", "triangles": 18000, "was": 363302, "size": [14.0, 3.71, 13.66], "low": [-6.69, 0.0, -7.47], "high": [7.32, 3.72, 6.19], "straightened": {"flat": 52, "share": 0.521, "off_square": [1.59, 1.24], "ripple": [1.16, 0.24]}},
+ "base_entrance": {"base": "floor", "triangles": 22000, "was": 669102, "size": [9.99, 5.5, 10.92], "low": [-5.0, -0.0, -5.46], "high": [4.99, 5.5, 5.46], "straightened": {"flat": 70, "share": 0.475, "off_square": [2.35, 0.97], "ripple": [2.07, 0.58]}},
+ "floodlight_tower": {"base": "floor", "triangles": 13999, "was": 137891, "size": [2.28, 9.0, 2.45], "low": [-1.14, 0.0, -1.22], "high": [1.14, 9.0, 1.22], "straightened": {"flat": 17, "share": 0.147, "off_square": [2.97, 0.1], "ripple": [0.91, 0.17]}},
+ "corridor_tube": {"base": "floor", "triangles": 16000, "was": 223244, "size": [9.0, 3.8, 3.55], "low": [-4.39, -0.0, -1.77], "high": [4.61, 3.8, 1.77], "straightened": {"flat": 64, "share": 0.126, "off_square": [5.82, 5.85], "ripple": [0.78, 0.4]}},
+ "dome": {"base": "floor", "triangles": 18000, "was": 399700, "size": [13.31, 6.0, 14.52], "low": [-6.66, -0.0, -7.26], "high": [6.65, 6.0, 7.26], "straightened": {"flat": 29, "share": 0.346, "off_square": [2.12, 1.45], "ripple": [3.05, 0.31]}}
+}

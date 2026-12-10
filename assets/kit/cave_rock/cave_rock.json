@@ -1,0 +1,10 @@
+{
+ "stalactites": {"base": "ceiling", "triangles": 9000, "was": 286634, "size": [1.76, 2.4, 1.77], "low": [-0.88, -2.4, -0.88], "high": [0.88, 0.0, 0.89]},
+ "stalagmites": {"base": "floor", "triangles": 9000, "was": 353610, "size": [1.62, 2.2, 1.4], "low": [-0.8, -0.0, -0.7], "high": [0.82, 2.2, 0.7]},
+ "boulder": {"base": "floor", "triangles": 6000, "was": 237022, "size": [1.1, 1.8, 1.09], "low": [-0.56, 0.0, -0.55], "high": [0.54, 1.8, 0.54]},
+ "column": {"base": "floor", "triangles": 9000, "was": 283402, "size": [2.54, 4.6, 2.77], "low": [-1.26, 0.0, -1.38], "high": [1.28, 4.6, 1.38]},
+ "column_thin": {"base": "floor", "triangles": 9000, "was": 187118, "size": [1.92, 4.6, 2.02], "low": [-0.96, -0.0, -0.99], "high": [0.96, 4.6, 1.03]},
+ "loose_rock": {"base": "floor", "triangles": 1500, "was": 13416, "size": [0.7, 0.33, 0.67], "low": [-0.36, -0.0, -0.33], "high": [0.34, 0.33, 0.34]},
+ "ledge": {"base": "top", "triangles": 9000, "was": 339042, "size": [3.2, 1.67, 2.26], "low": [-1.6, -1.6, -1.13], "high": [1.6, 0.06, 1.13]},
+ "rubble": {"base": "floor", "triangles": 7000, "was": 284926, "size": [2.2, 0.85, 1.62], "low": [-1.1, -0.0, -0.81], "high": [1.1, 0.85, 0.81]}
+}

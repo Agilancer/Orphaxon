@@ -1,0 +1,8 @@
+{
+ "hatch_green": {"base": "wall", "triangles": 9000, "was": 220564, "size": [1.81, 2.6, 0.63], "low": [-0.91, -1.3, 0.0], "high": [0.91, 1.3, 0.63], "straightened": {"flat": 61, "share": 0.634, "off_square": [1.42, 0.83], "ripple": [0.58, 0.32]}},
+ "hatch_yellow": {"base": "wall", "triangles": 9000, "was": 222782, "size": [1.76, 2.6, 0.66], "low": [-0.88, -1.3, 0.0], "high": [0.88, 1.3, 0.66], "straightened": {"flat": 63, "share": 0.612, "off_square": [1.85, 0.58], "ripple": [1.91, 0.69]}},
+ "hangar_door": {"base": "floor", "triangles": 14000, "was": 450372, "size": [3.57, 4.6, 0.97], "low": [-1.79, -0.0, -0.47], "high": [1.78, 4.6, 0.51], "straightened": {"flat": 104, "share": 0.568, "off_square": [3.34, 2.09], "ripple": [2.13, 0.37]}},
+ "roll_shutter": {"base": "floor", "triangles": 14000, "was": 481502, "size": [2.66, 3.4, 0.82], "low": [-1.36, -0.0, -0.38], "high": [1.3, 3.4, 0.44], "straightened": {"flat": 131, "share": 0.507, "off_square": [3.02, 2.04], "ripple": [1.22, 0.58]}},
+ "glass_door": {"base": "floor", "triangles": 11000, "was": 354540, "size": [1.77, 3.0, 0.47], "low": [-0.88, -0.0, -0.23], "high": [0.88, 3.0, 0.24], "straightened": {"flat": 87, "share": 0.602, "off_square": [4.22, 1.72], "ripple": [1.24, 0.74]}},
+ "keypad_door": {"base": "floor", "triangles": 8000, "was": 210756, "size": [1.4, 2.6, 0.41], "low": [-0.7, 0.0, -0.14], "high": [0.7, 2.6, 0.26], "straightened": {"flat": 47, "share": 0.656, "off_square": [1.14, 0.99], "ripple": [0.64, 0.26]}}
+}

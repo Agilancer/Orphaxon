@@ -1,0 +1,8 @@
+{
+ "crystals": {"base": "floor", "triangles": 8000, "was": 292398, "size": [1.09, 1.6, 1.06], "low": [-0.54, -0.0, -0.49], "high": [0.56, 1.6, 0.57]},
+ "crystal_spire": {"base": "floor", "triangles": 8000, "was": 252646, "size": [1.51, 2.4, 1.39], "low": [-0.76, -0.0, -0.69], "high": [0.75, 2.4, 0.7]},
+ "mushrooms": {"base": "floor", "triangles": 10000, "was": 317652, "size": [1.03, 1.5, 0.98], "low": [-0.51, -0.0, -0.49], "high": [0.52, 1.5, 0.49]},
+ "shelf_fungus": {"base": "floor", "triangles": 11000, "was": 427596, "size": [1.04, 1.5, 0.99], "low": [-0.52, -0.0, -0.5], "high": [0.51, 1.5, 0.5]},
+ "frond_plant": {"base": "floor", "triangles": 11000, "was": 298368, "size": [0.82, 1.4, 0.79], "low": [-0.41, -0.0, -0.39], "high": [0.41, 1.4, 0.39]},
+ "hanging_roots": {"base": "ceiling", "triangles": 12000, "was": 356430, "size": [1.31, 2.4, 1.25], "low": [-0.66, -2.4, -0.63], "high": [0.65, -0.0, 0.63]}
+}
