@@ -237,12 +237,12 @@ In the order I would take it:
 Smaller things the critics noticed. (Already done since: he shows as an outline where a boss covers him, `behind.gdshader`; the Gut has a light along its edge, `rim.gdshader`; the rules board fits the picture; signs, tins, the weapon's name and the map's letters are brighter or larger; Washing has 190 health instead of 110. Neither critic has seen these.)
 
 - Washing has a skull and ribs and looks like a wraith, not like the sheet on the sign; the veteran calls it the weakest design of the four.
-- The hero looks nearly white in most rooms; the purple and gold of his model is lost.
 - The view through the gate's windows is visibly mirrored down the middle.
 - Going back up for missed boots costs two loadings of an area (45 to 60 seconds from cold). Time it, and consider keeping more in memory.
 
 ## Traps
 
+- **The hero's colours:** his armour is so dark that the white shine of a light on it is stronger than its purple, and he turns grey. So his lamp (`player.gd`) has no shine and his armour hardly any (`hero.gd`). If he is hard to see, strengthen the edge light behind him (`_rim` in `world.gd`), not the lamp.
 - The saved game is `user://selkirk.save` (on Windows under `%APPDATA%/Godot/app_userdata/`). The tests keep their own and leave it alone.
 - **Godot and GDScript:** give a type to every value taken from an untyped expression (`var x: float = …`), or the script does not parse. Never name a function after one of the engine's.
 - Kill leftover Godot windows before a test; two at once run out of graphics memory.

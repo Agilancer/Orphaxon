@@ -193,9 +193,10 @@ func _lights() -> void:
 	RenderingServer.directional_shadow_atlas_set_size(2048 if Packs.light() else 4096, true)
 	_rim = DirectionalLight3D.new()                        # on him alone, from behind and above
 	_rim.rotation_degrees = Vector3(-38.0, 172.0, 0.0)
-	_rim.light_color = Color(0.7, 0.86, 1.0)
+	_rim.light_color = Color(0.5, 0.66, 1.0)
 	_rim.light_energy = 4.6
 	_rim.light_cull_mask = 2
+	_rim.light_specular = 5.0                              # a thin cold edge on his head and shoulders (his armour hardly shines)
 	add_child(_rim)
 
 
@@ -565,7 +566,7 @@ func _go_to(id: String, at: Vector2, vel := Vector2.ZERO, walked_on := false) ->
 	_fill.visible = not out
 	_fill.light_color = r.fill
 	_fill.light_energy = r.fill_e
-	_rim.light_energy = 4.6 if out else 3.2
+	_rim.light_energy = 4.6 if out else (7.0 if area == "four" else 3.2)      # down there he is as dark as the rock
 	_env.background_mode = Environment.BG_SKY if out else Environment.BG_COLOR
 	_env.sky = _night if out else _dark_sky
 	_env.ambient_light_color = r.ambient
