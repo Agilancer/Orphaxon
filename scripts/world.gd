@@ -784,6 +784,17 @@ func visit(places: String) -> void:
 		print("PHONE at ", where)
 		if where != places:
 			await get_tree().create_timer(8.0).timeout
+	for what in Packs.said("show").split(",", false):       # "got_three": the card for a thing found; else a page to read
+		if what.begins_with("got_"):
+			hud.got(what.substr(4))
+		else:
+			hud.read([what])
+		print("PHONE shows ", what)
+		await get_tree().create_timer(4.0).timeout
+		hud._turn()
+		while hud.page_up and what != "":
+			await get_tree().create_timer(2.5).timeout
+			hud._turn()
 
 
 ## Puts a room's blocks and doors as `state` says they are.

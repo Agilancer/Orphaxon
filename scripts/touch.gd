@@ -201,7 +201,7 @@ func _draw() -> void:
 		draw_circle(c, r, Color(col.darkened(0.75), 0.75 if down else 0.5))
 		draw_arc(c, r + 1.5, 0.0, TAU, 48, Color(edge, 0.6), 3.0, true)
 		draw_arc(c, r - 2.0, 0.0, TAU, 48, Color(col, 1.0 if down else 0.85), 6.0 if down else 4.0, true)
-		var fs := int(r * 0.34)
+		var fs := maxi(int(r * 0.34), 27)
 		var ts := f.get_string_size(b.label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
 		var at := c + Vector2(-ts.x * 0.5, fs * 0.36)
 		draw_string_outline(f, at, b.label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 8, Color(edge, 0.85))

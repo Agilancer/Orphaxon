@@ -153,7 +153,7 @@ func _layout() -> void:
 	_glow.size = gs
 	_glow.pivot_offset = gs * 0.5
 	_glow.position = r.position + r.size * CORE - gs * 0.5
-	var size_ := int(34.0 * maxf(1.0, _ui.size.y / 1800.0))
+	var size_ := int(Hud.sz(34) * maxf(1.0, _ui.size.y / 1800.0))
 	var y := _ui.size.y * (0.925 if _ui.size.x > _ui.size.y else 0.95)
 	for i in 2:
 		_prompts[i].add_theme_font_size_override("font_size", size_)
