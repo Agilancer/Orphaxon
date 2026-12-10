@@ -1,0 +1,8 @@
+{
+ "pipe_run": {"base": "wall", "triangles": 8000, "was": 485520, "size": [4.0, 0.58, 0.6], "low": [-2.0, -0.29, -0.0], "high": [2.0, 0.29, 0.6], "straightened": {"flat": 103, "share": 0.148, "off_square": [5.25, 3.49], "ripple": [0.26, 0.2]}},
+ "pipe_valve": {"base": "wall", "triangles": 11999, "was": 579633, "size": [1.8, 1.42, 0.61], "low": [-0.9, -0.71, -0.0], "high": [0.9, 0.71, 0.61], "straightened": {"flat": 66, "share": 0.119, "off_square": [4.22, 3.12], "ripple": [1.01, 0.5]}},
+ "cable_lamp": {"base": "wall", "triangles": 12000, "was": 329182, "size": [1.34, 1.4, 0.43], "low": [-0.67, -0.7, -0.0], "high": [0.67, 0.7, 0.43], "straightened": {"flat": 56, "share": 0.144, "off_square": [1.36, 0.98], "ripple": [1.0, 0.41]}},
+ "strip_light": {"base": "ceiling", "triangles": 5000, "was": 174132, "size": [2.0, 0.31, 0.28], "low": [-1.0, -0.31, -0.14], "high": [1.0, -0.0, 0.14], "straightened": {"flat": 121, "share": 0.423, "off_square": [3.58, 3.64], "ripple": [0.27, 0.2]}},
+ "pipe_elbow": {"base": "wall", "triangles": 8000, "was": 238680, "size": [2.8, 0.62, 0.5], "low": [-1.4, -0.31, 0.0], "high": [1.4, 0.31, 0.5], "straightened": {"flat": 53, "share": 0.144, "off_square": [3.09, 1.91], "ripple": [0.43, 0.31]}},
+ "beacon": {"base": "floor", "triangles": 5000, "was": 169634, "size": [0.26, 0.4, 0.25], "low": [-0.13, 0.0, -0.12], "high": [0.13, 0.4, 0.13], "straightened": {"flat": 55, "share": 0.314, "off_square": [4.03, 2.18], "ripple": [1.19, 0.45]}}
+}

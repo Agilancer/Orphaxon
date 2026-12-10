@@ -1,0 +1,8 @@
+{
+ "drill_rig": {"base": "floor", "triangles": 20000, "was": 737354, "size": [2.63, 4.28, 2.45], "low": [-1.43, 0.0, -1.23], "high": [1.2, 4.28, 1.22], "straightened": {"flat": 112, "share": 0.308, "off_square": [4.94, 4.83], "ripple": [1.89, 0.99]}},
+ "ore_cart": {"base": "floor", "triangles": 14000, "was": 388892, "size": [1.7, 1.78, 1.3], "low": [-0.83, -0.0, -0.69], "high": [0.87, 1.78, 0.61], "straightened": {"flat": 100, "share": 0.25, "off_square": [5.78, 5.25], "ripple": [2.04, 0.83]}},
+ "mine_track": {"base": "floor", "triangles": 10000, "was": 204222, "size": [3.0, 0.32, 0.78], "low": [-1.47, -0.0, -0.38], "high": [1.53, 0.32, 0.4], "straightened": {"flat": 111, "share": 0.442, "off_square": [3.77, 1.86], "ripple": [1.72, 0.44]}},
+ "mine_support": {"base": "floor", "triangles": 12000, "was": 244068, "size": [3.63, 3.71, 1.94], "low": [-1.77, -0.0, -0.97], "high": [1.86, 3.71, 0.97], "straightened": {"flat": 146, "share": 0.52, "off_square": [3.13, 1.57], "ripple": [1.11, 1.57]}},
+ "mine_support_ore": {"base": "floor", "triangles": 14000, "was": 351022, "size": [4.43, 3.4, 2.67], "low": [-2.21, -0.0, -1.33], "high": [2.21, 3.4, 1.34], "straightened": {"flat": 128, "share": 0.387, "off_square": [3.32, 2.31], "ripple": [1.12, 1.01]}},
+ "lamp_post": {"base": "floor", "triangles": 4000, "was": 43912, "size": [0.71, 3.0, 0.71], "low": [-0.35, 0.0, -0.36], "high": [0.35, 3.0, 0.36], "straightened": {"flat": 22, "share": 0.291, "off_square": [5.64, 5.33], "ripple": [0.55, 0.26]}}
+}

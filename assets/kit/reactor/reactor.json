@@ -1,0 +1,10 @@
+{
+ "reactor_core": {"base": "floor", "triangles": 18000, "was": 476026, "size": [2.55, 4.6, 2.44], "low": [-1.28, 0.0, -1.22], "high": [1.27, 4.6, 1.23], "straightened": {"flat": 72, "share": 0.293, "off_square": [1.42, 1.31], "ripple": [1.59, 0.41]}},
+ "coolant_pump": {"base": "floor", "triangles": 13000, "was": 192312, "size": [2.3, 1.7, 2.47], "low": [-1.33, 0.0, -0.77], "high": [0.97, 1.7, 1.7], "straightened": {"flat": 53, "share": 0.367, "off_square": [5.32, 1.74], "ripple": [2.05, 0.55]}},
+ "turbine": {"base": "floor", "triangles": 17000, "was": 444148, "size": [4.2, 1.32, 1.47], "low": [-2.51, 0.0, -0.75], "high": [1.69, 1.32, 0.72], "straightened": {"flat": 79, "share": 0.216, "off_square": [2.69, 1.83], "ripple": [1.03, 0.33]}},
+ "generator": {"base": "floor", "triangles": 14000, "was": 245306, "size": [2.2, 1.25, 1.36], "low": [-1.34, 0.0, -0.68], "high": [0.86, 1.25, 0.68], "straightened": {"flat": 68, "share": 0.33, "off_square": [3.21, 0.99], "ripple": [1.29, 1.43]}},
+ "power_coupling": {"base": "floor", "triangles": 9000, "was": 119168, "size": [1.0, 1.8, 1.36], "low": [-0.51, 0.0, -0.68], "high": [0.49, 1.8, 0.68], "straightened": {"flat": 49, "share": 0.386, "off_square": [1.73, 0.71], "ripple": [1.41, 0.41]}},
+ "fuel_rods": {"base": "floor", "triangles": 13000, "was": 257246, "size": [1.94, 2.0, 1.41], "low": [-0.97, -0.0, -0.7], "high": [0.97, 2.0, 0.7], "straightened": {"flat": 105, "share": 0.582, "off_square": [1.73, 0.94], "ripple": [1.59, 1.0]}},
+ "breaker_box": {"base": "floor", "triangles": 8000, "was": 116964, "size": [0.86, 1.9, 0.8], "low": [-0.48, 0.0, -0.38], "high": [0.39, 1.9, 0.42], "straightened": {"flat": 51, "share": 0.682, "off_square": [1.63, 0.9], "ripple": [0.87, 0.34]}},
+ "switch_box": {"base": "floor", "triangles": 8000, "was": 121100, "size": [0.73, 1.9, 0.76], "low": [-0.36, 0.0, -0.38], "high": [0.37, 1.9, 0.38], "straightened": {"flat": 68, "share": 0.622, "off_square": [2.75, 1.18], "ripple": [1.1, 0.64]}}
+}

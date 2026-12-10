@@ -1,0 +1,8 @@
+{
+ "wall_crust": {"base": "wall", "triangles": 10000, "was": 416374, "size": [1.75, 2.4, 0.59], "low": [-0.88, -1.2, -0.0], "high": [0.88, 1.2, 0.59]},
+ "ceiling_growth": {"base": "ceiling", "triangles": 10000, "was": 257860, "size": [0.9, 1.8, 0.88], "low": [-0.45, -1.8, -0.44], "high": [0.45, 0.0, 0.44]},
+ "tendrils": {"base": "ceiling", "triangles": 14000, "was": 422146, "size": [1.64, 2.2, 1.2], "low": [-0.82, -2.2, -0.6], "high": [0.82, 0.0, 0.6]},
+ "membrane": {"base": "wall", "triangles": 10000, "was": 348314, "size": [2.09, 3.2, 0.8], "low": [-1.05, -1.6, 0.0], "high": [1.05, 1.6, 0.8]},
+ "wall_veins": {"base": "wall", "triangles": 12000, "was": 295504, "size": [1.79, 2.4, 0.67], "low": [-0.9, -1.2, -0.0], "high": [0.89, 1.2, 0.67]},
+ "hanging_pod": {"base": "ceiling", "triangles": 9000, "was": 247594, "size": [0.85, 1.6, 0.77], "low": [-0.43, -1.6, -0.39], "high": [0.42, 0.0, 0.39]}
+}

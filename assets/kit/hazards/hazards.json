@@ -1,0 +1,8 @@
+{
+ "shock_coil": {"base": "floor", "triangles": 9000, "was": 131318, "size": [0.64, 1.6, 0.7], "low": [-0.32, 0.0, -0.35], "high": [0.32, 1.6, 0.35], "straightened": {"flat": 17, "share": 0.172, "off_square": [5.07, 1.01], "ripple": [1.3, 0.48]}},
+ "lift_platform": {"base": "top", "triangles": 13999, "was": 581603, "size": [3.0, 2.94, 2.85], "low": [-1.5, -2.78, -1.43], "high": [1.5, 0.16, 1.42], "straightened": {"flat": 147, "share": 0.535, "off_square": [4.36, 2.16], "ripple": [1.97, 1.77]}},
+ "shock_coil_small": {"base": "floor", "triangles": 7000, "was": 136924, "size": [0.48, 1.1, 0.47], "low": [-0.24, 0.0, -0.23], "high": [0.24, 1.1, 0.23], "straightened": {"flat": 9, "share": 0.13, "off_square": [7.48, 1.94], "ripple": [0.7, 0.33]}},
+ "laser_gate": {"base": "floor", "triangles": 13000, "was": 406810, "size": [2.0, 3.4, 1.43], "low": [-1.0, -0.0, -0.73], "high": [1.0, 3.4, 0.69], "straightened": {"flat": 129, "share": 0.516, "off_square": [3.62, 2.49], "ripple": [1.01, 0.39]}},
+ "steam_engine": {"base": "floor", "triangles": 13000, "was": 390088, "size": [2.0, 1.21, 0.97], "low": [-1.24, 0.0, -0.5], "high": [0.76, 1.21, 0.48], "straightened": {"flat": 126, "share": 0.473, "off_square": [4.05, 2.64], "ripple": [0.81, 0.51]}},
+ "big_fan": {"base": "wall", "triangles": 11000, "was": 311172, "size": [1.8, 1.54, 0.89], "low": [-0.9, -0.77, -0.0], "high": [0.9, 0.77, 0.89], "straightened": {"flat": 70, "share": 0.501, "off_square": [3.76, 1.92], "ripple": [3.83, 0.78]}}
+}

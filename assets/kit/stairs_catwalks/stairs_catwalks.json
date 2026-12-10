@@ -1,0 +1,9 @@
+{
+ "support_leg": {"base": "floor", "triangles": 10000, "was": 333684, "size": [1.97, 3.0, 2.22], "low": [-0.97, 0.0, -1.11], "high": [1.0, 3.0, 1.12], "straightened": {"flat": 70, "share": 0.458, "off_square": [2.19, 1.39], "ripple": [2.54, 0.68]}},
+ "ramp": {"base": "floor", "triangles": 10000, "was": 211344, "size": [3.66, 2.4, 1.3], "low": [-0.28, 0.0, -0.66], "high": [3.38, 2.4, 0.64], "straightened": {"flat": 81, "share": 0.515, "off_square": [5.07, 2.72], "ripple": [1.25, 0.45]}},
+ "catwalk": {"base": "top", "triangles": 11997, "was": 253586, "size": [4.0, 0.62, 0.95], "low": [-2.0, -0.52, -0.47], "high": [2.0, 0.1, 0.47], "straightened": {"flat": 63, "share": 0.315, "off_square": [2.48, 1.42], "ripple": [0.55, 0.26]}},
+ "ladder": {"base": "floor", "triangles": 5000, "was": 64830, "size": [0.81, 3.19, 0.16], "low": [-0.41, -0.0, -0.08], "high": [0.41, 3.19, 0.08], "straightened": {"flat": 9, "share": 0.025, "off_square": [5.41, 0.0], "ripple": [0.48, 0.15]}},
+ "floor_plate": {"base": "top", "triangles": 7000, "was": 120448, "size": [2.0, 0.38, 2.49], "low": [-1.0, -0.33, -1.25], "high": [1.0, 0.05, 1.25], "straightened": {"flat": 40, "share": 0.651, "off_square": [1.86, 0.5], "ripple": [2.37, 0.72]}},
+ "stairs": {"base": "floor", "triangles": 14000, "was": 509704, "size": [3.01, 2.4, 1.37], "low": [-0.54, -0.0, -0.68], "high": [2.47, 2.4, 0.68], "straightened": {"flat": 106, "share": 0.547, "off_square": [4.15, 1.96], "ripple": [1.84, 0.6]}},
+ "catwalk_short": {"base": "top", "triangles": 10000, "was": 188796, "size": [3.0, 0.56, 1.19], "low": [-1.5, -0.5, -0.59], "high": [1.5, 0.06, 0.59], "straightened": {"flat": 83, "share": 0.406, "off_square": [4.09, 2.09], "ripple": [1.46, 0.33]}}
+}

@@ -1,0 +1,19 @@
+# GitHub Pages serves the browser build in play/ and nothing else. The kit's 8K pictures (1.4 GB) are over what a Pages site
+# may hold (1 GB), so everything but index.html and play/ is kept out of it.
+exclude:
+  - assets
+  - levels
+  - scenes
+  - scripts
+  - shaders
+  - story
+  - tools
+  - docs
+  - README.md
+  - HANDOFF.md
+  - project.godot
+  - export_presets.cfg
+  - icon.svg
+  - icon.svg.import
+  - splash.png
+  - splash.png.import

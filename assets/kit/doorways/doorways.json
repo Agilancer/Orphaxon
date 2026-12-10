@@ -1,0 +1,8 @@
+{
+ "doorway": {"base": "floor", "triangles": 13998, "was": 424212, "size": [2.94, 3.4, 2.14], "low": [-1.5, 0.0, -1.06], "high": [1.44, 3.4, 1.08], "straightened": {"flat": 74, "share": 0.505, "off_square": [4.0, 3.73], "ripple": [2.37, 0.7]}},
+ "cover_plates": {"base": "wall", "triangles": 10000, "was": 309586, "size": [2.82, 2.7, 1.95], "low": [-1.41, -1.35, 0.0], "high": [1.41, 1.35, 1.95]},
+ "cover_barred": {"base": "wall", "triangles": 10000, "was": 296072, "size": [2.67, 2.7, 1.89], "low": [-1.33, -1.35, 0.0], "high": [1.33, 1.35, 1.89]},
+ "cover_net": {"base": "wall", "triangles": 13998, "was": 336720, "size": [2.71, 2.7, 2.08], "low": [-1.36, -1.35, -0.0], "high": [1.35, 1.35, 2.08]},
+ "cover_net_b": {"base": "wall", "triangles": 14000, "was": 333888, "size": [3.17, 2.7, 2.05], "low": [-1.59, -1.35, -0.0], "high": [1.58, 1.35, 2.05]},
+ "leaf": {"base": "floor", "triangles": 8000, "was": 260764, "size": [2.7, 3.0, 1.26], "low": [-1.42, 0.0, -0.63], "high": [1.28, 3.0, 0.63], "straightened": {"flat": 112, "share": 0.451, "off_square": [2.88, 2.13], "ripple": [1.18, 0.52]}}
+}

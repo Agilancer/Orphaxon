@@ -1,0 +1,63 @@
+; The works' own power, that kept the lift going. Something has been standing in here in the dark.
+name The Power House
+view 14.5
+depth 10.5
+mapat 60 16
+ambient 2c4a50 0.40
+fill 8fd8e0 0.20
+fog 061416 0.010
+paint 1c3438 46565a 282c30 wear=0.6
+edge a0f0ff 0.5
+
+map
+########################################
+########################################
+########################################
+##....................................##
+##....................................##
+##....................................##
+##....................................##
+##....................................##
+##....................................##
+##....................................##
+##....................................##
+##....................................##
+##....................................##
+##....................................##
+##......................................
+##......................................
+##......................................
+########################################
+########################################
+########################################
+end
+
+exit r 3 6 four 2.6 19
+door a 39.2 3 r blue
+bays 1.4 38.6 3 17 -9.4 wide=4.6 belts=11.5
+floor 0 40 3 stairs_catwalks/floor_plate dark=0.5 from=-0.2
+p structure/truss_girder 4 17 -2.4 dark=0.8
+p structure/truss_girder 10 17 -2.4 dark=0.8
+p structure/truss_girder 16 17 -2.4 dark=0.8
+p structure/truss_girder 22 17 -2.4 dark=0.8
+p structure/truss_girder 28 17 -2.4 dark=0.8
+p structure/truss_girder 34 17 -2.4 dark=0.8
+p reactor_core/reactor_core 20 3 -6.2 s=1.0
+p pipes_lights/pipe_run 4 7.4 -8.9 
+p pipes_lights/pipe_run 8 7.4 -8.9 
+p pipes_lights/pipe_run 12 7.4 -8.9 
+p pipes_lights/pipe_run 28 7.4 -8.9 
+p pipes_lights/pipe_run 32 7.4 -8.9 
+p pipes_lights/pipe_run 36 7.4 -8.9 
+p doors/blast_door 4.6 3 -8.8 s=1.15
+p doors/blast_door 35.4 3 -8.8 s=1.15
+boss titan 12 3 wake=13.5 rx=12 ry=3
+p stations/lift 4.2 0.16 -0.6 id=lift
+use end 4.2 3 reach=1.0 after=titan text=End_of_part_two
+haze -4.2 58b8c8 0.20 3 12 x0=-3 x1=43
+omni 20 8.6 -2.4 c=40e8f8 e=5.5 r=13
+spot 10 16.4 -1.0 c=d8f8ff e=10 r=18 a=26 to=8,3,-3 beam=0.5 long=12
+spot 30 16.4 -1.0 c=d8f8ff e=10 r=18 a=26 to=32,3,-3 beam=0.5 long=12
+omni 35.4 8.4 -6.4 c=ff5a38 e=2.4 r=7 f=0.8
+omni 4.6 8.4 -6.4 c=ff5a38 e=2.4 r=7 f=0.7
+omni 20 9.0 2.4 c=d8f4ff e=1.5 r=15

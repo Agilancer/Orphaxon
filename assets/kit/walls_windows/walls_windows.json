@@ -1,0 +1,9 @@
+{
+ "window_wall": {"base": "floor", "triangles": 11000, "was": 333458, "size": [3.44, 3.2, 0.7], "low": [-1.7, 0.0, -0.33], "high": [1.74, 3.2, 0.36], "straightened": {"flat": 113, "share": 0.632, "off_square": [2.56, 1.71], "ripple": [1.67, 0.93]}},
+ "window_wall_b": {"base": "floor", "triangles": 11000, "was": 330248, "size": [3.35, 3.2, 0.67], "low": [-1.69, 0.0, -0.33], "high": [1.66, 3.2, 0.35], "straightened": {"flat": 100, "share": 0.631, "off_square": [2.89, 1.56], "ripple": [1.75, 0.96]}},
+ "wall_plates": {"base": "floor", "triangles": 10000, "was": 215572, "size": [2.2, 3.2, 0.53], "low": [-1.07, -0.0, -0.24], "high": [1.13, 3.2, 0.29], "straightened": {"flat": 67, "share": 0.73, "off_square": [1.82, 1.1], "ripple": [1.26, 0.39]}},
+ "wall_recess": {"base": "floor", "triangles": 10000, "was": 210622, "size": [2.6, 3.2, 0.54], "low": [-1.33, -0.0, -0.27], "high": [1.27, 3.2, 0.27], "straightened": {"flat": 67, "share": 0.68, "off_square": [1.89, 1.46], "ripple": [1.85, 1.26]}},
+ "wall_pipes": {"base": "floor", "triangles": 10000, "was": 385784, "size": [0.78, 3.2, 0.45], "low": [-0.37, -0.0, -0.21], "high": [0.42, 3.2, 0.24], "straightened": {"flat": 56, "share": 0.325, "off_square": [2.21, 1.18], "ripple": [0.97, 0.38]}},
+ "floor_kerb": {"base": "floor", "triangles": 9000, "was": 362358, "size": [3.2, 0.51, 0.9], "low": [-1.65, 0.0, -0.46], "high": [1.55, 0.51, 0.43], "straightened": {"flat": 79, "share": 0.649, "off_square": [3.62, 1.3], "ripple": [0.8, 0.22]}},
+ "wall_machinery": {"base": "wall", "triangles": 7000, "was": 136354, "size": [1.2, 1.5, 0.43], "low": [-0.6, -0.75, 0.0], "high": [0.6, 0.75, 0.43], "straightened": {"flat": 61, "share": 0.563, "off_square": [3.28, 1.5], "ripple": [4.42, 0.6]}}
+}

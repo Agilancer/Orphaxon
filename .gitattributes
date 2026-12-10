@@ -1,0 +1,7 @@
+# Godot and bash both want plain line feeds, on Windows too: without this git reports hundreds of files as changed after
+# an import, and the scripts in tools/ do not start.
+* text=auto eol=lf
+*.bin binary
+*.res binary
+*.pck binary
+*.wasm binary

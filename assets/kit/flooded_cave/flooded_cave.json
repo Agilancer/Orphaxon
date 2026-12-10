@@ -1,0 +1,8 @@
+{
+ "coral": {"base": "floor", "triangles": 15000, "was": 286660, "size": [2.26, 1.3, 2.06], "low": [-1.28, -0.0, -1.03], "high": [0.98, 1.3, 1.03]},
+ "water_plants": {"base": "floor", "triangles": 16000, "was": 411758, "size": [2.54, 1.6, 2.26], "low": [-1.33, 0.0, -1.16], "high": [1.21, 1.6, 1.1]},
+ "slime_rock": {"base": "floor", "triangles": 14000, "was": 425876, "size": [2.4, 1.31, 2.11], "low": [-1.16, -0.08, -1.01], "high": [1.24, 1.23, 1.1]},
+ "hanging_moss": {"base": "ceiling", "triangles": 14999, "was": 370553, "size": [2.6, 1.82, 0.75], "low": [-1.3, -1.81, -0.38], "high": [1.3, 0.0, 0.38]},
+ "giant_shell": {"base": "floor", "triangles": 11000, "was": 198890, "size": [1.44, 1.3, 1.11], "low": [-1.27, -0.06, -0.87], "high": [0.17, 1.24, 0.24]},
+ "pool_edge": {"base": "floor", "triangles": 12000, "was": 298370, "size": [3.2, 1.19, 2.76], "low": [-1.17, -0.05, -0.91], "high": [2.03, 1.14, 1.85]}
+}

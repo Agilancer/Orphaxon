@@ -82,7 +82,7 @@ func home() -> void:
 
 func _run() -> void:
 	DisplayServer.window_set_size(Vector2i(int(args.get("w", "1600")), int(args.get("h", "900"))))
-	G = (load("res://scenes/main.tscn") as PackedScene).instantiate()
+	G = (load("res://scenes/test_area.tscn") as PackedScene).instantiate()
 	get_root().add_child(G)
 	await wait(1.2)
 	p = G.player

@@ -1,0 +1,129 @@
+; The line itself: numbers 84 to 203, two abreast along a platform, and the tram beside it.
+name The Long Hall
+view 11
+depth 11.5
+mapat 100 10
+ambient 3c5458 0.42
+fill 8fc0c4 0.22
+fog 0a1415 0.010
+paint 17333a 4e5a55 262a2b wear=0.5
+edge b4ecec 0.45
+
+map
+######################################################################
+######################################################################
+######################################################################
+##......................................................##############
+##......................................................##############
+##......................................................##############
+##......................................................##############
+##...................................................---............##
+##..................................................................##
+##.............--------.....-----------.............................##
+......................................................................
+......................................................................
+......................................................................
+#################################################...##################
+#################################################...##################
+#################################################...##################
+end
+
+exit l 3 6 gate 41.4 12
+exit d 49 52 rest 50.5 16.6
+exit r 3 6 back 2.6 3
+door west 0.8 3 l blue
+door east 69.2 3 r blue
+
+bays 1.4 56 3 13 -4.9 wide=3.2 belts=10.2 hole=8:13.8:3:8.2,14.4:20.2:3:8.2,20.8:26.6:3:8.2,27.2:33:3:8.2,33.6:39.4:3:8.2,40:45.8:3:8.2
+bays 56 68.6 3 9 -4.9 wide=3.2 dark=0.8
+floor 0 49 3 stairs_catwalks/floor_plate dark=0.55 from=-0.2
+floor 52 70 3 stairs_catwalks/floor_plate dark=0.55 from=-0.2
+gallery 15 23 7 hang=15.6,19,22.4 high=13 rail=1
+gallery 28 39 7 hang=28.6,33.5,38.4 high=13 rail=1
+gallery 53 56 9 hang=53.4 high=13
+p structure/truss_girder 5 13 -1.8 dark=0.8
+p structure/truss_girder 11 13 -1.8 dark=0.8
+p structure/truss_girder 17 13 -1.8 dark=0.8
+p structure/truss_girder 23 13 -1.8 dark=0.8
+p structure/truss_girder 29 13 -1.8 dark=0.8
+p structure/truss_girder 35 13 -1.8 dark=0.8
+p structure/truss_girder 41 13 -1.8 dark=0.8
+p structure/truss_girder 47 13 -1.8 dark=0.8
+p structure/truss_girder 53 13 -1.8 dark=0.8
+
+; the track bed, the tram, the far wall of the tunnel
+beam 5 49 1.6 2.0 -11.4 -5.6
+beam 5 49 2.0 2.14 -6.6 -6.45
+beam 5 49 2.0 2.14 -8.3 -8.15
+bays 5 49 2 9 -11.0 wide=4.4 dark=0.45 foot=0
+p tram/tram 27.0 2.1 -7.4 s=1.1
+haze -9.4 5f8f94 0.35 1.8 7.5 x0=5 x1=49
+haze -5.5 6fa4a8 0.16 2.0 8.0 x0=5 x1=49
+spot 12.0 8.0 -9.6 c=ffb27a e=9 r=16 a=40 to=16,2.2,-8.6
+spot 43.0 8.0 -9.6 c=ffb27a e=9 r=16 a=40 to=39,2.2,-8.6
+omni 27.0 7.9 -9.4 c=8fe0e6 e=3.0 r=11
+omni 9.6 4.4 -9.4 c=ff3a26 e=3.0 r=5.5
+p pipes_lights/beacon 9.6 5.6 -10.7 rx=90
+
+; the line
+num 84 189 3.4 3 step=0.86 abreast=2 z=1.05
+num 198 203 52.8 3 step=0.86 abreast=2 z=1.05
+walker 84 on
+walker 90 on
+walker 97 on
+walker 104 on z=-0.8
+walker 110 on
+walker 116 on
+walker 121 on
+walker 131 on z=-0.8
+walker 139 on
+walker 146 on
+walker 152 on z=-0.7
+walker 163 on
+walker 172 on
+walker 178 on z=-0.8
+walker 187 on
+
+; what they left
+pick boots id 53.72 3 z=0.1
+p clutter/toolbox 6.6 3 -0.9 ry=30
+p crew_quarters/corner_sofa 5.4 3 -3.7
+p dead_crew/helmet_cracked 22.4 3 -0.9 ry=70
+p clutter/gas_bottles 47.4 3 -3.6 ry=15
+p dead_crew/crew_on_back 45.6 3 -2.3 ry=-12
+
+; above the line
+p cargo/crate_stack 12.9 3 -0.7 s=1.0
+solid 11.9 3 13.9 5.6
+pick tank two 54.6 9.7
+washing 25.5 10.4
+washing 44 9.6
+lamp 34.0 12.9
+lamp 47.0 12.9
+crab 30 7 way=1
+
+; the hole in the floor
+p stairs_catwalks/ladder 50.5 -0.4 -2.6 s=1.3
+p clutter/warning_barrier 47.9 3 -1.9 ry=8 s=1.1
+p clutter/warning_barrier 52.9 3 -2.4 ry=-12 s=1.1
+p infestation_walls/wall_veins 53.8 5.0 -4.7 s=1.2
+
+; what has grown across the way
+p infestation_growths/overgrown_pillar 57.8 3 -3.4 s=1.2
+block flesh 61.0 3 infestation_growths/flesh_barrier hard=1 flesh=1 w=3.4 h=6 s=1.6 ry=-74 z=-2.5
+p infestation_walls/wall_crust 64.6 5.2 -4.7 s=1.2
+p dead_crew/crew_face_down 65.6 3 -1.4 ry=15
+
+; light
+p pipes_lights/strip_light 7 11.6 -1.0
+omni 7 10.4 0.2 c=ffe6c4 e=2.2 r=10 f=0.9
+p pipes_lights/strip_light 25.5 11.6 -1.0
+omni 25.5 10.4 0.2 c=d8f4ff e=2 r=10 f=0.6
+p pipes_lights/strip_light 43.5 11.6 -1.0
+omni 43.5 10.4 0.2 c=ffe6c4 e=2.2 r=10 f=0.8
+omni 16.6 5.0 0.8 c=ffcf98 e=1.3 r=7
+omni 35.0 4.8 0.8 c=9fe2e6 e=1.2 r=7.5
+omni 50.6 1.6 0.4 c=ff9a5c e=2.2 r=7
+omni 54.0 4.6 1.2 c=ffd9a0 e=1.5 r=5
+omni 59.4 5.6 1.2 c=e0609a e=2.6 r=8 f=0.4
+omni 65.8 6.4 0.8 c=a8d0ff e=2.2 r=7.5

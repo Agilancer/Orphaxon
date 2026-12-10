@@ -50,6 +50,7 @@ var _base_tr: AnimationNodeTransition
 var _snap := 0
 var _twist_k := 1.0
 var _hold_in := 0.0                   # seconds until the hold on his aim begins to come on
+var _sleeves: Array[MeshInstance3D] = []
 var _shot := 0                        # frames left for a shot asked for to leave (it leaves when the skeleton is next posed)
 
 
@@ -65,6 +66,7 @@ func _ready() -> void:
 	# layer 2 as well: his own lights (Game) fall on him alone
 	for mi in _model.find_children("*", "MeshInstance3D", true, false):
 		(mi as MeshInstance3D).layers = 3
+		_sleeve(mi)
 
 	var bt := AnimationNodeBlendTree.new()
 	var base := AnimationNodeTransition.new()
@@ -136,6 +138,78 @@ func _ready() -> void:
 	set_base("stand")
 	set_aim("ready")
 	snap(1)
+
+
+## The part of him that is the cannon, once more, a hair larger and with a paint of its own (arm.gdshader): it is shown
+## while a head is on.
+func _sleeve(of: MeshInstance3D) -> void:
+	var skin := of.skin
+	if skin == null or _forearm < 0:
+		return
+	var mine := {}
+	for i in skin.get_bind_count():
+		var b := skin.get_bind_bone(i)
+		if b < 0:
+			b = skel.find_bone(skin.get_bind_name(i))
+		while b >= 0 and b != _forearm:
+			b = skel.get_bone_parent(b)
+		if b == _forearm:
+			mine[i] = true
+	for si in of.mesh.get_surface_count():
+		var arr: Array = of.mesh.surface_get_arrays(si)
+		var bones: PackedInt32Array = arr[Mesh.ARRAY_BONES]
+		var weights: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
+		var n: int = (arr[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+		var per := bones.size() / n
+		var share := PackedColorArray()
+		share.resize(n)
+		for v in n:
+			var w := 0.0
+			for k in per:
+				if mine.has(bones[v * per + k]):
+					w += weights[v * per + k]
+			share[v] = Color(w, 0, 0)
+		var idx := PackedInt32Array()
+		var all: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+		for t in all.size() / 3:
+			if maxf(maxf(share[all[t * 3]].r, share[all[t * 3 + 1]].r), share[all[t * 3 + 2]].r) > 0.4:
+				idx.append_array([all[t * 3], all[t * 3 + 1], all[t * 3 + 2]])
+		if idx.is_empty():
+			continue
+		arr[Mesh.ARRAY_COLOR] = share
+		arr[Mesh.ARRAY_INDEX] = idx
+		var m := ArrayMesh.new()
+		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, [], {}, Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS if per == 8 else 0)
+		var own := of.get_active_material(si) as BaseMaterial3D
+		var sm := ShaderMaterial.new()
+		sm.shader = load("res://shaders/arm.gdshader")
+		sm.set_shader_parameter("albedo_tex", own.albedo_texture)
+		sm.set_shader_parameter("normal_tex", own.normal_texture)
+		sm.set_shader_parameter("orm_tex", own.roughness_texture)
+		var mi := MeshInstance3D.new()
+		mi.name = "Sleeve"
+		mi.mesh = m
+		mi.skin = skin
+		mi.material_override = sm
+		mi.layers = 3
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.visible = false
+		of.get_parent().add_child(mi)
+		mi.transform = of.transform
+		mi.skeleton = mi.get_path_to(skel)
+		_sleeves.append(mi)
+
+
+## The colour of the cannon's armour; none (alpha 0) leaves it as it was made.
+func set_arm(paint: Color, light: Color) -> void:
+	for mi in _sleeves:
+		mi.visible = paint.a > 0.0
+		var m := mi.material_override as ShaderMaterial
+		m.set_shader_parameter("paint", paint)
+		m.set_shader_parameter("light", light)
+		if paint.a > 0.0 and is_inside_tree():
+			var tw := mi.create_tween()
+			tw.tween_method(func(v: float) -> void: m.set_shader_parameter("lit", v), 1.0, 0.0, 0.5)
 
 
 func _clip(bt: AnimationNodeBlendTree, node: String, anim: String) -> void:

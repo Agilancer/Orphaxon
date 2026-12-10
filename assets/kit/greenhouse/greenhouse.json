@@ -1,0 +1,8 @@
+{
+ "water_tank": {"base": "floor", "triangles": 11000, "was": 204334, "size": [2.11, 2.6, 2.76], "low": [-1.06, -0.0, -1.38], "high": [1.06, 2.6, 1.38], "straightened": {"flat": 25, "share": 0.072, "off_square": [6.86, 5.99], "ripple": [1.39, 0.88]}},
+ "plant_wall": {"base": "floor", "triangles": 14000, "was": 430808, "size": [1.27, 2.2, 0.92], "low": [-0.64, -0.0, -0.39], "high": [0.64, 2.2, 0.53]},
+ "hanging_planter": {"base": "ceiling", "triangles": 18000, "was": 313812, "size": [1.08, 1.5, 1.09], "low": [-0.54, -1.5, -0.54], "high": [0.54, 0.0, 0.54]},
+ "plant_wall_overgrown": {"base": "floor", "triangles": 18000, "was": 499998, "size": [1.33, 2.2, 0.84], "low": [-0.66, -0.0, -0.34], "high": [0.67, 2.2, 0.5]},
+ "seed_cabinet": {"base": "floor", "triangles": 8000, "was": 160042, "size": [1.63, 1.6, 0.93], "low": [-0.8, -0.0, -0.47], "high": [0.83, 1.6, 0.46], "straightened": {"flat": 42, "share": 0.731, "off_square": [1.7, 0.69], "ripple": [1.41, 0.65]}},
+ "grow_lamp": {"base": "floor", "triangles": 11998, "was": 378328, "size": [1.21, 2.2, 1.33], "low": [-0.58, 0.0, -0.63], "high": [0.63, 2.2, 0.7], "straightened": {"flat": 85, "share": 0.437, "off_square": [3.63, 1.57], "ripple": [1.24, 0.51]}}
+}

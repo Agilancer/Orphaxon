@@ -1,0 +1,54 @@
+; The largest sheet on the line.
+name The Freezing Room
+view 14.5
+depth 9.5
+mapat 12 9
+ambient 3c5c80 0.42
+fill a8d8ff 0.22
+fog 0a1826 0.012
+paint 24405a 6c8494 343e48 wear=0.5
+edge cfeeff 0.6
+
+map
+################################
+################################
+################################
+##............................##
+##............................##
+##............................##
+##............................##
+##............................##
+##............................##
+##............................##
+##............................##
+##............................##
+##............................##
+##..............................
+##..............................
+##..............................
+################################
+################################
+################################
+end
+
+exit r 3 6 store 2.6 11
+door a 31.2 3 r blue
+bays 1.4 30.6 3 16 -8.6 wide=3.65 belts=11
+floor 0 32 3 structure/floor_grate from=-0.2
+p structure/truss_girder 4 16 -2.4 dark=0.8
+p structure/truss_girder 10 16 -2.4 dark=0.8
+p structure/truss_girder 16 16 -2.4 dark=0.8
+p structure/truss_girder 22 16 -2.4 dark=0.8
+p structure/truss_girder 28 16 -2.4 dark=0.8
+p cold_store/cold_store 16 3 -6.6 s=1.1
+p cave_life/crystal_spire 4.6 3 -5.4 s=2.6
+p cave_life/crystal_spire 27.6 3 -5.4 s=2.6 ry=80
+p cave_life/crystals 7.4 3 -4.4 s=2.0 ry=30
+p cave_life/crystals 25.0 3 -4.4 s=1.8 ry=120
+boss shroud 16 10.8 reward=ice rx=16 ry=3 tin=140 wake=9
+haze -4.2 9cd4f4 0.30 2.4 11 x0=-3 x1=35
+spot 10 15.4 -1.6 c=cfeeff e=14 r=18 a=28 to=13.4,5,-6 beam=0.7 long=12
+spot 22 15.4 -1.6 c=cfeeff e=14 r=18 a=28 to=18.6,5,-6 beam=0.7 long=12
+omni 5 5.6 -2.4 c=58b8ff e=3.0 r=9
+omni 27 5.6 -2.4 c=58b8ff e=3.0 r=9
+omni 16 9 2.0 c=d8f0ff e=1.6 r=13

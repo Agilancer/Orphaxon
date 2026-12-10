@@ -17,7 +17,7 @@ func _run() -> void:
 	DisplayServer.window_set_size(Vector2i(int(args.get("w", "1600")), int(args.get("h", "900"))))
 	var out: String = args.get("out", "user://walk")
 	DirAccess.make_dir_recursive_absolute(out)
-	var g: Node = (load("res://scenes/main.tscn") as PackedScene).instantiate()
+	var g: Node = (load("res://scenes/test_area.tscn") as PackedScene).instantiate()
 	get_root().add_child(g)
 	await create_timer(1.0).timeout
 	var p = g.player

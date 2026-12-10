@@ -1,0 +1,10 @@
+{
+ "lava_rock": {"base": "floor", "triangles": 11000, "was": 354590, "size": [2.98, 1.9, 2.71], "low": [-1.48, -0.1, -0.95], "high": [1.5, 1.8, 1.77]},
+ "lava_vent": {"base": "floor", "triangles": 10000, "was": 241858, "size": [2.58, 1.5, 2.43], "low": [-1.31, -0.03, -1.22], "high": [1.28, 1.47, 1.22]},
+ "lava_slab": {"base": "top", "triangles": 10000, "was": 280134, "size": [2.8, 0.92, 2.44], "low": [-1.4, -0.84, -1.22], "high": [1.4, 0.08, 1.22]},
+ "lava_ledge": {"base": "top", "triangles": 10000, "was": 219604, "size": [3.0, 1.18, 2.77], "low": [-1.5, -1.14, -1.38], "high": [1.5, 0.05, 1.38]},
+ "basalt_columns": {"base": "floor", "triangles": 9000, "was": 205124, "size": [6.54, 2.4, 4.93], "low": [-3.26, -0.0, -2.46], "high": [3.28, 2.4, 2.47]},
+ "obsidian": {"base": "floor", "triangles": 9000, "was": 134004, "size": [3.66, 1.9, 2.71], "low": [-1.81, 0.0, -1.24], "high": [1.85, 1.9, 1.47]},
+ "lava_crust": {"base": "floor", "triangles": 11000, "was": 286662, "size": [3.0, 0.95, 2.47], "low": [-1.49, -0.1, -1.7], "high": [1.51, 0.85, 0.77]},
+ "lava_crust_b": {"base": "floor", "triangles": 11000, "was": 245110, "size": [3.0, 1.04, 2.8], "low": [-1.11, -0.1, -1.09], "high": [1.89, 0.94, 1.71]}
+}

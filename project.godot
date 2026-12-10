@@ -12,9 +12,9 @@ config_version=5
 
 config/name="Orphaxon"
 config/description="A 3D side-scrolling action platformer. This build is its test area."
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/title.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-boot_splash/bg_color=Color(0.925, 0.933, 0.949, 1)
+boot_splash/bg_color=Color(0.012, 0.011, 0.014, 1)
 boot_splash/show_image=true
 boot_splash/image="res://splash.png"
 boot_splash/fullsize=true
@@ -46,4 +46,4 @@ renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
 anti_aliasing/quality/msaa_3d=1
-environment/defaults/default_clear_color=Color(0.925, 0.933, 0.949, 1)
+environment/defaults/default_clear_color=Color(0.012, 0.011, 0.014, 1)

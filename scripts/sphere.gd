@@ -5,7 +5,7 @@ extends Node3D
 
 const R := 0.6
 
-var level: Level
+var level: Stage
 var radius := R
 var _home := Vector3.ZERO
 var _vel := Vector3.ZERO
@@ -15,7 +15,7 @@ var _squash := 0.0
 var _squash_dir := Vector3.RIGHT
 
 
-func setup(lv: Level, at: Vector3) -> void:
+func setup(lv: Stage, at: Vector3) -> void:
 	level = lv
 	position = at
 	_home = at

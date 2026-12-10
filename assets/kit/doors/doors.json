@@ -1,0 +1,8 @@
+{
+ "hatch_red": {"base": "wall", "triangles": 9000, "was": 275396, "size": [2.43, 2.6, 1.1], "low": [-1.22, -1.3, 0.0], "high": [1.21, 1.3, 1.1], "straightened": {"flat": 97, "share": 0.277, "off_square": [4.75, 5.16], "ripple": [1.51, 0.6]}},
+ "hatch_blue": {"base": "wall", "triangles": 9000, "was": 271100, "size": [2.37, 2.6, 1.04], "low": [-1.18, -1.3, -0.0], "high": [1.18, 1.3, 1.04], "straightened": {"flat": 94, "share": 0.334, "off_square": [4.7, 4.92], "ripple": [1.32, 0.86]}},
+ "door_frame": {"base": "floor", "triangles": 14000, "was": 338602, "size": [2.7, 3.35, 0.99], "low": [-1.35, 0.0, -0.49], "high": [1.35, 3.35, 0.5], "straightened": {"flat": 138, "share": 0.455, "off_square": [3.88, 2.22], "ripple": [1.09, 0.62]}},
+ "vent_cover": {"base": "wall", "triangles": 3500, "was": 183970, "size": [0.91, 0.9, 0.41], "low": [-0.45, -0.45, -0.0], "high": [0.45, 0.45, 0.41], "straightened": {"flat": 59, "share": 0.593, "off_square": [2.94, 1.42], "ripple": [1.87, 0.61]}},
+ "airlock_door": {"base": "floor", "triangles": 14000, "was": 365550, "size": [2.23, 3.4, 0.81], "low": [-1.12, -0.0, -0.39], "high": [1.12, 3.4, 0.42], "straightened": {"flat": 88, "share": 0.534, "off_square": [2.75, 1.82], "ripple": [1.52, 0.71]}},
+ "blast_door": {"base": "floor", "triangles": 16000, "was": 519768, "size": [3.57, 4.2, 1.42], "low": [-1.79, 0.0, -0.71], "high": [1.78, 4.2, 0.71], "straightened": {"flat": 107, "share": 0.572, "off_square": [3.74, 1.59], "ripple": [1.35, 1.04]}}
+}
