@@ -1,0 +1,112 @@
+; Where they slept while they waited, and the fan that still moves the air. A tunnel through the rock goes back to the gate.
+; The ladder up to the hall has come down: from the top gallery the shaft takes a second jump in the air. Whoever has not
+; found the boots goes round by the tunnel.
+name The Rest Room
+view 11.5
+depth 6.6
+mapat 100 -8
+ambient 5a4c44 0.42
+fill d8b48e 0.22
+fog 140e0a 0.010
+paint 3a2a20 6a5f50 2d2a27 wear=0.55
+edge ffd8a4 0.5
+
+map
+%%%%%%%%%%%%%%%%%%%%%%###########################...####
+%%%%%%%%%%%%%%%%%%%%%%###########################...####
+%%.......%%%%%%%%%%%%%#................................#
+.........%%%%%%%%%%%%%#................................#
+..............%%%%%%%%#................................#
+..............%%%%%%%%#................................#
+%%%%%%%%..........%%%%#................................#
+%%%%%%%%..........%%%%#.......................---------#
+%%%%%%%%..........%%%%#................................#
+%%%%%%%%%%%%%.....%%%%#................................#
+%%%%%%%%%%%%%............................---...........#
+%%%%%%%%%%%%%..........................................#
+%%%%%%%%%%%%%%%%%......................................#
+%%%%%%%%%%%%%%%%%............................-------...#
+%%%%%%%%%%%%%%%%%%%....................................#
+%%%%%%%%%%%%%%%%%%%....................................#
+%%%%%%%%%%%%%%%%%%%%%%##################################
+%%%%%%%%%%%%%%%%%%%%%%##################################
+end
+
+exit l 12 15 gate 41.4 3
+exit u 49 52 hall 50.5 0.8 hop=21
+; red, so that nobody goes out by the tunnel without the charged shot: the gate beyond it has a red door and the fall
+door tunnel 0.8 12 l red
+
+; the tunnel
+p cave_rock/column_thin 4.4 11.6 -4.2
+p cave_rock/stalactites 6.4 15.9 -1.8
+p cave_rock/stalagmites 12.2 8.9 -3.0
+p cave_rock/column_thin 16.2 5.8 -4.4 ry=20 s=1.1
+p cave_rock/boulder 20.2 1.9 -3.2 s=1.2
+p cave_life/crystals 16.6 6 -2.3 s=0.9
+p cave_life/mushrooms 10.4 9 -2.4
+crab 6 12 way=1
+crab 11 9 way=-1
+crab 20.5 2 way=1
+omni 3.6 13.8 0.4 c=5ad8ff e=2.2 r=6.5
+omni 10.6 11.0 0.2 c=52d8e8 e=2.2 r=7
+omni 16.4 8.4 0.2 c=5a98ff e=2.6 r=7
+omni 20.4 4.4 0.4 c=52d4dc e=2.0 r=6.5
+
+; the room
+bays 22.8 55.2 2 16 -5.4 wide=3.6 belts=13.6
+floor 22 55 2 stairs_catwalks/floor_plate dark=0.6 from=-0.2
+gallery 45 52 5 posts=45.4,51.6 low=2
+gallery 41 44 8 posts=41.3,43.7 low=2
+gallery 46 55 11 hang=46.4,51 high=16 rail=1
+p structure/truss_girder 26 16 -2 dark=0.8
+p structure/truss_girder 32 16 -2 dark=0.8
+p structure/truss_girder 38 16 -2 dark=0.8
+p structure/truss_girder 44 16 -2 dark=0.8
+
+; the fan, turning, with the light of the shaft behind it
+p giant_fan/housing 38.0 9.0 -5.3 s=1.12
+p giant_fan/rotor 38.0 9.0 -3.6 s=1.0 spin=0.55
+spot 38.0 9.0 -9.5 c=ffb060 e=26 r=26 a=30 to=37,4,3 beam=1.0 long=14
+omni 38.0 9.0 -1.6 c=ff9c50 e=2.4 r=8
+; the tanks
+p water_tanks/water_tanks 28.2 2 -4.0 s=1.0
+omni 28.2 8.4 -1.4 c=6fe0ea e=2.4 r=8
+haze -2.2 d09a64 0.13 1.6 9 x0=22 x1=56
+
+; the beds, in two tiers over the benches
+p crew_quarters/bunk_bed 47.0 5 -3.2 s=1.2
+p crew_quarters/bunk_bed 50.0 5 -3.2 s=1.2
+p crew_quarters/bunk_bed 48.4 11 -3.2 s=1.2
+p crew_quarters/bunk_bed 51.6 11 -3.2 s=1.2
+floor 45 52 5 stairs_catwalks/floor_plate from=-1.2 dark=0.6
+floor 46 55 11 stairs_catwalks/floor_plate from=-1.2 dark=0.6
+p dead_crew/crew_on_back 42.4 2 -2.6 ry=10
+p crew_quarters/kitchen_counter 53.4 2 -3.8
+p dead_crew/helmet_open 46.2 5 -1.0 ry=20
+walker 147 46.2 5 z=-1.2 lying=1
+
+p stairs_catwalks/ladder 51.4 15.4 -2.2 s=1.3
+p stairs_catwalks/ladder 50.6 11.14 -1.7 rz=90 ry=6 s=1.15
+; what still works
+p stations/save_station 32.4 2 -0.35 s=0.9 id=save
+solid 30.8 2 34.0 2.74
+ramp 30.0 2 30.8 2.74
+ramp 34.8 2 34.0 2.74
+use save 32.4 2.74 reach=1.0
+p stations/map_terminal 38.0 2 -1.6
+use map 38.0 2 reach=1.0
+p stations/suit_booth 48.6 2 -1.3 s=0.98
+use booth 48.6 2 reach=0.8
+lamp 41.0 15.9
+washing 34 12.5
+
+; light
+p pipes_lights/strip_light 27 15.2 -1.2
+omni 27 14.0 0 c=ffdcae e=2.0 r=9 f=0.8
+omni 32.4 4.2 1.6 c=58d8ff e=2.2 r=7
+omni 38.0 3.8 0.8 c=6fd0ff e=1.1 r=4.5
+omni 48.6 3.9 0.9 c=ffc768 e=2.3 r=6.5
+omni 48.4 7.6 0.4 c=ffe0c0 e=1.8 r=6.5 f=1.2
+p pipes_lights/strip_light 50.6 15.2 -0.8
+omni 50.6 13.8 0.6 c=ffb070 e=2.4 r=8

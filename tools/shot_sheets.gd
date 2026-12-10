@@ -84,7 +84,7 @@ func strip(name: String, at: Vector3, keys: Array, n: int, gap: float, lead := 0
 func _run() -> void:
 	DisplayServer.window_set_size(Vector2i(1280, 800))
 	DirAccess.make_dir_recursive_absolute(out)
-	G = (load("res://scenes/main.tscn") as PackedScene).instantiate()
+	G = (load("res://scenes/test_area.tscn") as PackedScene).instantiate()
 	get_root().add_child(G)
 	await wait(1.0)
 	p = G.player

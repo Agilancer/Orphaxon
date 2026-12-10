@@ -1,0 +1,134 @@
+; Where the mine lift stops. Something very large died here before there was a mine.
+; The middle of everything below. From the lift the road (a) and the cold store (b) are both open, in either order. The two
+; high doors (c, d) want the boots: from the top galleries the ledges are 5 and 6 metres up, and one jump is 4.3. Behind
+; c the wall takes either the ice head or the glove. d has three lamps and wants all three heads the animals carry.
+name Level Four
+view 13.5
+depth 9.5
+mapat 100 0
+ambient 3c5a78 0.50
+fill 9cc4ee 0.28
+fog 081018 0.012
+paint 26343c 4c5560 2a2c30 wear=0.7
+edge a8dcff 0.5
+
+map
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%........................................%%%%%%
+%%................................................%%
+%%................................................%%
+..................................................%%
+....................................................
+.........................----.......................
+%%%%%%%%............................................
+%%%%%%%%...................................%%%%%%%%%
+%%%%%%......................................%%%%%%%%
+%%............................................%%%%%%
+%%................................................%%
+%%................................................%%
+.........----......................----...........%%
+..................................................%%
+..................................................%%
+%%%%%%%.................................----......%%
+%%%%%%%...........................................%%
+%%%%%.............................................%%
+%%.......----......................----.............
+%%..................................................
+%%..................................................
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+end
+
+exit r 4 7 road 2.6 3
+exit r 18 21 hanging 2.6 3
+exit l 10 13 store 53.4 9
+exit l 19 22 power 37.4 3
+door a 51.2 4 r blue
+door b 0.8 10 l blue
+door c 51.2 18 r blue
+door d 0.8 19 l seal
+
+gallery 35 39 7 posts=35.5,38.5 low=4
+gallery 40 44 10 posts=40.5,43.5 low=4
+gallery 35 39 13 posts=35.3,38.7 low=4
+gallery 9 13 7 posts=9.5,12.5 low=4
+gallery 9 13 13 hang=9.5,12.5 high=24
+gallery 25 29 20 hang=25.5,28.5 high=24.5
+
+; what is in the rock
+p beast_skeleton/beast_skeleton 26.0 11.0 -6.2 ry=6 rz=-3
+omni 17.5 15.5 -2.6 c=8fd4ff e=5 r=11
+omni 25.5 17.5 -3.0 c=8fd4ff e=4 r=11
+omni 34.0 14.5 -3.0 c=6fb4ff e=3.5 r=10
+haze -4.6 5f9cc4 0.22 4 19 x0=-3 x1=55
+
+; the lift and its guides, up into the dark
+p stations/lift 20 1.16 -0.6 id=lift
+use lift 20 4 reach=1.0 to=back,39.2,3
+mark lift 20 5
+beam 18.45 18.65 4 29 -1.7 -1.5
+beam 21.35 21.55 4 29 -1.7 -1.5
+beam 18.55 21.45 11.9 12.1 -1.7 -1.5
+beam 18.55 21.45 17.9 18.1 -1.7 -1.5
+beam 18.55 21.45 23.9 24.1 -1.7 -1.5
+floor 15 33 4 stairs_catwalks/floor_plate from=0.6 dark=0.6
+
+p stations/save_station 26.4 4 -0.35 s=0.9
+solid 24.8 4 28.0 4.74
+ramp 24.0 4 24.8 4.74
+ramp 28.8 4 28.0 4.74
+use save 26.4 4.74 reach=1.0 text=letter_1
+p stations/map_terminal 31.4 4 -1.4
+use map 31.4 4 reach=1.0
+beam 2.6 17.2 4.06 4.17 -3.20 -3.11
+beam 2.6 17.2 4.06 4.17 -2.25 -2.16
+beam 3.00 3.26 3.94 4.07 -3.50 -1.85
+beam 4.10 4.36 3.94 4.07 -3.50 -1.85
+beam 5.20 5.46 3.94 4.07 -3.50 -1.85
+beam 6.30 6.56 3.94 4.07 -3.50 -1.85
+beam 7.40 7.66 3.94 4.07 -3.50 -1.85
+beam 8.50 8.76 3.94 4.07 -3.50 -1.85
+beam 9.60 9.86 3.94 4.07 -3.50 -1.85
+beam 10.70 10.96 3.94 4.07 -3.50 -1.85
+beam 11.80 12.06 3.94 4.07 -3.50 -1.85
+beam 12.90 13.16 3.94 4.07 -3.50 -1.85
+beam 14.00 14.26 3.94 4.07 -3.50 -1.85
+beam 15.10 15.36 3.94 4.07 -3.50 -1.85
+beam 16.20 16.46 3.94 4.07 -3.50 -1.85
+p mine/ore_cart 12.2 4.16 -2.7 s=1.15
+p mine/ore_cart 10.0 4.16 -2.7 s=1.15 ry=180
+p mine/lamp_post 16.2 4 -2.4
+p mine/lamp_post 34.2 4 -2.4
+
+p cave_rock/stalactites 8.0 24.9 -3 s=1.5
+p cave_rock/stalactites 31.4 24.9 -2.4 s=1.8 ry=50
+p cave_rock/stalactites 41.6 24.9 -3 s=1.4 ry=120
+p cave_rock/stalagmites 5.4 3.9 -3.6 s=1.2
+p cave_rock/boulder 45.6 3.8 -3.4 s=1.6 ry=40
+p cave_life/crystals 47.6 4 -2.4 s=1.1
+p cave_life/crystal_spire 4.2 10 -2.6 s=0.8
+p cave_life/mushrooms 8.2 4 -2.2
+
+pick missiles high 27 20.8
+crab 11 7 way=1
+crab 42 10 way=-1
+crab 37 7 way=-1
+; nothing flies here, and nothing climbs to the high ledges: what the ice head freezes bears his weight, and it would do
+; instead of the boots
+
+use read 2.4 19 text=pump_door reach=0.9 up=1.7
+
+; light
+omni 16.2 6.9 -1.4 c=ffcf8a e=2.6 r=8.5
+omni 34.2 6.9 -1.4 c=ffcf8a e=2.6 r=8.5
+omni 26.4 6.2 1.6 c=58d8ff e=2.0 r=7
+omni 47.4 6.2 0.6 c=7fe8ff e=1.6 r=6.5
+omni 4.4 12.4 0.6 c=86e0ff e=1.6 r=6.5
+omni 47.2 20.6 0.8 c=a8d4ff e=1.8 r=7.5
+omni 5.0 21.6 0.8 c=b898ff e=1.8 r=7.5

@@ -1,4 +1,4 @@
-## The test area: a tunnel of caves leading into a large white room with platforms, and metal spheres hanging in
+## The old test area, which the game no longer uses: a tunnel of caves leading into a large white room with platforms, and metal spheres hanging in
 ## the air to shoot.
 ##
 ## The room is built from its map in levels/test_area.txt: rows of characters, one a tile (a metre). Play is in the
@@ -10,7 +10,7 @@
 ## map, its right end against the doorway in the room's left wall. What is solid in it comes from its profile: the
 ## heights of its floor and ceiling along the line he walks.
 class_name Level
-extends Node3D
+extends Stage
 
 const ROCK_LIGHT := 1.1                # the rock is drawn a little brighter than painted, under this place's lights
 const END_WALL := 2.0                  # metres in from the tunnel's far end that he is stopped
@@ -31,7 +31,6 @@ var w := 0
 var h := 0
 var grid: Array[PackedByteArray] = []
 var start := Vector3(3.0, 2.0, 0.0)
-var spheres: Array[Sphere] = []
 var room_x := 0                        # the first column of the room
 var x_min := 0.0                       # the tunnel's far end (the map begins at x = 0)
 var floor_y := 0.0                     # the height of the room's floor, and of the tunnel's where its pieces meet

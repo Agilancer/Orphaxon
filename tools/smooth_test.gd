@@ -58,7 +58,7 @@ func measure(fps: int, secs: float) -> Array:
 func _run() -> void:
 	DisplayServer.window_set_size(Vector2i(1280, 720))
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-	G = (load("res://scenes/main.tscn") as PackedScene).instantiate()
+	G = (load("res://scenes/test_area.tscn") as PackedScene).instantiate()
 	get_root().add_child(G)
 	await create_timer(1.0).timeout
 	p = G.player

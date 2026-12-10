@@ -1,0 +1,86 @@
+; It has been left on. What hangs in the air here came in for the damp.
+name The Cold Store
+view 11.5
+depth 7.6
+mapat 44 1
+ambient 4a6a86 0.46
+fill c4e6ff 0.24
+fog 0c1a24 0.016
+paint 2a4a5c 8a9ca4 3a444c wear=0.35
+edge dcf6ff 0.6
+
+map
+########################################################
+########################################################
+########################################################
+########################################################
+##....................................................##
+##....................................................##
+##....................................................##
+......................................................##
+......................................................##
+.................................---....................
+################........................................
+################........................................
+################....----....................############
+################............................############
+###.........................................############
+###........................----.......----......########
+###.............................................########
+###.............................................########
+########################################################
+########################################################
+########################################################
+end
+
+exit r 9 12 four 2.6 10
+exit l 11 14 freezer 29.4 3
+door a 55.2 9 r blue
+door b 0.8 11 l blue
+
+bays 15.6 54.6 3 17 -6.4 wide=3.9 belts=9
+bays 1.4 16 11 17 -5.0 wide=3.7
+bays 2.6 16.4 3 7 -5.0 wide=3.4 dark=0.8
+floor 2 48 3 structure/floor_grate from=-0.2
+floor 44 56 9 structure/floor_grate from=-0.2
+floor 0 16 11 structure/floor_grate from=-0.2
+gallery 38 42 6 posts=38.4,41.6 low=3
+gallery 27 31 6 hang=27.4,30.6 high=17
+gallery 20 24 9 hang=20.4,23.6 high=17
+gallery 33 36 12 hang=33.4,35.6 high=17 rail=1
+p structure/truss_girder 19 17 -2.4 dark=0.8
+p structure/truss_girder 25 17 -2.4 dark=0.8
+p structure/truss_girder 31 17 -2.4 dark=0.8
+p structure/truss_girder 37 17 -2.4 dark=0.8
+p structure/truss_girder 43 17 -2.4 dark=0.8
+p structure/truss_girder 49 17 -2.4 dark=0.8
+p cold_store/cold_store 28.4 3 -4.6 s=1.0
+p pipes_lights/pipe_run 18.5 12.6 -5.9 
+p pipes_lights/pipe_run 22.5 12.6 -5.9 
+p pipes_lights/pipe_run 34.5 12.6 -5.9 
+p pipes_lights/pipe_run 38.5 12.6 -5.9 
+p pipes_lights/pipe_run 42.5 12.6 -5.9 
+
+
+block dash 16.6 3 pickups/reinforced_block hard=1 w=1.1 h=1.1
+block dash2 16.6 4.1 pickups/reinforced_block hard=1 w=1.1 h=1.1
+block dash3 16.6 5.2 pickups/reinforced_block hard=1 w=1.1 h=1.1
+block dash4 16.6 6.3 pickups/reinforced_block hard=1 w=1.1 h=1.1 s=0.65
+pick dash sled 6.6 3
+pick tank cold 34.5 12.8
+
+drifter 40 9.5
+drifter 25.5 7.4
+drifter 30 13.6
+drifter 10 14
+spitter 24.6 3
+washing 18.5 13
+
+haze -3.4 a8dcf4 0.26 2.4 9 x0=-3 x1=59
+spot 24.0 16.4 -1.0 c=dff4ff e=13 r=18 a=28 to=27,5,-5 beam=0.6 long=12
+spot 33.0 16.4 -1.0 c=dff4ff e=13 r=18 a=28 to=30,5,-5 beam=0.6 long=12
+omni 49.5 13.4 0.4 c=dff4ff e=2.2 r=9
+omni 40.0 8.8 0.6 c=a8e0ff e=1.8 r=8.5
+omni 20.0 6.0 0.8 c=8fd0ff e=1.8 r=8
+omni 9.0 14.2 0.6 c=dff4ff e=2.0 r=9
+omni 8.6 5.2 0.6 c=6fb8ff e=1.6 r=7

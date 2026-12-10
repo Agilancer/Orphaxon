@@ -1,0 +1,105 @@
+; The last nine numbers, STAND HERE, and Hruska with his back against the door.
+name The Back of the Line
+view 11.5
+depth 13.5
+mapat 170 10
+ambient 4f4a3a 0.36
+fill d2c08a 0.20
+fog 120f08 0.014
+paint 3b3516 5d5a48 2a2926 wear=0.6
+edge ffe9a8 0.5
+
+map
+##########################################
+##########################################
+##########################################
+##.............................###########
+##.............................###########
+##.............................###########
+##.............................###########
+##.............................###########
+##.............................###########
+##.............................###########
+##.............................##........#
+##.................---.........##........#
+##.............................##........#
+##.......................................#
+...............---.....---...............#
+.........................................#
+.........................................#
+##########################################
+##########################################
+##########################################
+end
+
+exit l 3 6 hall 67.0 3
+door west 0.8 3 l blue
+
+bays 1.4 31.4 3 17 -12.6 wide=5.0 belts=10 dark=0.7
+bays 31 41.2 3 10 -4.9 wide=3.4
+floor 0 33 3 stairs_catwalks/floor_plate dark=0.5 from=-0.2
+floor 33 41 3 structure/floor_grate from=-0.2
+gallery 15 18 6 hang=15.3,17.7 high=17
+gallery 23 26 6 hang=23.3,25.7 high=17
+gallery 19 22 9 hang=19.3,21.7 high=17
+p structure/truss_girder 5 17 -1.8 dark=0.8
+p structure/truss_girder 11 17 -1.8 dark=0.8
+p structure/truss_girder 17 17 -1.8 dark=0.8
+p structure/truss_girder 23 17 -1.8 dark=0.8
+p structure/truss_girder 29 17 -1.8 dark=0.8
+p structure/truss_girder 5 17 -7.5 dark=0.5
+p structure/truss_girder 11 17 -7.5 dark=0.5
+p structure/truss_girder 17 17 -7.5 dark=0.5
+p structure/truss_girder 23 17 -7.5 dark=0.5
+p structure/truss_girder 29 17 -7.5 dark=0.5
+
+; the crane, over the loads it did not move
+p freight_crane/freight_crane 15.4 3 -8.6 s=0.96
+p cargo/cargo_container 4.6 3 -6.2 ry=4
+p cargo/cargo_container 4.9 5.36 -6.4 ry=-3
+p cargo/cargo_container 25.6 3 -9.4 ry=2
+p cargo/cargo_container 26.2 5.36 -9.6
+p cargo/fork_loader 24.4 3 -4.6 ry=24
+haze -10.4 b0a468 0.30 2.4 13 x0=-3 x1=33
+haze -4.2 b0a468 0.14 2.4 9 x0=-3 x1=33
+spot 8.6 16.4 -4.0 c=ffe3a0 e=15 r=20 a=30 to=13.5,5,-9 beam=0.8 long=12
+spot 22.6 16.4 -4.0 c=ffe3a0 e=12 r=20 a=28 to=19.5,5,-9 beam=0.6 long=12
+
+; the end of the line
+num 204 212 2.9 3 step=0.95 z=1.0
+sign back_of_the_line 13.4 3.06 0.35 wide=4.6 deep=2.1 flat=1 c=e0b02c
+walker 204 on
+walker 207 on z=-0.7
+walker 209 on
+hruska 28.6 3 13.2 15.6
+vent 16.5 16.4
+vent 24.5 16.4
+
+; the last door
+p doors/blast_door 32.0 3 -0.36 ry=-90 id=lastdoor
+solid 31.3 3 32.6 7.2
+use read 29.4 3 text=swaps,far_side reach=1.2 id=clipboard up=1.4
+
+; the other side, and the mine lift
+p dead_crew/crew_sitting 33.9 3 -0.7 ry=-70
+p dead_crew/crew_face_down 35.2 3 0.3 ry=170
+p dead_crew/crew_crumpled 34.6 3 -1.8 ry=20
+p dead_crew/crew_on_back 36.4 3 -1.2 ry=-30
+p dead_crew/crew_face_down 36.9 3 0.5 ry=30
+p dead_crew/crew_sitting 35.8 3 -2.9 ry=-20
+p stations/lift 39.2 0.16 -0.6 id=lift
+beam 37.75 37.9 3 10 -1.6 -1.45
+beam 40.5 40.65 3 10 -1.6 -1.45
+sign animals 35.4 6.6 -4.55 wide=3.4 c=d8d2bc
+use read 36.4 3 text=animals reach=0.9 up=1.6
+use lift 39.2 3 reach=1.0 to=four,20,4
+
+; light
+p pipes_lights/strip_light 6 11.6 -1.2
+omni 6 10.4 0 c=ffe6b0 e=2.2 r=10 f=0.9
+omni 13 6.2 1.0 c=ffdca8 e=1.6 r=7.5
+omni 20.5 11.0 0.6 c=ffe2a4 e=2.2 r=10
+spot 28.2 15.8 2.2 c=ffd89a e=14 r=18 a=24 to=29.0,3,-0.4 shadow=1 beam=0.6 long=11
+p pipes_lights/beacon 30.7 7.6 -0.6
+omni 30.2 8.0 0.4 c=ff4a30 e=1.6 r=6 f=1.5
+omni 36 7.0 0.8 c=9ab4ff e=2.2 r=8

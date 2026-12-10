@@ -1,0 +1,105 @@
+; The hall inside the entrance: the round gate that shut off the base, and Hruska's rules beside it.
+name The Gate
+view 11
+depth 6.4
+mapat 56 1
+ambient 4b5872 0.42
+fill a3b8de 0.26
+fog 0c1018 0.008
+paint 1d2b38 55585a 2b2d31 wear=0.45
+edge bcd4ff 0.5
+
+map
+############################################
+############################################
+############################################
+##........................................##
+##........................................##
+##..........................................
+##..........................................
+##..........................................
+##.......................---################
+##..........................################
+##..........................################
+##..................---.....################
+##..........................################
+##........................................##
+........................---.................
+............................................
+............................................
+############################################
+############################################
+############################################
+end
+
+exit l 3 6 pad 53.4 4
+exit r 12 15 hall 2.6 3
+exit r 3 6 rest 2.6 12
+door up 43.2 12 r blue
+door low 43.2 3 r red
+
+bays 1.4 28 3 17 -5.2 wide=3.8 belts=12.4
+bays 28 42.6 12 17 -5.0 wide=3.65 hole=29:34.4:13.3:15.9,35.6:41:13.3:15.9
+outlook 28.6 41.6 12.9 16.2 -5.6
+bays 28 42.6 3 7 -5.0 wide=3.65 dark=0.7
+floor 0 44 3 stairs_catwalks/floor_plate dark=0.55 from=-0.2
+floor 28 44 12 stairs_catwalks/floor_plate dark=0.6 from=-0.2
+gallery 24 27 6 posts=24.4,26.6 low=3
+gallery 20 23 9 hang=20.4,22.6 high=17
+gallery 25 28 12 hang=25.4 high=17 rail=1
+p structure/truss_girder 5 17 -1.8 dark=0.8
+p structure/truss_girder 11 17 -1.8 dark=0.8
+p structure/truss_girder 17 17 -1.8 dark=0.8
+p structure/truss_girder 23 17 -1.8 dark=0.8
+p structure/truss_girder 29 17 -1.8 dark=0.8
+p structure/truss_girder 35 17 -1.8 dark=0.8
+p structure/truss_girder 41 17 -1.8 dark=0.8
+
+; the gate itself, shut, between its two lamps
+p airlock_gate/airlock_gate 16.9 3 -4.2 s=1.02
+spot 12.6 15.6 1.2 c=ffe2b8 e=11 r=18 a=27 to=15.6,6.5,-4.4 beam=0.5 long=11
+spot 21.4 15.6 1.2 c=ffe2b8 e=11 r=18 a=27 to=18.2,6.5,-4.4 beam=0.5 long=11
+haze -2.4 93a9cc 0.16 2.6 10
+
+; what is painted on the wall
+sign patch 6.6 9.95 -4.86 wide=9.2 deep=5.9 c=8f8a78
+sign rules 6.5 10.75 -4.84 wide=8.2 c=14110d
+sign rules_seventh 6.5 7.9 -4.82 wide=8.2 c=c01c12
+spot 5.4 16.4 2.0 c=ffe6c0 e=9 r=17 a=33 to=6.6,10.0,-5 beam=0.25 long=8
+
+; the line
+; (the pad ends at 72; two of those are on their way back out to it)
+num 73 83 3.6 3 step=1.64 z=0.95
+walker 70 15.5 3 call=-3 wake=9
+walker 72 12.2 3 call=-3 wake=7 z=-0.7
+voice place_80 15.6 3 rx=1.2 ry=1.5 paper=1
+use read 2.9 3 text=notice reach=1.0 up=1.9
+p walls_windows/wall_machinery 3.0 4.3 -4.9
+
+; the fall
+block fall 29.8 3 wreckage/rubble_heap hard=1 w=3.2 h=4 s=1.5 z=-0.6
+p wreckage/fallen_slab 27.2 3 -1.7 ry=62 s=1.2
+p wreckage/bent_girder 30.6 3 -2.8 s=1.4
+p wreckage/rubble_heap 31.4 3 -2.8 s=1.5 ry=40
+p wreckage/broken_light 27.4 12 -1.4
+
+; above, and what walks there
+crab 24.6 6 way=1
+crab 21 9 way=-1
+crab 33 12 way=1
+p control_room/radio_desk 37.8 12 -3.6
+p control_room/command_chair 37.2 12 -2.4 ry=150
+
+; the far side of the fall
+p dead_crew/crew_crumpled 36.4 3 -1.3 ry=20
+p infestation_walls/wall_veins 35.0 4.0 -4.8
+
+; light
+omni 2.4 5.4 0.8 c=9fb6ff e=1.8 r=6.5
+omni 9.0 5.2 0.6 c=ffdcb0 e=1.5 r=8
+omni 25.4 8.6 0.8 c=9fc0ff e=1.5 r=7.5
+p pipes_lights/strip_light 35 16.4 -1
+omni 35 15.2 0.6 c=ffd9a6 e=2.4 r=10 f=0.5
+omni 36.2 5.6 0.4 c=d0688a e=1.8 r=7.5
+p pipes_lights/beacon 27.6 6.95 -0.6 rx=180
+omni 27.4 6.4 0.6 c=ff3b2a e=1.5 r=5 f=1.6
