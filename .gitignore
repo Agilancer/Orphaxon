@@ -4,5 +4,10 @@
 export_credentials.cfg
 *.tmp
 
-# builds made outside the published folder
+# builds made outside the published folder, and what the test scripts photograph
 build/
+
+# the models as Tripo made them (2.2 GB): what the game uses is made from them and is in assets/kit. Their prompts are in
+# docs/tripo
+/!@ TRIPO MODELS/
+__pycache__/
