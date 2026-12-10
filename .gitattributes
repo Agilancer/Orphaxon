@@ -1,12 +1,7 @@
-# what is read by bash, or by the game's own readers, keeps its line ends on every machine
-*.sh       text eol=lf
-*.gd       text eol=lf
-*.gdshader text eol=lf
-*.py       text eol=lf
-*.gltf     text eol=lf
-*.json     text eol=lf
-levels/*.txt text eol=lf
-story/*.md text eol=lf
-*.bin      binary
-*.res      binary
-*.pck      binary
+# Godot and bash both want plain line feeds, on Windows too: without this git reports hundreds of files as changed after
+# an import, and the scripts in tools/ do not start.
+* text=auto eol=lf
+*.bin binary
+*.res binary
+*.pck binary
+*.wasm binary

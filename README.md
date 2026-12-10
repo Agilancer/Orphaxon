@@ -13,7 +13,7 @@ godot --path . --import
 godot --path .
 ```
 
-Godot 4.7.2. The first import takes ten minutes or more and fills `.godot/` with about 18 GB, because every picture is 8192 × 8192. The game wants a graphics card with 8 GB or more, and takes about a minute to read an area in.
+Godot 4.7.2. The first import takes about twelve minutes and fills `.godot/` with 28 GB, because every picture is 8192 × 8192. The game wants a graphics card with 8 GB or more, and takes about a minute to read an area in.
 
 The browser page, https://agilancer.github.io/Orphaxon/, is still the early test area: the game itself is too large for a browser.
 

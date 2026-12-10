@@ -28,7 +28,7 @@ These came from the project's owner and still hold.
 
 1. Clone. The repository is about 1.6 GB, nearly all of it 8K pictures in `assets/kit`.
 2. Get Godot 4.7.2 (with its web export templates if you will rebuild the browser page), Python 3 with Pillow, and a bash (Git Bash on Windows). Blender is needed only to make kit pieces or the hero's animations. The scripts in `tools/` look for `C:/Godot/Godot_v4.7.2-stable_win64_console.exe`; set the variable `GODOT` if yours is elsewhere.
-3. Import once: `bash tools/import.sh`. **This takes about ten minutes or more and fills `.godot/` with 18 GB or more.** Nothing is wrong.
+3. Import once: `bash tools/import.sh`. **This takes about twelve minutes and fills `.godot/` with 28 GB.** It prints nothing meanwhile; nothing is wrong. (Tried on a fresh clone on 9 December 2026: it imported, and the game ran from it.)
 4. Run it: `godot --path .` (it opens on the title screen).
 
 The game wants a graphics card with **8 GB or more**: Level Four holds about 7.3 GB of pictures. Entering an area reads them in, which takes 45 to 60 seconds from a cold start. That is the price of rule 3; see [What is not done](#what-is-not-done).
@@ -220,5 +220,5 @@ Smaller things the critics noticed:
 - Kill leftover Godot windows before a test; two at once run out of graphics memory.
 - Pictures a test takes after a failure are a frame late: the next step may already have changed the room.
 - A door he arrives by is open when he arrives, and shuts when he is 4.5 m away.
-- Godot's importer rewrites the line ends of one file in `assets/hero`; `tools/import.sh` puts them back.
+- Keep `.gitattributes`. Without its rule for line ends, git on Windows reports some 340 files as changed after every import.
 - The plain walls and floors are drawn by a shader (`shaders/`), sharp at any distance, rather than from an 8K picture.
