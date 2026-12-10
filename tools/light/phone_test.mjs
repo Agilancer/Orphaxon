@@ -92,7 +92,7 @@ const p = {
   },
   down: async (i, x, y) => { fingers.set(i, [x, y]); await touch("touchStart"); },
   move: async (i, x, y) => { fingers.set(i, [x, y]); await touch("touchMove"); },
-  up: async (i) => { fingers.delete(i); await touch("touchEnd"); },
+  up: async (i) => { fingers.delete(i); await touch(fingers.size ? "touchMove" : "touchEnd"); },   // an end lifts them all
   tap: async (x, y, ms = 90) => { await p.down(9, x, y); await sleep(ms); await p.up(9); },
   fps: async (ms = 3000) => p.eval(`new Promise(r=>{let n=0,w=0,l=performance.now();const t=l;(function f(){const q=performance.now();w=Math.max(w,q-l);l=q;n++;if(q-t>${ms})r(Math.round(n*1000/(q-t))+" frames a second, longest "+Math.round(w)+" ms");else requestAnimationFrame(f)})()})`),
   until: async (re, s = 120) => { const t = Date.now(); while (Date.now() - t < s * 1000) { if (log.some((l) => re.test(l))) return (Date.now() - t) / 1000; await sleep(200); } return -1; },
