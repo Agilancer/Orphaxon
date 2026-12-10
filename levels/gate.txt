@@ -62,10 +62,10 @@ spot 21.4 15.6 1.2 c=ffe2b8 e=11 r=18 a=27 to=18.2,6.5,-4.4 beam=0.5 long=11
 haze -2.4 93a9cc 0.16 2.6 10
 
 ; what is painted on the wall
-sign patch 6.6 9.95 -4.86 wide=9.2 deep=5.9 c=8f8a78
-sign rules 6.5 10.75 -4.84 wide=8.2 c=14110d
-sign rules_seventh 6.5 7.9 -4.82 wide=8.2 c=c01c12
-spot 5.4 16.4 2.0 c=ffe6c0 e=9 r=17 a=33 to=6.6,10.0,-5 beam=0.25 long=8
+sign patch 6.6 8.62 -4.86 wide=7.36 deep=5.04 c=8f8a78
+sign rules 6.52 9.10 -4.84 wide=6.56 c=14110d
+sign rules_seventh 6.52 6.82 -4.82 wide=6.56 c=c01c12
+spot 5.4 16.4 2.0 c=ffe6c0 e=9 r=17 a=33 to=6.6,8.5,-5 beam=0.25 long=8
 
 ; the line
 ; (the pad ends at 72; two of those are on their way back out to it)

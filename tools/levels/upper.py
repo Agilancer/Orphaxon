@@ -127,10 +127,10 @@ spot 21.4 15.6 1.2 c=ffe2b8 e=11 r=18 a=27 to=18.2,6.5,-4.4 beam=0.5 long=11
 haze -2.4 93a9cc 0.16 2.6 10
 
 ; what is painted on the wall
-sign patch 6.6 9.95 -4.86 wide=9.2 deep=5.9 c=8f8a78
-sign rules 6.5 10.75 -4.84 wide=8.2 c=14110d
-sign rules_seventh 6.5 7.9 -4.82 wide=8.2 c=c01c12
-spot 5.4 16.4 2.0 c=ffe6c0 e=9 r=17 a=33 to=6.6,10.0,-5 beam=0.25 long=8
+sign patch 6.6 8.62 -4.86 wide=7.36 deep=5.04 c=8f8a78
+sign rules 6.52 9.10 -4.84 wide=6.56 c=14110d
+sign rules_seventh 6.52 6.82 -4.82 wide=6.56 c=c01c12
+spot 5.4 16.4 2.0 c=ffe6c0 e=9 r=17 a=33 to=6.6,8.5,-5 beam=0.25 long=8
 
 ; the line
 ; (the pad ends at 72; two of those are on their way back out to it)
@@ -425,7 +425,8 @@ p dead_crew/crew_sitting 35.8 3 -2.9 ry=-20
 p stations/lift 39.2 0.16 -0.6 id=lift
 beam 37.75 37.9 3 10 -1.6 -1.45
 beam 40.5 40.65 3 10 -1.6 -1.45
-sign animals 35.4 6.6 -4.55 wide=3.4 c=d8d2bc
+sign animals 35.4 6.6 -4.55 wide=3.4 c=f4eed8
+omni 35.4 6.9 -3.2 c=ffe9c0 e=1.8 r=4.5
 use read 36.4 3 text=animals reach=0.9 up=1.6
 use lift 39.2 3 reach=1.0 to=four,20,4
 

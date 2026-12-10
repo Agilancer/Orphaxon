@@ -7,6 +7,7 @@ const CORPSE := 0.9                   # seconds a dead animal lies before it is 
 
 const ICE_LASTS := 6.0                  # seconds that one stays frozen
 
+var _edge: Material = null            # a light along its outline, for one that has the colour of its room
 var world: World
 var room: Room
 var hp := 2.0
@@ -148,7 +149,7 @@ func thaw() -> void:
 	if hide_ != null:
 		hide_.set_shader_parameter("cold", 0.0)
 	for m in _meshes:
-		m.material_overlay = null
+		m.material_overlay = _edge
 
 
 func _unblock() -> void:
@@ -275,7 +276,7 @@ func _process(delta: float) -> void:
 			if hide_ != null:
 				hide_.set_shader_parameter("struck", 0.0)
 			for m in _meshes:
-				m.material_overlay = _ice if frozen > 0.0 and hide_ == null else null
+				m.material_overlay = _ice if frozen > 0.0 and hide_ == null else _edge
 
 
 ## Whether nothing solid lies between two points.

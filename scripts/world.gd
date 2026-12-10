@@ -338,6 +338,7 @@ func _reward(r: Room, which: String, d: Dictionary) -> void:
 
 ## The doors of the room he is in, shut while something in it is to be fought, and open again after.
 func shut(on: bool) -> void:
+	player.hero.seen_through(on)
 	for c in level.get_children():
 		if c is Thing.Hatch:
 			c.lock(on)
@@ -467,14 +468,14 @@ func _tin(r: Room, x: float, y: float, n: int) -> void:
 	t.position = Vector3(x, y + 0.17, 0.5)
 	t.rotation = Vector3(deg_to_rad(64.0), 0.0, 0.0)            # it has come to rest on its edge, and can be read from where one sits
 	t.rotate_z(sin(n * 3.1) * 0.12)
-	Art.part(t, Art.box(Vector3(0.62, 0.025, 0.38)), Art.mat("tin", Color(0.70, 0.67, 0.60), 0.4, 0.75))
+	Art.part(t, Art.box(Vector3(0.62, 0.025, 0.38)), Art.mat("tin", Color(0.82, 0.79, 0.71), 0.5, 0.35))
 	var m := Paint.number(n, Vector3(0, 0.018, 0), Color(0.05, 0.05, 0.05), 0.30, 0.54)
 	m.rotation.y = 0.0
 	t.add_child(m)
 	var l := OmniLight3D.new()                                  # a little of the light of the hall, so that it is seen at all
 	l.light_color = Color(1.0, 0.9, 0.75)
-	l.light_energy = 0.7
-	l.omni_range = 1.6
+	l.light_energy = 1.5
+	l.omni_range = 1.8
 	l.position = Vector3(0.0, 1.0, 0.1)
 	t.add_child(l)
 	r.add_child(t)
@@ -578,6 +579,7 @@ func _go_to(id: String, at: Vector2, vel := Vector2.ZERO, walked_on := false) ->
 	_cam_at = _cam_goal()
 	_pick_spots()
 	hud.boss(null)
+	player.hero.seen_through(false)
 	for c in r.get_children():
 		if c is Thing.Hatch:
 			c.lock(false)

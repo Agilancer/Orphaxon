@@ -51,6 +51,7 @@ var _snap := 0
 var _twist_k := 1.0
 var _hold_in := 0.0                   # seconds until the hold on his aim begins to come on
 var _sleeves: Array[MeshInstance3D] = []
+var _behind := ShaderMaterial.new()    # his shape, where something large is in front of him
 var _shot := 0                        # frames left for a shot asked for to leave (it leaves when the skeleton is next posed)
 
 
@@ -63,9 +64,11 @@ func _ready() -> void:
 	_forearm = _bone("RightForeArm")
 	for n in LOOPS:
 		ap.get_animation(n).loop_mode = Animation.LOOP_LINEAR
+	_behind.shader = load("res://shaders/behind.gdshader")
 	# layer 2 as well: his own lights (Game) fall on him alone
 	for mi in _model.find_children("*", "MeshInstance3D", true, false):
 		(mi as MeshInstance3D).layers = 3
+		(mi as MeshInstance3D).material_overlay = _behind
 		_sleeve(mi)
 
 	var bt := AnimationNodeBlendTree.new()
@@ -142,6 +145,11 @@ func _ready() -> void:
 
 ## The part of him that is the cannon, once more, a hair larger and with a paint of its own (arm.gdshader): it is shown
 ## while a head is on.
+## While he fights something larger than he is, he can be seen through it.
+func seen_through(on: bool) -> void:
+	_behind.set_shader_parameter("shown", 1.0 if on else 0.0)
+
+
 func _sleeve(of: MeshInstance3D) -> void:
 	var skin := of.skin
 	if skin == null or _forearm < 0:

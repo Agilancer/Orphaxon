@@ -90,7 +90,8 @@ p dead_crew/crew_sitting 35.8 3 -2.9 ry=-20
 p stations/lift 39.2 0.16 -0.6 id=lift
 beam 37.75 37.9 3 10 -1.6 -1.45
 beam 40.5 40.65 3 10 -1.6 -1.45
-sign animals 35.4 6.6 -4.55 wide=3.4 c=d8d2bc
+sign animals 35.4 6.6 -4.55 wide=3.4 c=f4eed8
+omni 35.4 6.9 -3.2 c=ffe9c0 e=1.8 r=4.5
 use read 36.4 3 text=animals reach=0.9 up=1.6
 use lift 39.2 3 reach=1.0 to=four,20,4
 

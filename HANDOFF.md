@@ -194,7 +194,7 @@ https://agilancer.github.io/Orphaxon/ serves `play/` from `main`. It is **still 
 
 In the order I would take it:
 
-1. **Play it by hand** for difficulty: damage, boss health, how much the animals drop. The bot needs about 95 seconds for the Gut, 46 for Lamps and 103 for No Number, but only about 20 for Washing, with the tri-shot as well as with plasma: Washing is too weak. A boss's health and touch are in its file's `make()`; what its blows do is beside each blow.
+1. **Play it by hand** for difficulty: damage, boss health, how much the animals drop. The bot needs about 95 seconds for the Gut, 46 for Lamps and 103 for No Number and, since its health was raised, about 90 for Washing with the plain shot. A boss's health and touch are in its file's `make()`; what its blows do is beside each blow.
 2. **A loop between the branches.** The best place: the lamp room's floor (`roost`, about x 28 to 31) lies over the Face on the map. Make a shaft down into `face` (its map would grow from 17 to 27 high), closed until the lamp mother is dead. With the glove it would then be a second way to both. Bosses shut doors, not holes, so `World.shut` must learn to close `u` and `d` exits first.
 3. **A smaller kit for weaker machines and the browser**: `process/size_limit=2048` in the pictures' `.import` files gives a sixteenth of the memory with nothing made anew. Keep the 8K originals. Ask the owner first, because of rule 3.
 4. **Parts 3 to 9**, whose text is written in `script.md`: the house, the ward, the workings, power, Signals, Level Six, and the pad again with its clock. `STORY.md` says what must be learned where. The kit already has the lab, medical, quarters, greenhouse and control-room pieces for them.
@@ -202,14 +202,10 @@ In the order I would take it:
 6. An ending that uses `certificate` (the figures always come to 212); now the game stops after the fourth boss with *End of part two*.
 7. **A pause menu.** There is no way to pause, change the sound or quit from inside the game.
 
-Smaller things the critics noticed:
+Smaller things the critics noticed. (Already done since: he shows as an outline where a boss covers him, `behind.gdshader`; the Gut has a light along its edge, `rim.gdshader`; the rules board fits the picture; signs, tins, the weapon's name and the map's letters are brighter or larger; Washing has 190 health instead of 110. Neither critic has seen these.)
 
-- He disappears behind the large bosses (No Number, Lamps): give him an outline or a light while he is covered.
-- The Gut is brown on brown and hard to find when his shots don't light it.
 - Washing has a skull and ribs and looks like a wraith, not like the sheet on the sign; the veteran calls it the weakest design of the four.
 - The hero looks nearly white in most rooms; the purple and gold of his model is lost.
-- The rules board in the gate loses its title off the top of the screen, and the sign about the animals at the mine lift can hardly be seen. Both can be read as pages.
-- The tin 171 is hard to read. The weapon's name and the map's letters are tiny, above all on a phone.
 - The view through the gate's windows is visibly mirrored down the middle.
 - Going back up for missed boots costs two loadings of an area (45 to 60 seconds from cold). Time it, and consider keeping more in memory.
 

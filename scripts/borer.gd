@@ -28,6 +28,11 @@ func make() -> void:
 	for i in 16:
 		_spine.append(skel.find_bone("spine_%02d" % (i + 1)))
 	visible = false
+	var edge := ShaderMaterial.new()
+	edge.shader = load("res://shaders/rim.gdshader")
+	_edge = edge
+	for m in _meshes:
+		m.material_overlay = edge
 	_mouth = Node3D.new()
 	add_child(_mouth)
 	Art.part(_mouth, Art.quad(Vector2(3.4, 3.4)), Art.soft(Color(1.0, 0.5, 0.2, 0.5)), Vector3(0, 0, 0.5))
