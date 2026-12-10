@@ -3,6 +3,7 @@
 global uniform sampler2D noise_flat : filter_linear_mipmap, repeat_enable;      // gnoise: 32 cells across
 global uniform sampler2D noise_sum : filter_linear_mipmap, repeat_enable;       // gfbm: 24 cells across
 global uniform sampler3D noise_deep : filter_linear, repeat_enable;             // r gnoise3, g two octaves of it: 8 cells
+global uniform sampler3D noise_slope : filter_linear_mipmap, repeat_enable;     // rgb the slope, a the height of those two octaves
 
 float hash12(vec2 p) {
 	vec3 q = fract(vec3(p.xyx) * 0.1031);
@@ -21,4 +22,10 @@ float gfbm3(vec3 p) {
 	p.xz = TURN * p.xz;
 	p.xy = TURN * p.xy;
 	return s + 0.25 * textureLod(noise_deep, (p * 4.12 + 17.3) / 8.0, 0.0).g;
+}
+
+// two octaves of gnoise3: xyz how they rise, w how high they are
+vec4 slope3(vec3 p) {
+	vec4 t = texture(noise_slope, p / 8.0);
+	return vec4((t.rgb - 0.5) * 6.0, (t.a - 0.5) / 0.8);
 }

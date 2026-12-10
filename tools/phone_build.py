@@ -123,6 +123,10 @@ noise_deep={
 "type": "sampler3D",
 "value": ""
 }
+noise_slope={
+"type": "sampler3D",
+"value": ""
+}
 """
 
 

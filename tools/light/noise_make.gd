@@ -9,6 +9,7 @@ const DEEP := 96
 var _g2 := PackedVector2Array()
 var _g3 := PackedVector3Array()
 var _out: Array[PackedFloat32Array] = []
+var _tall: Array[PackedFloat32Array] = []             # the two octaves, slice by slice
 
 
 func _init() -> void:
@@ -32,10 +33,16 @@ func _init() -> void:
 		var im := Image.create_from_data(DEEP, DEEP, false, Image.FORMAT_RGF, _out[z].to_byte_array())
 		im.convert(Image.FORMAT_RGH)
 		deep.append(im)
+		var l := PackedFloat32Array()
+		l.resize(DEEP * DEEP)
+		for i in DEEP * DEEP:
+			l[i] = _out[z][i * 2 + 1]
+		_tall.append(l)
 	var r := Resource.new()
 	r.set_meta("flat", flat)
 	r.set_meta("sum", sum)
 	r.set_meta("deep", deep)
+	r.set_meta("slope", _slopes())
 	ResourceSaver.save(r, "res://noise.res", ResourceSaver.FLAG_COMPRESS)
 	print("NOISE made")
 	quit()
@@ -71,6 +78,53 @@ func _slice(z: int) -> void:
 			l[i + 1] = 0.5 * a + 0.25 * _n3(p * 2.0 + Vector3(0.37, 0.61, 0.83), 16, 1)
 			i += 2
 	_out[z] = l
+
+
+## The two octaves' slope and height, four bytes a point, and every smaller size down to one point.
+func _slopes() -> Array:
+	var out := []
+	var n := DEEP
+	var now: Array[PackedFloat32Array] = []
+	now.resize(n)
+	var first := func(z: int) -> void:
+		var l := PackedFloat32Array()
+		l.resize(n * n * 4)
+		var per := DEEP / 8.0 * 0.5                         # half a cell's worth of points, for a difference over two
+		var i := 0
+		for y in n:
+			for x in n:
+				l[i] = (_tall[z][y * n + posmod(x + 1, n)] - _tall[z][y * n + posmod(x - 1, n)]) * per
+				l[i + 1] = (_tall[z][posmod(y + 1, n) * n + x] - _tall[z][posmod(y - 1, n) * n + x]) * per
+				l[i + 2] = (_tall[posmod(z + 1, n)][y * n + x] - _tall[posmod(z - 1, n)][y * n + x]) * per
+				l[i + 3] = _tall[z][y * n + x]
+				i += 4
+		now[z] = l
+	WorkerThreadPool.wait_for_group_task_completion(WorkerThreadPool.add_group_task(first, n))
+	while true:
+		for z in n:
+			var b := PackedByteArray()
+			b.resize(n * n * 4)
+			for i in n * n * 4:
+				b[i] = clampi(roundi((now[z][i] * (0.8 if i % 4 == 3 else 1.0 / 6.0) + 0.5) * 255.0), 0, 255)
+			out.append(Image.create_from_data(n, n, false, Image.FORMAT_RGBA8, b))
+		if n == 1:
+			return out
+		var m := maxi(1, n / 2)
+		var next: Array[PackedFloat32Array] = []
+		for z in m:
+			var l := PackedFloat32Array()
+			l.resize(m * m * 4)
+			for y in m:
+				for x in m:
+					for k in 4:
+						var s := 0.0
+						for c in 8:
+							s += now[mini(z * 2 + (c >> 2), n - 1)][(mini(y * 2 + ((c >> 1) & 1), n - 1) * n + mini(x * 2 + (c & 1), n - 1)) * 4 + k]
+						l[(y * m + x) * 4 + k] = s / 8.0
+			next.append(l)
+		now = next
+		n = m
+	return out
 
 
 func _ease(t: float) -> float:

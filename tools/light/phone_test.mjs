@@ -49,7 +49,7 @@ ws.addEventListener("message", (m) => {
   if (d.method === "Runtime.consoleAPICalled") {
     const s = d.params.args.map((a) => a.value ?? a.description ?? "").join(" ");
     log.push(s);
-    if (process.env.LOUD || /error|warn|LIGHT|FPS/i.test(s)) console.log("  |", s.slice(0, 400));
+    if (process.env.LOUD || /error|warn/i.test(s) && !/invalid UID/.test(s)) console.log("  |", s.slice(0, 400));
   }
   if (d.method === "Inspector.targetCrashed") { console.log("THE PAGE CRASHED"); done(1); }
 });

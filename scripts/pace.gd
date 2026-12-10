@@ -84,6 +84,15 @@ func _without(what: PackedStringArray) -> void:
 	while w == null or not w.playing:
 		await get_tree().process_frame
 		w = Game.inst as World
+	var seen: Node = null
+	while true:
+		if w.level != seen and w.level != null:
+			seen = w.level
+			_off(w, what)
+		await get_tree().process_frame
+
+
+func _off(w: World, what: PackedStringArray) -> void:
 	for k in what:
 		match k:
 			"glow": w._env.glow_enabled = false

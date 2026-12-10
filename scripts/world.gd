@@ -712,22 +712,28 @@ func begin(anew: bool) -> void:
 	busy = false
 
 
-## Straight to a place with everything he can find, for the tests: "store:35:3".
-func visit(where: String) -> void:
-	var p := where.split(":")
+## Straight to a place with everything he can find, for the tests: "store:35:3"; or to one after another, eight seconds
+## each: "store:35:3,power:20:3".
+func visit(places: String) -> void:
 	state = fresh()
 	for k: String in Thing.Pickup.BY_HAND:
 		state.gear[k] = true
 	state.charge = true
 	state.missiles = 10
 	state.missiles_most = 10
-	await _bring(area_of(p[0]))
-	player.outfit(state)
-	_go_to(p[0], Vector2(float(p[1]), float(p[2])))
-	hud.show_play(true)
-	await hud.fade(0.0, 0.3)
-	playing = true
-	print("PHONE at ", where)
+	_snap = state.duplicate(true)
+	state.energy = 9999                                    # nothing is to kill him while it looks round
+	for where in places.split(","):
+		var p := where.split(":")
+		await _bring(area_of(p[0]))
+		player.outfit(state)
+		_go_to(p[0], Vector2(float(p[1]), float(p[2])))
+		hud.show_play(true)
+		await hud.fade(0.0, 0.3)
+		playing = true
+		print("PHONE at ", where)
+		if where != places:
+			await get_tree().create_timer(8.0).timeout
 
 
 ## Puts a room's blocks and doors as `state` says they are.
