@@ -1,0 +1,8 @@
+{
+ "energy_orb": {"base": "middle", "triangles": 6999, "was": 324905, "size": [0.49, 0.6, 0.31], "low": [-0.25, -0.3, -0.15], "high": [0.25, 0.3, 0.15], "straightened": {"flat": 44, "share": 0.09, "off_square": [4.33, 5.57], "ripple": [0.82, 0.57]}},
+ "missile_pack": {"base": "middle", "triangles": 8000, "was": 420758, "size": [0.52, 0.6, 0.26], "low": [-0.26, -0.3, -0.13], "high": [0.26, 0.3, 0.13], "straightened": {"flat": 37, "share": 0.345, "off_square": [2.8, 0.9], "ripple": [2.49, 0.77]}},
+ "health_cell": {"base": "middle", "triangles": 7000, "was": 362692, "size": [0.39, 0.5, 0.19], "low": [-0.2, -0.25, -0.09], "high": [0.2, 0.25, 0.09], "straightened": {"flat": 78, "share": 0.482, "off_square": [2.97, 1.43], "ripple": [1.61, 0.48]}},
+ "key_card": {"base": "middle", "triangles": 5000, "was": 264076, "size": [0.33, 0.42, 0.15], "low": [-0.16, -0.21, -0.07], "high": [0.16, 0.21, 0.07], "straightened": {"flat": 54, "share": 0.51, "off_square": [1.62, 0.92], "ripple": [1.48, 0.56]}},
+ "data_tablet": {"base": "middle", "triangles": 5000, "was": 313050, "size": [0.34, 0.42, 0.2], "low": [-0.17, -0.21, -0.1], "high": [0.17, 0.21, 0.1], "straightened": {"flat": 82, "share": 0.542, "off_square": [3.53, 1.36], "ripple": [1.25, 5.04]}},
+ "upgrade_module": {"base": "middle", "triangles": 7000, "was": 298226, "size": [0.54, 0.6, 0.3], "low": [-0.27, -0.3, -0.15], "high": [0.27, 0.3, 0.15], "straightened": {"flat": 87, "share": 0.471, "off_square": [3.19, 1.51], "ripple": [1.73, 0.72]}}
+}

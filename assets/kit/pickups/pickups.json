@@ -1,0 +1,7 @@
+{
+ "upgrade_capsule": {"base": "middle", "triangles": 6000, "was": 340544, "size": [0.48, 0.9, 0.48], "low": [-0.24, -0.45, -0.24], "high": [0.24, 0.45, 0.24], "straightened": {"flat": 37, "share": 0.082, "off_square": [9.64, 7.32], "ripple": [0.94, 0.51]}},
+ "energy_tank": {"base": "middle", "triangles": 5998, "was": 358763, "size": [0.47, 0.7, 0.36], "low": [-0.24, -0.35, -0.18], "high": [0.24, 0.35, 0.18], "straightened": {"flat": 45, "share": 0.307, "off_square": [2.73, 1.34], "ripple": [1.35, 0.6]}},
+ "ammo_pack": {"base": "middle", "triangles": 6000, "was": 420354, "size": [0.5, 0.6, 0.3], "low": [-0.25, -0.3, -0.15], "high": [0.25, 0.3, 0.15], "straightened": {"flat": 81, "share": 0.43, "off_square": [4.39, 1.05], "ripple": [1.57, 0.64]}},
+ "breakable_block": {"base": "floor", "triangles": 4000, "was": 296412, "size": [1.0, 0.98, 1.02], "low": [-0.42, 0.0, -0.83], "high": [0.57, 0.98, 0.19], "straightened": {"flat": 41, "share": 0.783, "off_square": [1.73, 0.27], "ripple": [2.59, 0.43]}},
+ "reinforced_block": {"base": "floor", "triangles": 7000, "was": 566640, "size": [1.0, 1.1, 1.05], "low": [-0.5, -0.0, -0.53], "high": [0.51, 1.1, 0.52], "straightened": {"flat": 75, "share": 0.42, "off_square": [2.3, 0.91], "ripple": [2.39, 1.06]}}
+}
