@@ -203,11 +203,12 @@ func _layout() -> void:
 	if TouchPad.on_phone():                                # below are his thumbs
 		_say.position.y = 44.0
 		_say.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-		_say.size.x = minf(s.x - 2.0 * 620.0, 1400.0) if s.x > s.y * 1.6 else s.x * 0.8
+		_say.autowrap_mode = TextServer.AUTOWRAP_WORD      # between his strength and the map
+		_say.size.x = minf(s.x - 2.0 * 480.0, 1440.0)
 		_say.position.x = (s.x - _say.size.x) * 0.5
 	_hint.size = Vector2(s.x, 40)
 	_hint.position = Vector2(0, s.y - 64)
-	_boss_bar.size = Vector2(minf(760.0, s.x * 0.5), 60)
+	_boss_bar.size = Vector2(minf(760.0, s.x - 2.0 * 740.0 if TouchPad.on_phone() else s.x * 0.5), 60)
 	_boss_bar.position = Vector2((s.x - _boss_bar.size.x) * 0.5, s.y - 92)
 	_foot.size = Vector2(s.x, 40)
 	_foot.position = Vector2(0, s.y - 78)
@@ -589,7 +590,8 @@ func _process(delta: float) -> void:
 			_queue.remove_at(0)
 		_hint_t -= delta
 	_say.modulate.a = clampf(_say_t / 0.3, 0.0, 1.0)
-	_say.position.y = _root.size.y - 190.0 - 70.0 * smoothstep(0.0, 1.0, _boss_in)         # clear of the name of what he fights
+	if not TouchPad.on_phone():
+		_say.position.y = _root.size.y - 190.0 - 70.0 * smoothstep(0.0, 1.0, _boss_in)         # clear of the name of what he fights
 	_hint.text = _hint_text() if _hint_t > 0.0 else ""
 	_hurt = maxf(0.0, _hurt - delta * 2.5)
 	_hurt_rect.modulate.a = _hurt * 0.7

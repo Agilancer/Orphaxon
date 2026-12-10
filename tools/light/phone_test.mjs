@@ -2,7 +2,7 @@
 //   node tools/light/phone_test.mjs <page address, or the folder of the build> <folder for pictures> [script.mjs]
 // CHIP=high,low is the LUID of the graphics chip to use (the weak one in the processor is nearer to a phone's);
 // AT=store:35:3 begins there with everything found; SLOW=4 makes the processor four times slower; FORM=etc2 hands it the
-// phones' pictures; LOUD=1 prints all it says.
+// phones' pictures (drawn by the processor, so very slowly: for the look of it only); LOUD=1 prints all it says.
 // The script is a module whose default export is async (p) => {...}; see phone_play.mjs. No profile of yours is used.
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
@@ -34,7 +34,7 @@ mkdirSync(out, { recursive: true });
 const port = 9300 + (process.pid % 600);              // so that two of these do not talk to one browser
 const dir = mkdtempSync(join(tmpdir(), "phone-"));
 const b = spawn(exe, ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, "--no-first-run",
-  `--use-angle=${process.env.ANGLE ?? "d3d11"}`, "--enable-gpu", ...(process.env.CHIP ? [`--use-adapter-luid=${process.env.CHIP}`] : []), "--ignore-gpu-blocklist", "--mute-audio", ...(process.env.CHATTER ? ["--enable-logging=stderr", "--v=0"] : []), "--window-size=915,412", "about:blank"], { stdio: ["ignore", "ignore", process.env.CHATTER ? "inherit" : "ignore"] });
+  `--use-angle=${process.env.ANGLE ?? (process.env.FORM === "etc2" ? "swiftshader" : "d3d11")}`, ...(process.env.FORM === "etc2" ? ["--enable-unsafe-swiftshader"] : []), "--enable-gpu", ...(process.env.CHIP ? [`--use-adapter-luid=${process.env.CHIP}`] : []), "--ignore-gpu-blocklist", "--mute-audio", ...(process.env.CHATTER ? ["--enable-logging=stderr", "--v=0"] : []), "--window-size=915,412", "about:blank"], { stdio: ["ignore", "ignore", process.env.CHATTER ? "inherit" : "ignore"] });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let tab;
 for (let i = 0; i < 60 && !tab; i++) {
@@ -98,6 +98,9 @@ const p = {
   until: async (re, s = 120) => { const t = Date.now(); while (Date.now() - t < s * 1000) { if (log.some((l) => re.test(l))) return (Date.now() - t) / 1000; await sleep(200); } return -1; },
 };
 const t0 = Date.now();
+if (process.env.FORM === "etc2") await send("Page.addScriptToEvaluateOnNewDocument", { source: `{ const P = WebGL2RenderingContext.prototype, no = /s3tc|bptc|rgtc/;
+  const ge = P.getExtension; P.getExtension = function (n) { return no.test(n) ? null : ge.call(this, n); };
+  const gs = P.getSupportedExtensions; P.getSupportedExtensions = function () { return gs.call(this).filter((n) => !no.test(n)); }; }` });
 // SHADERS=1 keeps a list of every program the browser builds in window.built, with what it cost and how often it drew
 if (process.env.SHADERS) await send("Page.addScriptToEvaluateOnNewDocument", { source: `
   window.built = []; { const P = WebGL2RenderingContext.prototype, src = new WeakMap(), att = new WeakMap();
