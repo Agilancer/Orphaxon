@@ -69,6 +69,8 @@ func _ready() -> void:
 	for mi in _model.find_children("*", "MeshInstance3D", true, false):
 		(mi as MeshInstance3D).layers = 3
 		(mi as MeshInstance3D).material_overlay = _behind
+		for i in (mi as MeshInstance3D).mesh.get_surface_count():
+			((mi as MeshInstance3D).get_active_material(i) as BaseMaterial3D).metallic_specular = 0.12      # see Player.lamp
 		_sleeve(mi)
 
 	var bt := AnimationNodeBlendTree.new()

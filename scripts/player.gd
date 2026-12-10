@@ -95,9 +95,12 @@ func _ready() -> void:
 	add_child(hero)
 	hero.fired.connect(_on_fired)
 	# his armour is dark: a light of his own (layer 2: it falls on him and nothing else), toward the camera and
-	# above, brings out its plates
+	# above, brings out its plates. It must not shine on them: the armour is so dark that the white of the shine would
+	# be stronger than the purple, and he would look grey
 	lamp = OmniLight3D.new()
-	lamp.light_energy = 8.5
+	lamp.light_energy = 12.0
+	lamp.light_color = Color(0.94, 0.85, 1.0)
+	lamp.light_specular = 0.0
 	lamp.omni_range = 8.0
 	lamp.omni_attenuation = 0.8
 	lamp.light_cull_mask = 2
