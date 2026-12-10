@@ -1,0 +1,7 @@
+{
+ "head_three": {"base": "middle", "triangles": 9999, "was": 366199, "size": [0.23, 1.1, 0.22], "low": [-0.11, -0.55, -0.11], "high": [0.11, 0.55, 0.11]},
+ "head_ice": {"base": "middle", "triangles": 14000, "was": 502464, "size": [0.23, 1.1, 0.24], "low": [-0.12, -0.55, -0.12], "high": [0.11, 0.55, 0.12]},
+ "head_plasma": {"base": "middle", "triangles": 10000, "was": 356010, "size": [0.22, 1.1, 0.22], "low": [-0.11, -0.55, -0.11], "high": [0.11, 0.55, 0.11]},
+ "head_wave": {"base": "middle", "triangles": 11000, "was": 427740, "size": [0.23, 1.1, 0.23], "low": [-0.11, -0.55, -0.11], "high": [0.11, 0.55, 0.11]},
+ "head_charge": {"base": "middle", "triangles": 10000, "was": 336304, "size": [0.22, 1.1, 0.2], "low": [-0.11, -0.55, -0.1], "high": [0.11, 0.55, 0.1]}
+}
