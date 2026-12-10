@@ -4,7 +4,7 @@ render_mode unshaded, blend_mix, depth_test_inverted, depth_draw_never, shadows_
 
 uniform vec3 light : source_color = vec3(0.55, 0.85, 1.0);
 uniform float shown = 0.0;           // 0 to 1
-uniform float nearer = 0.75;         // metres: what covers him by less than this is himself
+uniform float nearer = 0.9;          // metres: what covers him by less than this is himself
 
 void vertex() {
 	vec4 v = MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
