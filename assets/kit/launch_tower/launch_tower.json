@@ -1,0 +1,3 @@
+{
+ "launch_tower": {"base": "floor", "triangles": 46000, "was": 987260, "size": [12.6, 30.02, 8.93], "low": [-8.01, -0.01, -4.47], "high": [4.59, 30.0, 4.46], "straightened": {"flat": 53, "share": 0.11, "off_square": [3.82, 2.8], "ripple": [0.52, 0.29]}}
+}

@@ -1,0 +1,8 @@
+{
+ "flesh_barrier": {"base": "floor", "triangles": 18000, "was": 580628, "size": [5.2, 3.4, 3.54], "low": [-2.6, -0.05, -1.77], "high": [2.6, 3.35, 1.77]},
+ "tentacle": {"base": "floor", "triangles": 9000, "was": 91208, "size": [1.92, 2.8, 1.52], "low": [-0.96, -0.0, -0.82], "high": [0.96, 2.8, 0.71]},
+ "overgrown_pillar": {"base": "floor", "triangles": 12000, "was": 124980, "size": [2.55, 3.2, 2.74], "low": [-1.27, -0.0, -1.37], "high": [1.28, 3.2, 1.37]},
+ "overgrown_pillar_b": {"base": "floor", "triangles": 11000, "was": 88426, "size": [1.92, 3.2, 1.98], "low": [-0.96, -0.0, -0.99], "high": [0.96, 3.2, 0.99]},
+ "overgrown_console": {"base": "floor", "triangles": 14000, "was": 182000, "size": [1.62, 1.5, 1.56], "low": [-0.81, -0.0, -0.78], "high": [0.81, 1.5, 0.78]},
+ "floor_growth": {"base": "floor", "triangles": 16000, "was": 554508, "size": [3.2, 0.53, 2.13], "low": [-1.6, -0.03, -1.14], "high": [1.6, 0.5, 0.99]}
+}
