@@ -22,7 +22,7 @@ var _light: OmniLight3D
 
 
 func make() -> void:
-	most = 110.0
+	most = 190.0
 	bite = 24
 	half = Vector2(1.25, 1.1)
 	mid = Vector2.ZERO

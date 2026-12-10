@@ -558,6 +558,7 @@ func _process(delta: float) -> void:
 			_queue.remove_at(0)
 		_hint_t -= delta
 	_say.modulate.a = clampf(_say_t / 0.3, 0.0, 1.0)
+	_say.position.y = _root.size.y - 190.0 - 70.0 * smoothstep(0.0, 1.0, _boss_in)         # clear of the name of what he fights
 	_hint.text = _hint_text() if _hint_t > 0.0 else ""
 	_hurt = maxf(0.0, _hurt - delta * 2.5)
 	_hurt_rect.modulate.a = _hurt * 0.7
@@ -618,8 +619,8 @@ func _draw_bar() -> void:
 				_bar.draw_rect(Rect2(x - 3, 59, 42, 16), Color(INK, 0.9), false, 1.5)
 			x += 46.0
 		var nm: String = Beam.NAMES[world.player.beam]
-		_bar.draw_string_outline(f, Vector2(86, 98), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, 8, Color(DARK, 0.9))
-		_bar.draw_string(f, Vector2(86, 98), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Beam.look(world.player.beam).glow)
+		_bar.draw_string_outline(f, Vector2(86, 104), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 27, 8, Color(DARK, 0.9))
+		_bar.draw_string(f, Vector2(86, 104), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 27, Beam.look(world.player.beam).glow)
 	if world.player.missiles_most > 0:
 		var m := "%02d" % world.player.missiles
 		var at := Vector2(408, 46)
@@ -674,7 +675,7 @@ func _draw_rooms(c: Control, middle: Vector2, k: float, whole: bool) -> void:
 				"door": c.draw_rect(Rect2(p - Vector2(1, 2) * k * 0.8, Vector2(2, 4) * k * 0.8), m.col)
 				_:
 					if whole:
-						c.draw_string(font("small"), p + Vector2(-8, 4), {"save": "S", "map": "M", "booth": "B", "ship": "L", "lift": "C"}.get(m.kind, "?"), HORIZONTAL_ALIGNMENT_LEFT, -1, 24, AMBER)
+						c.draw_string(font("small"), p + Vector2(-8, 4), {"save": "S", "map": "M", "booth": "B", "ship": "L", "lift": "C"}.get(m.kind, "?"), HORIZONTAL_ALIGNMENT_LEFT, -1, 32, AMBER)
 					else:
 						c.draw_circle(p, 3.0, AMBER)
 
@@ -713,4 +714,4 @@ func _draw_map() -> void:
 	var f := spaced("small", 4)
 	_map.draw_string(f, Vector2(60, 84), "SELKIRK", HORIZONTAL_ALIGNMENT_LEFT, -1, 34, INK)
 	_map.draw_string(f, Vector2(60, 118), (world.level as Room).title.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, AMBER)
-	_map.draw_string(font("small"), Vector2(60, _map.size.y - 56), "L  LIGHTER     S  SAVE     M  MAP     B  SUIT BOOTH     C  CAGE", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, DIM)
+	_map.draw_string(font("small"), Vector2(60, _map.size.y - 56), "L  LIGHTER     S  SAVE     M  MAP     B  SUIT BOOTH     C  CAGE", HORIZONTAL_ALIGNMENT_LEFT, -1, 28, DIM)
