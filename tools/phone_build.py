@@ -36,7 +36,8 @@ LEAVE = {"scenes/test_area.tscn", "scripts/test_area.gd"}
 LIMIT = 100 * 1000 * 1000
 
 
-# a phone held upright is asked to be turned; on a home screen the page opens like any other game
+# a phone held upright is asked to be turned; on a home screen the page opens like any other game; and who comes with a mouse,
+# so most likely on a PC, is told that this is the light copy and where the 8K game is (title.gd takes that away at the start)
 HEAD = """<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -46,9 +47,16 @@ HEAD = """<meta name="mobile-web-app-capable" content="yes">
 #turn { display: none }
 @media (orientation: portrait) and (pointer: coarse) { #turn { display: flex; position: fixed; inset: 0; z-index: 9;
 align-items: center; justify-content: center; background: #030304; color: #ffcc75; font: 20px system-ui, sans-serif; letter-spacing: .08em } }
+#pc { display: none }
+@media (hover: hover) and (pointer: fine) { #pc { display: block; position: fixed; top: 14px; left: 0; right: 0; z-index: 8;
+text-align: center; pointer-events: none; color: #e8e2d4; font: 15px system-ui, sans-serif; text-shadow: 0 1px 3px #000 }
+#pc a { color: #ffcc75; pointer-events: auto } }
 </style>
 <script>addEventListener("DOMContentLoaded", () => { const d = document.createElement("div"); d.id = "turn";
-d.textContent = "TURN YOUR PHONE ON ITS SIDE"; document.body.append(d); });</script>"""
+d.textContent = "TURN YOUR PHONE ON ITS SIDE"; 
+const p = document.createElement("div"); p.id = "pc";
+p.innerHTML = "This is the light version, made for phones and browsers. <a href='https://github.com/Agilancer/Orphaxon#play-it' target='_blank' rel='noopener'>The full 8K game for PC is here.</a>";
+document.body.append(d, p); });</script>"""
 MANIFEST = {"name": "Orphaxon", "short_name": "Orphaxon", "start_url": "index.html", "display": "fullscreen", "orientation": "landscape",
             "background_color": "#030304", "theme_color": "#030304",
             "icons": [{"src": "index.apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}]}

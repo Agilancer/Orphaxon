@@ -177,7 +177,7 @@ godot --path . --resolution 1600x900 --script res://tools/gear_look.gd -- --out=
 | `bash tools/play.sh [--from=road] [--to=store]` | plays the whole game and prints PASS or FAIL, photographs to `build/plays/`. About fifteen minutes for all of it. `--to` stops before the section it names. Sections, in order: `pad gate hall rest gate2 hall2 back four road face store freezer hanging roost power locks glove harm tanks touch` |
 | `bash tools/look.sh rooms…` | photographs rooms |
 | `bash tools/check.sh` | parses every script |
-| `node tools/light/phone_test.mjs build/phone build/pics [script.mjs]` | opens the phone build in a Chrome of its own, set up as a phone on its side, and plays the opening by touch. Its head lists the switches: `AT=store:35:3` begins there, `FORM=etc2` shows the pictures real phones get, `CHIP=` picks a weaker graphics chip |
+| `node tools/light/phone_test.mjs build/phone build/pics [script.mjs]` | opens the phone build in a Chrome of its own, set up as a phone on its side, and plays the opening by touch. Its head lists the switches: `AT=store:35:3` begins there, `DESK=1` is a PC's browser instead, `FORM=etc2` shows the pictures real phones get, `CHIP=` picks a weaker graphics chip |
 | `tools/gear_look.gd` | every weapon in his hand, and both maps |
 | `tools/title_test.gd` | the title screen, saving and continuing |
 | `tools/kit_look.gd` | every piece of the kit beside the hero |
@@ -188,7 +188,7 @@ The bot cannot be hurt while it plays (except in the section `harm`), so the tes
 
 ## The public site
 
-https://agilancer.github.io/Orphaxon/ serves `play/` from `main`. `_config.yml` keeps everything but `play/` out of the published site, because Pages allows 1 GB; if you add a folder to the root, add it there too. `python tools/web_build.py <godot>` builds **the old test area** into `play/`; the whole game is built by the script below. GitHub takes no file over 100 MB.
+https://agilancer.github.io/Orphaxon/ serves `play/` from `main`. Since 10 December 2026 that is **the whole game in its light copy**, for phones and browsers. Who comes with a PC is told on the title that the 8K game is in this repository. `_config.yml` keeps everything but `play/` out of the published site, because Pages allows 1 GB; if you add a folder to the root, add it there too. It is built by the script below. (`tools/web_build.py` is older: it would put the old test area there again.) GitHub takes no file over 100 MB.
 
 ### The game on phones
 
@@ -198,7 +198,7 @@ The owner wants the whole game to be playable on a phone, in the browser, with t
 python tools/phone_build.py <godot> [--web-only]
 ```
 
-makes a light copy of the project in `build/phone_src` and the page in `build/phone` (about a minute; the first time, longer). `--web-only` leaves the pictures as they were, for when only scripts changed. To publish, put what is in `build/phone` into `play/`.
+makes a light copy of the project in `build/phone_src` and the page in `build/phone` (about a minute; the first time, longer). `--web-only` leaves the pictures as they were, for when only scripts changed. To publish, copy what is in `build/phone` over `play/` and bring it to `main`. Each time that can add some 250 MB to the repository for good, so do not do it for trifles.
 
 | | Size |
 |---|---|
@@ -228,7 +228,7 @@ In the order I would take it:
 
 1. **Play it by hand** for difficulty: damage, boss health, how much the animals drop. The bot needs about 95 seconds for the Gut, 46 for Lamps and 103 for No Number and, since its health was raised, about 90 for Washing with the plain shot. A boss's health and touch are in its file's `make()`; what its blows do is beside each blow.
 2. **A loop between the branches.** The best place: the lamp room's floor (`roost`, about x 28 to 31) lies over the Face on the map. Make a shaft down into `face` (its map would grow from 17 to 27 high), closed until the lamp mother is dead. With the glove it would then be a second way to both. Bosses shut doors, not holes, so `World.shut` must learn to close `u` and `d` exits first.
-3. **The phone version on real phones**: see [The game on phones](#the-game-on-phones). It is built and tested in a browser, but no phone has run it. The same light copy would also serve weak desktops, if the owner wants that (rule 3).
+3. **The phone version on real phones**: see [The game on phones](#the-game-on-phones). It is built, published and tested in a browser, but at the time of writing no phone had run it. The same light copy would also serve weak desktops, if the owner wants that (rule 3).
 4. **Parts 3 to 9**, whose text is written in `script.md`: the house, the ward, the workings, power, Signals, Level Six, and the pad again with its clock. `STORY.md` says what must be learned where. The kit already has the lab, medical, quarters, greenhouse and control-room pieces for them.
 5. **Sound.** There is none at all, no music and no effects. `STORY.md` relies on it in places (the speaker, the calls).
 6. An ending that uses `certificate` (the figures always come to 212); now the game stops after the fourth boss with *End of part two*.

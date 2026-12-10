@@ -2,7 +2,8 @@
 //   node tools/light/phone_test.mjs <page address, or the folder of the build> <folder for pictures> [script.mjs]
 // CHIP=high,low is the LUID of the graphics chip to use (the weak one in the processor is nearer to a phone's);
 // AT=store:35:3 begins there with everything found; SLOW=4 makes the processor four times slower; FORM=etc2 hands it the
-// phones' pictures (drawn by the processor, so very slowly: for the look of it only); LOUD=1 prints all it says.
+// phones' pictures (drawn by the processor, so very slowly: for the look of it only); LOUD=1 prints all it says;
+// DESK=1 is a PC's browser instead, 1600 by 900, with p.key(code, key, ms) for its keyboard.
 // The script is a module whose default export is async (p) => {...}; see phone_play.mjs. No profile of yours is used.
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
@@ -69,10 +70,12 @@ async function done(code) {                              // the browser's folder
   process.exit(code);
 }
 await send("Runtime.enable"); await send("Page.enable"); await send("Inspector.enable");
-await send("Emulation.setDeviceMetricsOverride", { width: 915, height: 412, deviceScaleFactor: +(process.env.DPR ?? 2.625), mobile: true,
+const desk = !!process.env.DESK;
+if (desk) await send("Emulation.setDeviceMetricsOverride", { width: 1600, height: 900, deviceScaleFactor: +(process.env.DPR ?? 1), mobile: false });
+else await send("Emulation.setDeviceMetricsOverride", { width: 915, height: 412, deviceScaleFactor: +(process.env.DPR ?? 2.625), mobile: true,
   screenOrientation: { type: "landscapePrimary", angle: 90 } });
-await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
-await send("Emulation.setUserAgentOverride", { userAgent: "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36", platform: "Linux armv8l" });
+if (!desk) await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
+if (!desk) await send("Emulation.setUserAgentOverride", { userAgent: "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36", platform: "Linux armv8l" });
 if (process.env.SLOW) await send("Emulation.setCPUThrottlingRate", { rate: +process.env.SLOW });
 let shots = 0;
 const fingers = new Map();
@@ -93,6 +96,10 @@ const p = {
   down: async (i, x, y) => { fingers.set(i, [x, y]); await touch("touchStart"); },
   move: async (i, x, y) => { fingers.set(i, [x, y]); await touch("touchMove"); },
   up: async (i) => { fingers.delete(i); await touch(fingers.size ? "touchMove" : "touchEnd"); },   // an end lifts them all
+  key: async (code, key, ms = 90) => {
+    const k = { code, key, windowsVirtualKeyCode: { Space: 32, ArrowRight: 39, ArrowLeft: 37, ArrowUp: 38, Enter: 13, Tab: 9 }[code] ?? key.toUpperCase().charCodeAt(0) };
+    await send("Input.dispatchKeyEvent", { type: "rawKeyDown", ...k }); await sleep(ms); await send("Input.dispatchKeyEvent", { type: "keyUp", ...k });
+  },
   tap: async (x, y, ms = 90) => { await p.down(9, x, y); await sleep(ms); await p.up(9); },
   fps: async (ms = 3000) => p.eval(`new Promise(r=>{let n=0,w=0,l=performance.now();const t=l;(function f(){const q=performance.now();w=Math.max(w,q-l);l=q;n++;if(q-t>${ms})r(Math.round(n*1000/(q-t))+" frames a second, longest "+Math.round(w)+" ms");else requestAnimationFrame(f)})()})`),
   until: async (re, s = 120) => { const t = Date.now(); while (Date.now() - t < s * 1000) { if (log.some((l) => re.test(l))) return (Date.now() - t) / 1000; await sleep(200); } return -1; },

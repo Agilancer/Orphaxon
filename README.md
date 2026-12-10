@@ -8,14 +8,18 @@ Two parts can be played: **the line**, five rooms from the landing pad to the la
 
 ## Play it
 
+**On a phone, or in any browser:** https://agilancer.github.io/Orphaxon/. This is the whole game with smaller pictures and controls for the thumbs. It fetches about 130 MB at the start and 46 MB more at the lift to Level Four. Hold a phone on its side.
+
+**The full game, for PC, with every picture at 8K:** get this repository and Godot 4.7.2, then
+
 ```
 godot --path . --import
 godot --path .
 ```
 
-Godot 4.7.2. The first import takes about twelve minutes and fills `.godot/` with 28 GB, because every picture is 8192 × 8192. The game wants a graphics card with 8 GB or more, and takes about a minute to read an area in.
+The first import takes about twelve minutes and fills `.godot/` with 28 GB, because every picture is 8192 × 8192. The game wants a graphics card with 8 GB or more, and takes about a minute to read an area in.
 
-**On a phone, or in any browser:** `python tools/phone_build.py <godot>` makes a light copy of the whole game in `build/phone`, with smaller pictures and controls for the thumbs. The 8K originals stay as they are. HANDOFF.md says how it works. The public page, https://agilancer.github.io/Orphaxon/, is still the early test area until that copy is put there.
+The PC game never uses the smaller pictures. They are made from the 8K ones by `python tools/phone_build.py <godot>`, in a folder of their own; HANDOFF.md says how.
 
 ## Controls
 

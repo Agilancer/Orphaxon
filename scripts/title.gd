@@ -179,6 +179,7 @@ func _input(e: InputEvent) -> void:
 			_choice = 1 if e.position.y > _prompts[1].position.y else 0
 	if key or button or point:
 		started = true
+		Packs.no_note()
 		get_viewport().set_input_as_handled()
 
 

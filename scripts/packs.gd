@@ -51,6 +51,12 @@ static func whole_screen() -> void:
 			.then(() => screen.orientation?.lock?.("landscape")).catch(() => {})""", true)
 
 
+## The page's word to who comes with a PC (tools/phone_build.py) is for the title only.
+static func no_note() -> void:
+	if light() and OS.has_feature("web"):
+		JavaScriptBridge.eval("document.getElementById('pc')?.remove()", true)
+
+
 ## The noise the light copy's shaders read (tools/light).
 static func noise() -> void:
 	if not light():
