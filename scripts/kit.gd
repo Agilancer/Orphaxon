@@ -14,6 +14,8 @@ static func path_of(sheet: String) -> String:
 
 ## Starts loading sheets beside the game, so the title can stand while they come.
 static func ask(sheets: Array) -> void:
+	if not OS.has_feature("threads"):              # a browser's copy has none: arrived() takes them in one at a time
+		return
 	for s: String in sheets:
 		if not _scenes.has(s):
 			ResourceLoader.load_threaded_request(path_of(s))
@@ -22,6 +24,14 @@ static func ask(sheets: Array) -> void:
 ## How much of what was asked for is here, 0 to 1. It takes in whatever has arrived.
 static func arrived(sheets: Array) -> float:
 	var got := 0.0
+	if not OS.has_feature("threads"):
+		for s: String in sheets:
+			if not _scenes.has(s):
+				_take(s, load(path_of(s)))
+				break
+		for s: String in sheets:
+			got += 1.0 if _scenes.has(s) else 0.0
+		return got / maxf(1.0, sheets.size())
 	for s: String in sheets:
 		if _scenes.has(s):
 			got += 1.0

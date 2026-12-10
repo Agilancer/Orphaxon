@@ -576,7 +576,7 @@ func _process(delta: float) -> void:
 		if _got_t > 9.0:
 			_turn()
 	if _line.visible:
-		var k := Kit.arrived(World.sheets_now)
+		var k := Packs.part * 0.75 if Packs.part < 1.0 else Kit.arrived(World.sheets_now)
 		_line.size = Vector2(_root.size.x * 0.22 * k, 2.0)
 		_line.position = Vector2(_root.size.x * 0.39, _root.size.y * 0.9)
 	if map_up:

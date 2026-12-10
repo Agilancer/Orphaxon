@@ -137,6 +137,8 @@ func build(id: String) -> void:
 	var r := Room.read(id)
 	rooms[id] = r
 	_furnish(r)
+	if Pace.plain:
+		Pace.dim(r)
 
 
 func _lights() -> void:
@@ -188,7 +190,7 @@ func _lights() -> void:
 	_fill.rotation_degrees = Vector3(-34.0, -28.0, 0.0)
 	_fill.light_specular = 0.3
 	add_child(_fill)
-	RenderingServer.directional_shadow_atlas_set_size(4096, true)
+	RenderingServer.directional_shadow_atlas_set_size(2048 if Packs.light() else 4096, true)
 	_rim = DirectionalLight3D.new()                        # on him alone, from behind and above
 	_rim.rotation_degrees = Vector3(-38.0, 172.0, 0.0)
 	_rim.light_color = Color(0.7, 0.86, 1.0)
@@ -619,6 +621,7 @@ func _bring(which: String) -> void:
 	_spots = []
 	await get_tree().process_frame
 	area = which
+	await Packs.fetch(which, self)
 	var need := World.sheets(which)
 	Room.forget()
 	sheets_now = need
@@ -707,6 +710,24 @@ func begin(anew: bool) -> void:
 	await hud.fade(0.0, 1.6 if anew else 0.5)
 	playing = true
 	busy = false
+
+
+## Straight to a place with everything he can find, for the tests: "store:35:3".
+func visit(where: String) -> void:
+	var p := where.split(":")
+	state = fresh()
+	for k: String in Thing.Pickup.BY_HAND:
+		state.gear[k] = true
+	state.charge = true
+	state.missiles = 10
+	state.missiles_most = 10
+	await _bring(area_of(p[0]))
+	player.outfit(state)
+	_go_to(p[0], Vector2(float(p[1]), float(p[2])))
+	hud.show_play(true)
+	await hud.fade(0.0, 0.3)
+	playing = true
+	print("PHONE at ", where)
 
 
 ## Puts a room's blocks and doors as `state` says they are.

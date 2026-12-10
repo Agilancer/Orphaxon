@@ -1,0 +1,94 @@
+// Opens the phone build in a browser of its own, set up as a phone lying on its side, and drives it with fingers:
+//   node tools/light/phone_test.mjs <page address, or the folder of the build> <folder for pictures> [script.mjs]
+// CHIP=high,low is the LUID of the graphics chip to use (the weak one in the processor is nearer to a phone's);
+// AT=store:35:3 begins there with everything found; SLOW=4 makes the processor four times slower; FORM=etc2 hands it the
+// phones' pictures; LOUD=1 prints all it says.
+// The script is a module whose default export is async (p) => {...}; see phone_play.mjs. No profile of yours is used.
+import { spawn } from "node:child_process";
+import { createServer } from "node:http";
+import { mkdtempSync, mkdirSync, writeFileSync, existsSync, readFileSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const [, , where, out, script] = process.argv;
+let page = where;
+if (!where.startsWith("http")) {
+  const kind = { html: "text/html", js: "text/javascript", wasm: "application/wasm", png: "image/png", json: "application/json" };
+  const s = createServer((q, r) => {
+    const f = join(where, new URL(q.url, "http://x").pathname.slice(1) || "index.html");
+    if (!existsSync(f) || statSync(f).isDirectory()) { r.writeHead(404).end(); return; }
+    let b = readFileSync(f);
+    if (f.endsWith("index.html") && process.env.AT) b = Buffer.from(b.toString().replace('"args":[]', `"args":["--","--at=${process.env.AT}"${(process.env.SAY ?? "").split(" ").filter(Boolean).map((x) => `,"${x}"`).join("")}]`));
+    r.writeHead(200, { "Content-Type": kind[f.split(".").pop()] ?? "application/octet-stream", "Content-Length": b.length }).end(b);
+  });
+  await new Promise((ok) => s.listen(0, "127.0.0.1", ok));
+  page = `http://127.0.0.1:${s.address().port}/index.html`;
+}
+const exe = [process.env.CHROME, "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"].find((f) => f && existsSync(f));
+mkdirSync(out, { recursive: true });
+const port = 9333;
+const dir = mkdtempSync(join(tmpdir(), "phone-"));
+const b = spawn(exe, ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, "--no-first-run",
+  `--use-angle=${process.env.ANGLE ?? "d3d11"}`, "--enable-gpu", ...(process.env.CHIP ? [`--use-adapter-luid=${process.env.CHIP}`] : []), "--ignore-gpu-blocklist", "--mute-audio", "--window-size=915,412", "about:blank"], { stdio: "ignore" });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let tab;
+for (let i = 0; i < 60 && !tab; i++) {
+  await sleep(250);
+  try { tab = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page"); } catch {}
+}
+const ws = new WebSocket(tab.webSocketDebuggerUrl);
+await new Promise((r) => ws.addEventListener("open", r));
+let id = 0;
+const wait = new Map();
+const log = [];
+ws.addEventListener("message", (m) => {
+  const d = JSON.parse(m.data);
+  if (d.id) { wait.get(d.id)?.(d); wait.delete(d.id); return; }
+  if (d.method === "Runtime.consoleAPICalled") {
+    const s = d.params.args.map((a) => a.value ?? a.description ?? "").join(" ");
+    log.push(s);
+    if (process.env.LOUD || /error|warn|LIGHT|FPS/i.test(s)) console.log("  |", s.slice(0, 400));
+  }
+  if (d.method === "Inspector.targetCrashed") { console.log("THE PAGE CRASHED"); done(1); }
+});
+const send = (method, params = {}) => new Promise((r) => { const n = ++id; wait.set(n, r); ws.send(JSON.stringify({ id: n, method, params })); });
+function done(code) { try { b.kill(); } catch {} process.exit(code); }
+await send("Runtime.enable"); await send("Page.enable"); await send("Inspector.enable");
+await send("Emulation.setDeviceMetricsOverride", { width: 915, height: 412, deviceScaleFactor: +(process.env.DPR ?? 2.625), mobile: true,
+  screenOrientation: { type: "landscapePrimary", angle: 90 } });
+await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
+await send("Emulation.setUserAgentOverride", { userAgent: "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36", platform: "Linux armv8l" });
+if (process.env.SLOW) await send("Emulation.setCPUThrottlingRate", { rate: +process.env.SLOW });
+let shots = 0;
+const fingers = new Map();
+const touch = (type) => send("Input.dispatchTouchEvent", { type, touchPoints: [...fingers].map(([i, [x, y]]) => ({ x, y, id: i })) });
+const p = {
+  sleep, log, send,
+  eval: async (e) => {
+    const r = (await send("Runtime.evaluate", { expression: e, awaitPromise: true, returnByValue: true })).result;
+    if (r?.exceptionDetails) console.log("eval:", r.exceptionDetails.exception?.description ?? r.exceptionDetails.text);
+    return r?.result?.value;
+  },
+  shot: async (name) => {
+    const r = await send("Page.captureScreenshot", { format: "jpeg", quality: 88 });
+    const f = join(out, String(shots++).padStart(2, "0") + "_" + name + ".jpg");
+    writeFileSync(f, Buffer.from(r.result.data, "base64"));
+    return f;
+  },
+  down: async (i, x, y) => { fingers.set(i, [x, y]); await touch("touchStart"); },
+  move: async (i, x, y) => { fingers.set(i, [x, y]); await touch("touchMove"); },
+  up: async (i) => { fingers.delete(i); await touch("touchEnd"); },
+  tap: async (x, y, ms = 90) => { await p.down(9, x, y); await sleep(ms); await p.up(9); },
+  fps: async (ms = 3000) => p.eval(`new Promise(r=>{let n=0,w=0,l=performance.now();const t=l;(function f(){const q=performance.now();w=Math.max(w,q-l);l=q;n++;if(q-t>${ms})r(Math.round(n*1000/(q-t))+" frames a second, longest "+Math.round(w)+" ms");else requestAnimationFrame(f)})()})`),
+  until: async (re, s = 120) => { const t = Date.now(); while (Date.now() - t < s * 1000) { if (log.some((l) => re.test(l))) return (Date.now() - t) / 1000; await sleep(200); } return -1; },
+};
+const t0 = Date.now();
+await send("Page.navigate", { url: page });
+try {
+  await (await import(pathToFileURL(resolve(script ?? "tools/light/phone_play.mjs")).href)).default(p);
+} catch (e) { console.log("FAIL", e); }
+writeFileSync(join(out, "console.txt"), log.join("\n"));
+console.log(`done in ${Math.round((Date.now() - t0) / 1000)} s`);
+done(0);
