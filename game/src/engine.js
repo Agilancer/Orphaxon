@@ -1,0 +1,52 @@
+// The engine: a picture 640 x 360 brought up to the screen in whole pixels, a clock of sixty steps a second, the
+// pictures, and the hands (keys, a gamepad, thumbs on glass). Nothing here knows what game it is.
+export const VW = 640, VH = 360;
+export const clamp = (v, a, b) => (v < a ? a : v > b ? b : v), lerp = (a, b, t) => a + (b - a) * t, sign = (v) => (v < 0 ? -1 : 1);
+let seed = (Math.random() * 1e9) | 0; export const setSeed = (s) => (seed = s | 0);
+export const rnd = (a = 1, b) => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), seed | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); const v = ((t ^ (t >>> 14)) >>> 0) / 4294967296; return b === undefined ? v * a : a + (b - a) * v; }, chance = (p) => rnd() < p, pickOf = (l) => l[Math.floor(rnd(l.length))];
+export const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; return [c, x]; };
+const out = document.getElementById('c'), octx = out.getContext('2d', { alpha: false }); export const [low, g] = canvas(VW, VH); let mid = null, mctx = null;
+export const view = { x: 0, y: 0, k: 1, dpr: 1 };
+function fit() { const dpr = Math.min(window.devicePixelRatio || 1, 3), W = innerWidth * dpr, H = innerHeight * dpr, k = Math.min(W / VW, H / VH), kk = k >= 1 && k % 1 < 0.04 ? Math.floor(k) : k; out.width = Math.round(VW * kk); out.height = Math.round(VH * kk); out.style.width = out.width / dpr + 'px'; out.style.height = out.height / dpr + 'px'; view.k = kk / dpr; view.dpr = dpr; view.x = (innerWidth - out.width / dpr) / 2; view.y = (innerHeight - out.height / dpr) / 2; const n = Math.ceil(kk); if (kk % 1 && n > 1) [mid, mctx] = canvas(VW * n, VH * n); else mid = mctx = null; }
+addEventListener('resize', fit); fit();
+// whole pixels first, then (only if the screen is no whole multiple) one smooth step down
+export function present() { if (mid) { mctx.imageSmoothingEnabled = false; mctx.drawImage(low, 0, 0, mid.width, mid.height); octx.imageSmoothingEnabled = true; octx.drawImage(mid, 0, 0, out.width, out.height); } else { octx.imageSmoothingEnabled = false; octx.drawImage(low, 0, 0, out.width, out.height); } }
+
+// ---------------------------------------------------------------- pictures
+export const A = {}; const loads = new Map();
+export const image = (src) => { if (!loads.has(src)) loads.set(src, new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { loads.delete(src); no(new Error('could not load ' + src)); }; i.src = 'assets/' + src; })); return loads.get(src); };
+export const data = (f) => fetch('assets/' + f).then((r) => { if (!r.ok) throw new Error('could not load ' + f); return r.json(); });
+const tint = (img, col) => { const [c, x] = canvas(img.width, img.height); x.drawImage(img, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height); return c; };
+export async function atlas(n) { if (A[n]) return A[n]; const [d, img] = await Promise.all([data(n + '.json'), image(n + '.png')]); const a = { img, ...d, tints: {} }; a.tint = (c) => a.tints[c] || (a.tints[c] = tint(img, c)); return (A[n] = a); }
+export const has = (a, clip) => !!A[a].clips[clip];
+// draw a frame by the place of its feet. o: flip, tint colour, up [nx, ny] the way its back points (quarter turns only)
+export function spr(a, clip, i, x, y, o = {}) { const S = A[a], n = S.clips[clip]; if (!n) return; const f = S.frames[clip + '.' + ((((i | 0) % n) + n) % n)]; x = Math.round(x); y = Math.round(y); const im = o.tint ? S.tint(o.tint) : S.img; if (o.up) { const [nx, ny] = o.up, s = o.flip ? -1 : 1; g.save(); g.transform(-ny * s, nx * s, -nx, -ny, x, y); g.drawImage(im, f[0], f[1], f[2], f[3], -f[4], -f[5], f[2], f[3]); g.restore(); } else if (o.flip) { g.save(); g.transform(-1, 0, 0, 1, x, y); g.drawImage(im, f[0], f[1], f[2], f[3], -f[4], -f[5], f[2], f[3]); g.restore(); } else g.drawImage(im, f[0], f[1], f[2], f[3], x - f[4], y - f[5], f[2], f[3]); return f; }
+export const frameOf = (a, clip, i) => { const S = A[a], n = S.clips[clip] || 1; return S.frames[clip + '.' + ((((i | 0) % n) + n) % n)]; };
+
+// light, in rings: each step of it a hard edge broken by a dither, so that glow is pixels too
+const BAY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], glows = new Map(); export const COL = { gold: [255, 176, 70], ember: [255, 96, 24], teal: [50, 220, 210], pink: [250, 90, 190], red: [240, 40, 50], violet: [160, 90, 250], acid: [140, 230, 50], dark: [0, 0, 0] };
+export function glow(col, r) { r = Math.max(8, Math.round(r / 8) * 8); const k = col + r; let c = glows.get(k); if (c) return c; const [cv, x] = canvas(r * 2, r * 2), d = x.createImageData(r * 2, r * 2), [R, G, B] = COL[col]; for (let j = 0; j < r * 2; j++) for (let i = 0; i < r * 2; i++) { const v = clamp(1 - Math.hypot(i + 0.5 - r, j + 0.5 - r) / r, 0, 1), q = Math.floor(v * v * 0.9 * 6 + v * 1.2 + (BAY[((j & 3) << 2) | (i & 3)] + 0.5) / 16) / 7, n = (j * r * 2 + i) * 4; d.data[n] = R; d.data[n + 1] = G; d.data[n + 2] = B; d.data[n + 3] = clamp(q, 0, 1) * (col === 'dark' ? 255 : 118); } x.putImageData(d, 0, 0); glows.set(k, cv); return cv; }
+
+// ---------------------------------------------------------------- hands
+const KEYS = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', Space: 'jump', KeyK: 'jump', KeyZ: 'jump', KeyJ: 'fire', KeyX: 'fire', KeyI: 'missile', KeyV: 'missile', KeyL: 'dash', ShiftLeft: 'dash', ShiftRight: 'dash', KeyC: 'dash', KeyU: 'melee', KeyF: 'melee', KeyQ: 'lock', KeyE: 'use', Enter: 'start', Escape: 'start', KeyP: 'start', KeyM: 'map', Tab: 'map' };
+const down = {}, pad = {}, touch = {}, force = {}; export const input = { now: {}, was: {}, any: false, touch: !!window.matchMedia?.('(pointer: coarse)').matches, pad: false, force };
+export const held = (k) => !!input.now[k], latch = new Set(), fresh = (k) => !!input.now[k] && !input.was[k], hit = (k) => latch.has(k) || fresh(k), let_go = (k) => !input.now[k] && !!input.was[k];
+const firsts = []; export const onFirst = (f) => firsts.push(f); const first = () => { while (firsts.length) firsts.pop()(); };
+addEventListener('keydown', (e) => { const k = KEYS[e.code]; if (e.ctrlKey || e.metaKey || e.altKey) return; first(); if (!e.repeat) input.any = true; if (k) { e.preventDefault(); down[k] = true; input.touch = input.pad = false; } }); addEventListener('keyup', (e) => { const k = KEYS[e.code]; if (k) down[k] = false; }); addEventListener('blur', () => { for (const k in down) down[k] = false; input.blur = true; });
+// thumbs: the left makes a stick wherever it lands; the right has its buttons
+export const BTN = [['jump', 590, 312, 27], ['fire', 532, 326, 25], ['dash', 604, 252, 20], ['missile', 548, 268, 20], ['melee', 494, 288, 20], ['start', 616, 20, 13], ['map', 584, 20, 13]]; const fingers = new Map(); export const stick = { on: false, x: 0, y: 0, dx: 0, dy: 0 };
+const at = (t) => [(t.clientX - view.x) / view.k, (t.clientY - view.y) / view.k];
+export const taps = [];
+const press = (e) => { e.preventDefault(); first(); input.any = true; input.touch = true; for (const t of e.changedTouches) { const [x, y] = at(t); taps.push([x, y]); let b = null, bd = 1e9; for (const q of BTN) { const d = Math.hypot(x - q[1], y - q[2]); if (d < q[3] + 11 && d < bd) { b = q[0]; bd = d; } } if (b) fingers.set(t.identifier, { b }); else if (x < 330 && !stick.on) { stick.on = true; stick.x = x; stick.y = y; stick.dx = stick.dy = 0; fingers.set(t.identifier, { s: 1 }); } else fingers.set(t.identifier, {}); } read(); };
+const drag = (e) => { e.preventDefault(); for (const t of e.changedTouches) { const f = fingers.get(t.identifier); if (f?.s) { const [x, y] = at(t); let dx = x - stick.x, dy = y - stick.y; const d = Math.hypot(dx, dy); if (d > 34) { stick.x += dx * (1 - 34 / d); stick.y += dy * (1 - 34 / d); dx *= 34 / d; dy *= 34 / d; } stick.dx = dx; stick.dy = dy; } } read(); };
+const lift = (e) => { e.preventDefault(); for (const t of e.changedTouches) { if (fingers.get(t.identifier)?.s) { stick.on = false; stick.dx = stick.dy = 0; } fingers.delete(t.identifier); } read(); };
+const way = (o, x, y, dz) => { const d = Math.hypot(x, y); o.left = o.right = o.up = o.down = false; if (d < dz) return; const a = Math.atan2(-y, x) / (Math.PI / 8); o.right = Math.abs(a) < 3; o.left = Math.abs(a) > 5; o.up = a > 1.25 && a < 6.75; o.down = a < -1.25 && a > -6.75; };
+function read() { for (const k in touch) touch[k] = false; way(touch, stick.dx, stick.dy, 9); for (const f of fingers.values()) if (f.b) touch[f.b] = true; }
+for (const [n, f] of [['touchstart', press], ['touchmove', drag], ['touchend', lift], ['touchcancel', lift]]) addEventListener(n, f, { passive: false }); addEventListener('mousedown', (e) => { first(); input.any = true; taps.push(at(e)); });
+const PB = { 0: 'jump', 1: 'dash', 2: 'fire', 3: 'melee', 4: 'missile', 5: 'fire', 6: 'lock', 7: 'dash', 8: 'map', 9: 'start', 12: 'up', 13: 'down', 14: 'left', 15: 'right' };
+export function pollInput() { for (const k in pad) pad[k] = false; const p = [...(navigator.getGamepads?.() || [])].find(Boolean); if (p) { way(pad, p.axes[0] || 0, p.axes[1] || 0, 0.35); let any = false; for (const i in PB) if (p.buttons[i]?.pressed) { pad[PB[i]] = true; any = true; } if (any) { if (!input.padWas) input.any = true; input.pad = true; input.touch = false; first(); } input.padWas = any; } input.was = input.now; const n = (input.now = {}); for (const s of [down, pad, touch, force]) for (const k in s) if (s[k]) n[k] = true; }
+export const rumble = (s = 0.4, w = 0.4, ms = 90) => { if (!input.pad) return; try { [...navigator.getGamepads()].find(Boolean)?.vibrationActuator?.playEffect('dual-rumble', { duration: ms, strongMagnitude: s, weakMagnitude: w }).catch(() => {}); } catch { /* no motor */ } };
+
+// ---------------------------------------------------------------- the clock
+export function run(step, draw) { let last = performance.now(), acc = 0; const S = 1000 / 60, go = (t) => { requestAnimationFrame(go); if (clock.stop) { last = t; return; } acc += Math.min(100, t - last); last = t; let n = 0; while (acc >= S - 1 && n < 5) { pollInput(); step(); acc -= S; n++; } if (n) { if (acc < 0) acc = 0; draw(); present(); } }; requestAnimationFrame(go); }
+export const clock = { stop: false };
