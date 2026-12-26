@@ -1,0 +1,2 @@
+// node tools/sheet.mjs <out.png> <scale>   the small things, laid on a ground, one row a clip
+import { things } from '../art/things.mjs'; import { Img, C } from '../art/px.mjs'; const [out, s] = process.argv.slice(2), L = []; things((k, I) => { const b = I.bounds(); if (b) L.push([k, I.crop(b.x, b.y, b.w, b.h)]); }); let x = 4, y = 4, h = 0; const S = new Img(860, 620); S.rect(0, 0, 860, 620, C('#1c2138')); for (const [k, I] of L) { if (x + I.w > 856) { x = 4; y += h + 4; h = 0; } S.blit(I, x, y); x += I.w + 4; h = Math.max(h, I.h); } S.save(out, +s);

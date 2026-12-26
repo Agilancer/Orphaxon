@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:,"><title>Orphaxon</title>
+<style>
+html,body{margin:0;height:100%;background:#05030b;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;margin:auto;display:block;image-rendering:pixelated;outline:none}
+#e{position:fixed;inset:0;display:none;place-content:center;color:#f4bf4a;font:16px/1.5 system-ui;text-align:center;padding:24px}
+#r{display:none;position:fixed;inset:0;background:#0b0814;color:#f4bf4a;font:600 20px/1.5 system-ui;place-content:center;text-align:center;padding:32px}
+@media (orientation:portrait) and (pointer:coarse){#r{display:grid}}
+</style>
+</head>
+<body><canvas id="c" tabindex="0" aria-label="Orphaxon, an action game"></canvas><div id="e" role="alert"></div><div id="r">Turn your phone sideways to play.</div>
+<script type="module" src="src/main.js"></script></body>
+</html>
