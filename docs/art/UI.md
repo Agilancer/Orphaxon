@@ -10,7 +10,7 @@ The screen belongs to the game. Everything here is small, in a corner, and quiet
 | Rounds | Under it | A shell and a number. Not shown until he has them |
 | Small map | Top right | The room, him, doors, saves |
 | Boss | Bottom, middle | Name, a thin red bar with a mark at each turn. The Heir's has two |
-| A line of words | Top, middle, at y 66 | One at a time. A gold stroke at its left. Never low down: on a phone the thumbs are there |
+| A line of words | Top, middle, at y 66 | One at a time. A gold stroke at its left. Never low down: on a phone the thumbs are there. It waits for a place name to go first |
 | Place name | High in the middle, once, on first arrival | Gold, fades in two seconds |
 
 At a quarter of his strength the number turns red and his breath can be heard. No flashing screen edge.
@@ -22,7 +22,7 @@ pale violet for the rest. On a phone everything is one size bigger.
 
 ## Colour
 
-Panels are `#1a1030` with a violet line. Gold is chosen, teal is health, red is lost. Nothing else.
+Panels are `#1a1030` with a violet line. Gold is chosen, teal is his health, red is what he has lost, and a boss's health. Nothing else.
 
 ## The map
 

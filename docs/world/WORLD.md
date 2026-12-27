@@ -25,19 +25,19 @@ you redraw it. The tables on this page and the next two are written from the sam
 <!-- counts -->
 | Area | Rooms | Screens | Cells | Rounds | Tins | Saves |
 |---|---|---|---|---|---|---|
-| 1. Berth Nine | 12 | 57 | 1 | 2 | 2 | 2 |
+| 1. Berth Nine | 12 | 63 | 1 | 2 | 2 | 2 |
 | 2. The Long Drop | 13 | 57 | 2 | 3 | 2 | 2 |
 | 3. The Lung | 13 | 58 | 1 | 3 | 2 | 2 |
 | 4. The Works | 13 | 56 | 1 | 2 | 2 | 1 |
 | 5. The Tamar | 12 | 49 | 1 | 2 | 2 | 1 |
-| 6. The Quiet | 12 | 56 | 1 | 2 | 2 | 1 |
+| 6. The Quiet | 12 | 52 | 1 | 2 | 2 | 1 |
 | 7. Low Water | 13 | 77 | 1 | 2 | 2 | 2 |
 | 8. The Rendery | 12 | 51 | 1 | 2 | 2 | 2 |
 | 9. The Glare | 12 | 76 | 1 | 2 | 2 | 1 |
 | 10. The Loom | 12 | 73 | 1 | 2 | 2 | 2 |
 | 11. The Creche | 12 | 63 | 1 | 2 | 2 | 1 |
 | 12. The Stump | 7 | 49 | 0 | 0 | 2 | 1 |
-| **All** | 143 | 722 | 12 | 24 | 24 | 18 |
+| **All** | 143 | 724 | 12 | 24 | 24 | 18 |
 <!-- end -->
 
 ## How a first game is likely to go
@@ -80,7 +80,7 @@ It can be done many other ways. The solver finds 247 different sets of bosses th
 
 When the Orphan lets go, the mine starts to close, and he has everything. He climbs the whole of the Long Drop, 21 screens and more,
 against a clock, past every door he has opened. He fell the top six of them in the first five minutes, and now he can fly up all of it. This is
-the reward for all the backtracking. It should take a good player ninety seconds, and be given a hundred and fifty.
+the reward for all the backtracking. It should take a good player ninety seconds, and be given a hundred and fifty. If he left Plumb alive, the Choke is still plugged, and he goes through it as a cord with the clock running.
 
 **Then the pad.** The clock on the screen changes. It says twenty-four hours. There is no hurry now. The people in the line can let go of what they
 were holding. They cannot get to the ship by themselves, and number 55 cannot walk, so nothing moves until he puts his arm under her and picks her

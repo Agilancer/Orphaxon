@@ -24,7 +24,7 @@ export const KEYS = {
   stillshot: { name: 'Stillshot',       lock: 'a fall of water, blood or thread', uses: 'stops a thing dead for five seconds: a step to stand on, and it breaks when cut' },
   ballast:   { name: 'Ballast',         lock: 'deep fluid', uses: 'he walks on the bottom as if it were air; heavier landings' },
   clot:      { name: 'Clot',            lock: 'a brown scab in a floor or wall', uses: 'dropped while unstrung, it swells and bursts' },
-  overrun:   { name: 'Overrun',         lock: 'a wall marked with three worn arrows', uses: 'a run that does not stop: through walls, over floors that fall, through anything soft. Crouch and he keeps it in the cord for four seconds, then lets it go in any of eight directions' },
+  overrun:   { name: 'Overrun',         lock: 'a wall marked with three worn arrows', uses: 'a run that does not stop: through walls, over floors that fall, through anything soft. When he pulls up, the run goes on standing where he left it, for four seconds, as a picture of him. Stepping back into it throws him the way he is moving' },
   shear:     { name: 'Shear',           lock: 'a knot of nerve as thick as a man', uses: 'the second jump becomes a wheel of blades' },
 };
 export const EXTRAS = { echo: { name: 'Echo', uses: 'a pulse that shows hollow stone and hidden doors for three seconds' }, twin: { name: 'The Other End', uses: 'the cut cord joined again: everything he has, at once, until the end' } };
@@ -34,18 +34,18 @@ export const WORDS = { ledge: 'greaves|coils', tall: 'greaves&coils', torn: 'uns
 export const ROOTS_NEEDED = 8; // of ten: any two may be left alive
 
 export const BOSSES = {
-  threnody: { name: 'Threnody',   room: 'L7',  root: 1, gives: 'unstring',  line: 'It has kept the Lung a long time.', arena: [48, 22, 'the west end; the rest is the high grass he walks through first'] },
-  haulback: { name: 'Haulback',   room: 'W7',  root: 1, gives: 'lining',    line: 'Nobody told it the shift ended.', arena: [44, 22, 'the yard between two walls it can hit; the rest is the empty gate'] },
-  magpie:   { name: 'Magpie',     room: 'B6',  root: 1, gives: 'lash',      line: 'It took the part you need to leave.', arena: [52, 40, 'the bowl; the rest is rim'] },
-  plumb:    { name: 'Plumb',      room: 'D5',  root: 1, gives: 'coils',     line: 'They lowered it to find the bottom.', arena: [36, 64, 'a well 36 wide with rock on both sides of it; it narrows to a shaft 5 wide at the bottom'] },
-  manifest: { name: 'Manifest',   room: 'T8',  root: 1, gives: 'roll',     line: 'Everyone aboard is accounted for.', arena: [48, 40, 'the far end of the hold'] },
-  numb:     { name: 'Numb',       room: 'Q7',  root: 1, gives: 'stillshot', line: 'It stopped feeling it years ago.', arena: [60, 30, 'the ice in front of the wall'] },
-  undertow: { name: 'Undertow',   room: 'S6',  root: 1, gives: 'ballast',   line: 'The water was never the trouble.', arena: [120, 40, 'four roofs over 120 tiles; it is 100 long'] },
-  glut:     { name: 'Glut',       room: 'R8',  root: 1, gives: 'clot',      line: 'It has been fed every day for eleven years.', arena: [48, 30, 'the belt; it fills the west end'] },
-  afterimage: { name: 'Afterimage', room: 'G7', root: 1, gives: 'overrun',  line: 'It is where you were.', arena: [40, 22, 'one screen exactly, so both of them are always seen'] },
-  selvedge: { name: 'Selvedge',   room: 'N5',  root: 1, gives: 'shear',     line: 'It only wants to put you back together.', arena: [52, 40, 'the web; 36 after it pulls the room in'] },
-  heir:     { name: 'The Heir',   room: 'C9',  root: 0, gives: 'twin',      line: 'They made another one of you.', arena: [48, 40, 'the nursery floor and two galleries'] },
-  orphan:   { name: 'The Orphan', room: 'O5',  root: 0, gives: 'end',       line: 'It has been holding on for someone.', arena: [60, 40, 'white, with no edge that can be seen'] },
+  threnody: { name: 'Threnody',   room: 'L7',  root: 1, gives: 'unstring',  line: 'It has kept the Lung a long time.', arena: [48, 22, 'the west end; the rest is the high grass he walks through first', 0] },
+  haulback: { name: 'Haulback',   room: 'W7',  root: 1, gives: 'lining',    line: 'Nobody told it the shift ended.', arena: [44, 22, 'the yard between two walls it can hit; east of it, two empty screens of gate', 40] },
+  magpie:   { name: 'Magpie',     room: 'B6',  root: 1, gives: 'lash',      line: 'It took the part you need to leave.', arena: [52, 40, 'the bowl; the rest is rim', 64] },
+  plumb:    { name: 'Plumb',      room: 'D5',  root: 1, gives: 'coils',     line: 'They lowered it to find the bottom.', arena: [36, 64, 'a well 36 wide with rock on both sides of it; it narrows to a shaft 5 wide at the bottom', 22] },
+  manifest: { name: 'Manifest',   room: 'T8',  root: 1, gives: 'roll',     line: 'Everyone aboard is accounted for.', arena: [48, 40, 'the far end of the hold: three bays of 16', 100] },
+  numb:     { name: 'Numb',       room: 'Q7',  root: 1, gives: 'stillshot', line: 'It stopped feeling it years ago.', arena: [60, 30, 'the ice in front of the wall, with three blocks of it standing', 40] },
+  undertow: { name: 'Undertow',   room: 'S6',  root: 1, gives: 'ballast',   line: 'The water was never the trouble.', arena: [120, 40, 'four roofs over 120 tiles; it is 100 long', 60] },
+  glut:     { name: 'Glut',       room: 'R8',  root: 1, gives: 'clot',      line: 'It has been fed every day for eleven years.', arena: [48, 30, 'the belt; it fills the west end', 0] },
+  afterimage: { name: 'Afterimage', room: 'G7', root: 1, gives: 'overrun',  line: 'It is where you were.', arena: [40, 22, 'one screen exactly, so both of them are always seen; then two and a half screens of bare floor to the wall', 60] },
+  selvedge: { name: 'Selvedge',   room: 'N5',  root: 1, gives: 'shear',     line: 'It only wants to put you back together.', arena: [52, 40, 'the web; 36 after it pulls the room in', 90] },
+  heir:     { name: 'The Heir',   room: 'C9',  root: 0, gives: 'twin',      line: 'They made another one of you.', arena: [48, 40, 'the nursery floor and two galleries', 70] },
+  orphan:   { name: 'The Orphan', room: 'O5',  root: 0, gives: 'end',       line: 'It has been holding on for someone.', arena: [38, 22, 'white, with no edge that can be seen; one screen, held still. The rest is the walk up to it', 121] },
 };
 
 // The way a first game is expected to go. It is one of many; solve.mjs checks that it works.
@@ -54,7 +54,7 @@ export const ROUTE = [['First light', ['rounds']], ['Two doors', ['greaves', 'bo
 // ================================================================ 1. BERTH NINE
 area('berth', { n: 1, name: 'Berth Nine', col: '#7d6a9c', boss: 'magpie', idea: 'You are shown what you cannot reach.' });
 room('B1', 'The Pad', 21, 2, 3, 3, 'The ship, facing you. It is where he saves, heals and ends. She comes down past the nest, close enough to see something look up; then it is out of sight, straight overhead.', { save: 1, start: 1, hub: 1 });
-room('B2', 'The Apron', 24, 4, 3, 1, 'Flat, open, one crawler alone. Teaches the shot on something slow.');
+room('B2', 'The Apron', 24, 2, 3, 3, 'Flat and open under a crane arm too high to reach. One crawler alone. Teaches the shot on something slow.');
 room('B3', 'Lift Head', 24, 5, 4, 1, 'A long low gallery under the apron, and a cage at the end of it. It goes down and does not come back up. The one way out until he can jump.');
 room('B4', 'Gantry Foot', 27, 1, 1, 4, 'A tower climbed from ledges just too far apart. He will try it, fail, and remember it.');
 room('B5', 'Gantry Walk', 24, 1, 3, 1, 'Back over his own start, along the crane arm, with stolen metal hung off it.');
@@ -65,7 +65,7 @@ room('B9', 'West Cut', 14, 3, 3, 2, 'Frost creeps in at the left edge. A ledge t
 room('B10', 'East Apron', 28, 4, 3, 1, 'Wreckage gets bigger the further he goes. The first pack of three.');
 room('B11', 'The Ravine', 31, 3, 3, 3, 'The Tamar lies across the far side, whole and dark. Gold knots hang over the gap, and he has nothing to throw.');
 room('B12', 'Under the Pad', 21, 5, 3, 1, 'Below the landing plate: a crawl, the ship ticking overhead, somebody who hid here.', { line: 1, save: 1 });
-door('B1', 'B2'); door('B1', 'B7'); door('B4', 'B3', '', { at: 27, note: 'a hatch at the foot of the tower, so he has seen the tower first' }); door('B2', 'B4'); door('B4', 'B5', 'ledge', { back: '', note: 'the tower' }); door('B5', 'B6', '', { note: 'boss door' }); door('B6', 'B1', 'lash', { at: 22, note: 'a line of gold knots between the nest and the ship' });
+door('B1', 'B2', '', { at: 4 }); door('B1', 'B7', '', { at: 4 }); door('B4', 'B3', '', { at: 27, note: 'a hatch at the foot of the tower, so he has seen the tower first' }); door('B2', 'B4', '', { at: 4 }); door('B5', 'B2', '', { back: 'none', at: 25, note: 'he falls off the arm, and lands where he began' }); door('B4', 'B5', 'ledge', { back: '', note: 'the tower' }); door('B5', 'B6', '', { note: 'boss door' }); door('B6', 'B1', 'lash', { at: 22, note: 'down through the hole it tore, from knot to knot' });
 door('B7', 'B8'); door('B7', 'B9'); door('B4', 'B10'); door('B10', 'B11'); door('B3', 'B12', 'unstring');
 find('cell', 'B12'); find('pack', 'B10', 'unstring', 'inside a fallen pipe'); find('pack', 'B9', 'rounds', 'behind cracked bone by the frost'); find('tin', 'B7'); find('tin', 'B11', 'overrun', 'far lip, after a run across the falling span');
 
@@ -95,7 +95,7 @@ room('L2', 'The Garden', 16, 9, 4, 2, 'The caps lift on the breath in and sink o
 room('L3', 'The Stem', 15, 9, 1, 6, 'The upright. Every room here opens off it.', { hub: 1, hunt: 1 });
 room('L4', 'Spore Loft', 12, 9, 3, 1, 'Pale dust that coughs when it is stepped on. Crawlers above and below at once.');
 room('L5', 'The Aid Post', 10, 9, 2, 2, 'The Marrow Rounds, in a hand that has to be opened. The door out is red.');
-room('L6', 'Gill Hall', 16, 11, 4, 1, 'Curtains of gill to push through. Something stands behind the third.', { hunt: 1 });
+room('L6', 'Gill Hall', 16, 11, 4, 1, 'Curtains of gill to push through. Something stands behind the fourth.', { hunt: 1 });
 room('L7', "Threnody's Bower", 11, 12, 4, 2, 'Threnody. Tall caps, high grass, and a long quiet before it unfolds.', { boss: 'threnody' });
 room('L8', 'Dry Cupboard', 20, 11, 1, 1, 'The only dry room. Somebody lived in it for a while.', { save: 1 });
 room('L9', 'The Bellows', 7, 9, 3, 3, 'The room that does the breathing. Ribs open and shut on an eight second count.', { line: 1, save: 1 });
@@ -104,7 +104,7 @@ room('L11', 'Herbarium', 13, 11, 2, 1, 'Pressed leaves with dates on them, then 
 room('L12', 'Root Cellar', 12, 14, 3, 1, 'Everything the garden has eaten, sorted.');
 room('L13', 'The Canopy', 16, 8, 4, 1, 'Above the caps, out of the air. A clear view back down the way he came.');
 door('D2', 'L1', '', { at: 10 }); door('L1', 'L2'); door('L2', 'L3', '', { at: 10 }); door('L3', 'L4', '', { at: 9 }); door('L4', 'L5', '', { at: 9 }); door('L3', 'L6', '', { at: 11 }); door('L6', 'L8'); door('L3', 'L7', 'rounds', { at: 13, note: 'boss door' }); door('L5', 'L9', 'rounds', { at: 10 }); door('L3', 'L10', '', { at: 14 }); door('L3', 'L11', '', { at: 11 }); door('L3', 'L12', 'unstring', { at: 14 }); door('L2', 'L13', 'tall', { back: '' });
-find('rounds', 'L5'); find('cell', 'L13'); find('pack', 'L9', 'lash', 'between two ribs'); find('pack', 'L3', 'shear', 'a knot at the foot of the stem'); find('pack', 'L6', 'stillshot', 'stop the gill curtain half open'); find('tin', 'L12'); find('tin', 'L8', 'rounds', 'a cracked tile behind the stove', HID); door('L7', 'L12', 'unstring', { at: 13, note: 'the crack at the foot of the wall: how he leaves' });
+find('rounds', 'L5'); find('cell', 'L13'); find('pack', 'L9', 'lash', 'between two ribs'); find('pack', 'L3', 'shear', 'a knot at the foot of the stem'); find('pack', 'L6', 'stillshot', 'stop the gill curtain half open'); find('tin', 'L12'); find('tin', 'L8', 'rounds', 'a cracked tile behind the stove', HID); door('L7', 'L12', 'unstring', { at: 12, note: 'the crack at the foot of the wall: how he leaves' });
 
 // ================================================================ 4. THE WORKS
 area('works', { n: 4, name: 'The Works', col: '#b0592c', boss: 'haulback', idea: 'The machines are still on shift. Learn the count.' });
@@ -120,8 +120,8 @@ room('W9', 'Hot Side', 32, 10, 4, 1, 'The air shakes. It is seventeen seconds lo
 room('W10', 'Slag Bank', 32, 12, 3, 2, 'A lake of it, and stones that go under when stood on.', { heat: 1 });
 room('W11', 'The Flue', 36, 8, 2, 3, 'A chimney with a ship through the top of it.');
 room('W12', 'Quench Tank', 32, 9, 3, 1, 'Cold, black, still. Behind it, one lamp somebody kept filling.');
-room('W13', 'Tap Hole', 28, 14, 4, 1, 'Where the melt was let out. It ran down and set like glass.');
-door('D2', 'W1', 'rounds', { at: 10 }); door('W1', 'W2', '', { at: 10 }); door('W2', 'W3', '', { at: 10 }); door('W3', 'W4', '', { back: 'greaves', at: 8, note: 'the floor drops behind him' }); door('W3', 'W5', '', { at: 11 }); door('W5', 'W6'); door('W3', 'W7', 'unstring', { at: 13, note: 'boss door, through a crack' }); door('W3', 'W8', '', { at: 8 }); door('W3', 'W9', 'lining', { at: 10 }); door('W3', 'W10', 'lining', { at: 12 }); door('W9', 'W11', 'lining', { at: 10 }); door('W9', 'W12', 'unstring', { at: 33 }); door('W7', 'W13', 'lining', { at: 29, note: 'the tap hole Haulback cracked: how he leaves' }); door('W7', 'D5', 'overrun', { at: 13, note: 'the wall it never broke. He does, and it stays broken' }); door('W3', 'W13', 'lining', { back: 'ledge' });
+room('W13', 'Tap Hole', 28, 14, 4, 1, 'Where the melt was let out. It ran down and set like glass, and it is still hot.', { heat: 1 });
+door('D2', 'W1', 'rounds', { at: 10 }); door('W1', 'W2', '', { at: 10 }); door('W2', 'W3', '', { at: 10 }); door('W3', 'W4', '', { back: 'greaves', at: 8, note: 'the floor drops behind him' }); door('W3', 'W5', '', { at: 11 }); door('W5', 'W6'); door('W3', 'W7', 'unstring', { at: 13, note: 'boss door, through a crack' }); door('W3', 'W8', '', { at: 8 }); door('W3', 'W9', 'lining', { at: 10 }); door('W3', 'W10', 'lining', { at: 12 }); door('W9', 'W11', 'lining', { at: 10 }); door('W9', 'W12', 'unstring', { at: 33 }); door('W7', 'W13', 'lining', { at: 28, note: 'the tap hole Haulback cracked: how he leaves' }); door('W7', 'D5', 'overrun', { at: 13, note: 'the wall it never broke. He does, and it stays broken' }); door('W3', 'W13', 'lining', { back: 'ledge' });
 find('greaves', 'W4'); find('cell', 'W12'); find('pack', 'W10', 'lash', 'over the lake'); find('pack', 'W2', 'ledge', 'on the top beam'); find('tin', 'W13'); find('tin', 'W5', 'unstring', 'under the skirt of the belt', HID);
 
 // ================================================================ 5. THE TAMAR
@@ -134,11 +134,11 @@ room('T5', 'The Bridge', 39, 1, 3, 2, 'Everyone is at their station. The map.', 
 room('T6', 'Cold Stores', 36, 5, 3, 1, 'Racks of eighteen, three deep. The Echo is in the last drawer.', { dark: 1 });
 room('T7', 'Engine Well', 41, 3, 1, 4, 'A lift shaft with the lift jammed in it at a slant.', { hub: 1, dark: 1 });
 room('T8', 'Hold Four', 42, 3, 4, 2, 'Manifest. A cargo net the width of the hold, with the crew in it.', { boss: 'manifest' });
-room('T9', 'Reactor', 42, 5, 3, 2, 'The Lance: the arc cutter off the hull crane, and the crane is lying on it. When she rolls, it is not.');
+room('T9', 'Reactor', 42, 5, 3, 2, 'The Lance: the arc cutter off the hull crane. When she rolls, the crane slides off it.');
 room('T10', 'Keel Crawl', 37, 6, 4, 1, 'Between the skins of the ship. Someone went this way with a lamp and stopped.');
 room('T11', 'Broken Keel', 37, 7, 1, 1, 'A hole, and warm air coming up.');
-room('T12', 'Hull Walk', 42, 2, 3, 1, 'Outside, on the plating, in the ash wind. Too steep to stand on until she rolls.');
-door('B11', 'T1', 'lash', { at: 4 }); door('T1', 'T2'); door('T2', 'T3', '', { at: 37 }); door('T3', 'T4', '', { at: 3 }); door('T3', 'T5', '', { at: 2 }); door('T2', 'T6', '', { at: 37 }); door('T2', 'T7', '', { at: 4 }); door('T7', 'T8', '', { at: 4, note: 'boss door' }); door('T7', 'T9', 'roll', { at: 5, note: 'overhead, until she rolls' }); door('T7', 'T10', 'unstring', { at: 6 }); door('T10', 'T11', '', { at: 37 }); door('T5', 'T12', 'roll', { at: 2 }); door('T6', 'T10', 'unstring', { at: 37, hidden: 1, note: 'a hollow floor: the first thing the Echo shows' }); door('T9', 'R3', 'lance', { at: 44, note: 'cut down through the hull' });
+room('T12', 'Hull Walk', 42, 2, 3, 1, 'Outside, on the plating, in the ash wind. The hatch is under a heap of lockers until she rolls.');
+door('B11', 'T1', 'lash', { at: 4 }); door('T1', 'T2'); door('T2', 'T3', '', { at: 37 }); door('T3', 'T4', '', { at: 3 }); door('T3', 'T5', '', { at: 2 }); door('T2', 'T6', '', { at: 37 }); door('T2', 'T7', '', { at: 4 }); door('T7', 'T8', '', { at: 4, note: 'boss door' }); door('T8', 'T9', 'roll', { at: 42 + 2, note: 'a hatch under the cargo, clear when she rolls: how he leaves' }); door('T7', 'T9', 'roll', { at: 5, note: 'the lift is jammed against it until she rolls' }); door('T7', 'T10', 'unstring', { at: 6 }); door('T10', 'T11', '', { at: 37 }); door('T5', 'T12', 'roll', { at: 2 }); door('T6', 'T10', 'unstring', { at: 37, hidden: 1, note: 'a hollow floor: the first thing the Echo shows' }); door('T9', 'R3', 'lance', { at: 44, note: 'cut down through the hull' });
 door('T11', 'W11', '', { back: 'coils', note: 'a chimney: a drop, or a climb by kicking' });
 find('lance', 'T9'); find('echo', 'T6'); find('cell', 'T12', 'ledge'); find('pack', 'T10', 'clot', 'between the skins', HID); find('pack', 'T7', 'coils', 'top of the well'); find('tin', 'T3'); find('tin', 'T5', 'lance', 'in the chart safe');
 
@@ -150,7 +150,7 @@ room('Q3', 'Breath Shaft', 6, 2, 1, 5, 'A shaft hung with ice. Ice falls where h
 room('Q4', 'Listening Post', 4, 2, 2, 1, 'Headphones on a chair. The map.', { map: 1 });
 room('Q5', 'The Sleepers', 3, 3, 3, 2, 'They lay down in rows, to be out of the way.', { cold: 1 });
 room('Q6', 'Black Ice', 7, 5, 3, 1, 'No grip and a long view. Everything that starts moving here keeps moving.', { cold: 1 });
-room('Q7', 'The Deaf Ground', 1, 5, 5, 2, 'Numb. It does not hear, it does not hurt, and it is between him and the wall.', { boss: 'numb' });
+room('Q7', 'The Deaf Ground', 3, 5, 3, 2, 'Numb. It does not hear, it does not hurt, and it is between him and the wall.', { boss: 'numb' });
 room('Q8', 'Warm Room', 7, 4, 1, 1, 'A stove, still going. Nobody should have been able to do that.', { save: 1 });
 room('Q9', 'Meltwater', 7, 6, 2, 3, 'The one place it thaws. It goes down into green light.', { cold: 1 });
 room('Q10', 'The Cairn', 2, 2, 2, 1, 'Stones piled by hand over something, a long time before there was a mine.');
@@ -210,7 +210,7 @@ room('G10', 'The Furnace Glass', 29, 19, 4, 1, 'Where the melt from above went i
 room('G11', 'The Run', 26, 20, 8, 1, 'Eight screens dead straight, and three worn arrows on the wall at the end.');
 room('G12', 'The Lens', 35, 20, 3, 2, 'One perfect eye the size of a room, and something pressed against the other side.');
 door('D11', 'G1', '', { at: 18 }); door('G1', 'G2', '', { at: 18 }); door('G2', 'G3', '', { at: 17 }); door('G3', 'G4', '', { at: 16 }); door('G3', 'G5', '', { at: 19 }); door('G3', 'G6', '', { at: 16 }); door('G3', 'G7', 'lash|coils', { at: 18, note: 'boss door, across the open well' }); door('G3', 'G8', '', { at: 15 }); door('G6', 'G9', '', { at: 16 }); door('G7', 'G9', 'overrun', { at: 17, note: 'through the wall: how he leaves' }); door('R10', 'G9', '', { back: 'none', at: 15, note: 'the bottom of the slide' }); door('G2', 'G10', 'clot', { at: 30 }); door('G3', 'G11', '', { at: 20 }); door('G11', 'D11', 'overrun', { at: 20 }); door('G3', 'G12', 'lance', { at: 20 });
-door('W13', 'G4', '', { back: 'ledge', at: 31, note: 'down the run of glass' });
+door('W13', 'G4', '', { back: 'lining&ledge', at: 31, note: 'down the run of glass; hot, coming back up' });
 find('cell', 'G10', 'lining', 'still hot after eleven years'); find('pack', 'G12'); find('pack', 'G9', 'overrun', 'cross before it finishes breaking'); find('tin', 'G4', 'lance', 'inside a block'); find('tin', 'G11', '', 'in the hand of the last one who ran at that wall');
 
 // ================================================================ 10. THE LOOM

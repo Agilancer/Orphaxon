@@ -63,7 +63,7 @@ takes four quick shots or one held one. The figures for the 28 not made yet are 
 | | Dial | What it is | What it does | What it asks | Answer | Health | Comes apart as |
 |---|---|---|---|---|---|---|---|
 | **Draught** | 3 | Long and thin, flat to the floor. Only its edge shows in lamp light | Slides downhill at his feet. The ship leans, so it always comes from one side | Know which way is down | Jump, and shoot behind you | 18 | long bones, skin |
-| **Bunk** | 2 | A bed on the wall, made up, with someone still in it | Folds out when he is under it and holds on | Look at what is made up and what is not | Unstring out of it | 36 | rib, cloth, meat |
+| **Bunk** | 2 | A bed on the wall, made up, with someone still in it | Folds out when he is under it and holds on | Look at what is made up and what is not | Five presses of the blade, or Unstring | 36 | rib, cloth, meat |
 | **Stowage** | 2 | A cargo net with arms through it, on a trolley rail | Slides downhill as the ship leans and fills the way like a door. What touches it is held | Get past, or bring it down | Shoot the hook it hangs by, or slide under as it swings away | 50 | many small pieces, many hands |
 
 ### The Quiet

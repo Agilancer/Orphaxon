@@ -62,11 +62,12 @@ What does have to change, in this order:
 4. **Saves.** `orphaxon-2` holds room, flags and strength. Add rooms seen, finds, tins, pins, dead bosses, and a version number.
 5. **The map screen,** from `design/world.mjs`, with locks marked. Today it is drawn from tiles for five rooms placed by hand.
 6. **Loading ahead.** Fetch the rooms next door while he is in this one, so that no door waits.
-7. **New ground.** The engine has four tiles: air, rock, thin, hurts. The plan needs five more things, each with a test in `moves.mjs`:
+7. **New ground.** The engine has four tiles: air, rock, thin, hurts. The plan needs six more things, each with a test in `moves.mjs`:
 
 | | What it does | First needed |
 |---|---|---|
-| Slope | Up or down one tile in two. Until then a slope is a stair of single tiles | Tamar, Rendery |
+| Slope | Up or down one tile in two, and one in five for the *Tamar*. Until then a slope is a stair of single tiles | Tamar, Rendery |
+| Two floors to one room | A room holds a second set of rows, and a flag says which is in use. When she rolls, five rooms change | T2, T3, T7, T8, T10 |
 | Belt | Moves whatever stands on it, at a speed the room can change | Rendery; the Press Line |
 | Ice | He takes four tiles to stop | The Quiet |
 | Deep fluid | Stops him at the waist. With Ballast he walks in and through it | Low Water |

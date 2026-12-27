@@ -43,7 +43,7 @@ export function gun(Q, a, dir, hot = 0) {
   Q.loft(F, [[4, 2.8, 2.8], [7, 2.8, 2.8]], W(dark, (q, i) => ((q.i * 2) % 1 > 0.5 ? G[hot ? 6 : q.n[2] > 0.5 ? 5 : 3] : U[0])), GR.gun, { m: 14 });
   Q.loft(F, [[6.4, 3.4, 3.1], [7.6, 3.9, 3.5], [L + 2.6, 3.3, 3], [L + 3.6, 2.4, 2.2]], W(plate, (q, i) => (q.i < 0.08 ? V[0] : Math.abs(q.j - 0.75) < 0.055 && q.i > 0.2 && q.i < 0.86 ? U[0] : q.i > 0.9 ? U[1] : i)), GR.gun, { m: 16, e: 0.6 });
   // two tines, dark, with the light held between them
-  Q.ball(F, [0, L + 5.4, 0], [1.3, 3.6, 1.3], stuff(K, { glow: 1, hi: hot ? 6 : 5 }), GR.tine);
+  Q.ball(F, [0, L + 5.4, 0], [1.3, 3.6, 1.3], stuff(K, { glow: 1, hi: hot ? 6 : 4 }), GR.tine);
   for (const s of [-1, 1]) Q.plate(frame(B.at(L + 1.4, s * 2.7, 0), B.X, mul(B.Y, s), B.Z), [[-4, -0.9], [1, -1.2], [6.6, -0.7], [9, -1.8], [6, 1.3], [-3, 1.3]], 1.5, W(plate, (q, i) => (q.a > 6.4 ? G[4] : q.b < -0.3 ? G[3] : i)), GR.tine, { bev: 0.9 });
 }
 export function draw(pose, { hot = 0 } = {}) {

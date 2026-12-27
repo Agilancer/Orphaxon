@@ -43,7 +43,7 @@ built, in Berth Nine, the Long Drop, the Lung, the Works and the Creche.
 | Ramps | `slate`, `dusk`, `iron`; `gold` in lamps; `violet` only in the ship |
 | Light | A low sun behind the planet, almost gone. Red lamps on the masts |
 | Air | Ash, falling slowly to the left |
-| Big things | The ship. The ringed planet. Magpie's nest overhead. The *Tamar* on its side at the right edge |
+| Big things | The ship. The ringed planet. Magpie's nest overhead. The *Tamar*, leaning, at the right edge |
 | Props | Floor numbers, 55 to 212. Gantry. Fallen containers. Pipe ends. Salt, grown up in grey spikes. A handrail worn bright in one place |
 | Sound | Wind on wire. The ship ticking as it cools |
 | Never | Bright purple dusk. Plants |
@@ -57,7 +57,7 @@ built, in Berth Nine, the Long Drop, the Lung, the Works and the Creche.
 | Was | The main lift |
 | Shape | Straight up and down. The room is taller than the eye |
 | Made of | Bolted plate, stained rust below each bolt; cages; chain |
-| Ramps | `iron`, `slate`, `rust`; nerve in `sinew` and `gold` |
+| Ramps | `iron`, `slate`, `rust`; nerve in `sinew` and `bone`; `gold` only on a ganglion |
 | Light | One lamp a landing. Below the Collar the nerve is the only light |
 | Air | Dust going **up** |
 | Big things | The great nerve down the middle, as thick as he is tall by the bottom. Ten roots across the Collar |

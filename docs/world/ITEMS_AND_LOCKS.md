@@ -19,7 +19,7 @@ Each lock looks the same wherever it is met. Each find opens things in three are
 | **Stillshot** | The Quiet, Q7 The Deaf Ground | killing Numb | a fall of water, blood or thread | stops a thing dead for five seconds: a step to stand on, and it breaks when cut |
 | **Ballast** | Low Water, S6 The Basin | killing Undertow | deep fluid | he walks on the bottom as if it were air; heavier landings |
 | **Clot** | The Rendery, R8 The Hopper | killing Glut | a brown scab in a floor or wall | dropped while unstrung, it swells and bursts |
-| **Overrun** | The Glare, G7 The Dark Room | killing Afterimage | a wall marked with three worn arrows | a run that does not stop: through walls, over floors that fall, through anything soft. Crouch and he keeps it in the cord for four seconds, then lets it go in any of eight directions |
+| **Overrun** | The Glare, G7 The Dark Room | killing Afterimage | a wall marked with three worn arrows | a run that does not stop: through walls, over floors that fall, through anything soft. When he pulls up, the run goes on standing where he left it, for four seconds, as a picture of him. Stepping back into it throws him the way he is moving |
 | **Shear** | The Loom, N5 The Frame | killing Selvedge | a knot of nerve as thick as a man | the second jump becomes a wheel of blades |
 <!-- end -->
 
@@ -52,7 +52,7 @@ of the first hole, so nobody is held to one order. Together they open the tops o
 | Unstring | B3-B12, D2-D3, D3-D4, L3-L12, L7-L12, W3-W7, W9-W12, T7-T10, T6-T10, S6-S12, R1-R12, C3-C10 | rounds in B10, tin in W5 | Berth Nine, The Long Drop, The Lung, The Works, The Tamar, Low Water, The Rendery, The Creche |
 | Spring Greaves | B4-B5, B3-D1, L2-L13, W3-W4, W3-W13, B9-Q1, Q4-Q10, Q2-Q12, W13-G4 | rounds in D4, rounds in W2, energy cell in T12, rounds in S3, rounds in C4 | Berth Nine, The Lung, The Works, The Quiet, The Long Drop, The Tamar, Low Water, The Creche |
 | Reactor Coils | B4-B5, B3-D1, D4-D5, D4-D6, L2-L13, W3-W13, T11-W11, B9-Q1, Q4-Q10, Q2-Q12, G3-G7, W13-G4 | rounds in D4, rounds in W2, energy cell in T12, rounds in T7, rounds in S3, rounds in C4 | Berth Nine, The Long Drop, The Lung, The Works, The Tamar, The Quiet, The Glare, Low Water, The Creche |
-| Cinder Lining | W3-W9, W3-W10, W9-W11, W7-W13, W3-W13, Q1-Q2 | rounds in R4, energy cell in G10 | The Works, The Quiet, The Rendery, The Glare |
+| Cinder Lining | W3-W9, W3-W10, W9-W11, W7-W13, W3-W13, Q1-Q2, W13-G4 | rounds in R4, energy cell in G10 | The Works, The Quiet, The Rendery, The Glare |
 | Cord Lash | B6-B1, B11-T1, L10-S1, R3-R5, G3-G7, N3-N5 | rounds in L9, rounds in W10 | Berth Nine, The Lung, The Rendery, The Glare, The Loom, The Works |
 | Lance | D1-D12, T9-R3, G3-G12 | tin in T5, tin in S8, tin in G4, rounds in C7 | The Long Drop, The Tamar, The Glare, Low Water, The Creche |
 | Stillshot | Q3-Q7, Q7-Q5, Q9-L9, S10-S13, D7-N1 | rounds in L6, rounds in Q6 | The Quiet, Low Water, The Long Drop, The Lung |
@@ -142,7 +142,7 @@ Threnody, Magpie and Selvedge have to die, because their finds are needed lower 
 
 ## Nobody can be stuck
 
-`design/solve.mjs` tries every state a player can get into, 1,997 of them, and checks that the end can still be reached from each, and that every
+`design/solve.mjs` tries every state a player can get into, 2,137 of them, and checks that the end can still be reached from each, and that every
 find can still be had. It also checks that no boss can be walked round. If you move a door, run it.
 
 It does **not** know about jumps that are nearly possible, about damage, or about being good at the game. Those are tested by hand and by `reach.mjs`.

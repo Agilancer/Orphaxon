@@ -16,7 +16,7 @@ Where Orphaxon stands, and what to do next. Keep this page true. Change it in th
 
 ## Planned and proved, not built
 
-The rooms (143 in the plan, on 722 screens), nine bosses, 28 foes, ten finds, the map screen, the hunts, the escape and the ending. The world is in `design/world.mjs` and the solver says it is sound.
+The rooms (143 in the plan, on 724 screens), nine bosses, 28 foes, ten finds, the map screen, the hunts, the escape and the ending. The world is in `design/world.mjs` and the solver says it is sound.
 Everything in [docs/](docs/) that is not marked built is a plan.
 
 The present five rooms were made before the plan and do not fit its sizes or doors. They stay until theirs replace them.
@@ -30,7 +30,7 @@ Do one step, check it, show it to the critics, commit it, then the next.
 3. **The Lung, all of it.** Marrow Rounds, Threnody with Unstring, the breath. After this the first hour is real.
 4. **The Works.** Spring Greaves, Haulback with the Lining.
 5. **Magpie and Plumb.** Now every early find works, and the first loop closes.
-6. **The *Tamar*, the Quiet, Low Water,** in any order. The first hunt comes with the Lung and the full one with the *Tamar*.
+6. **The *Tamar*, the Quiet, Low Water,** in any order. The first hunt comes with the *Tamar*. In the Lung it only stands and is gone.
 7. **The Rendery, the Glare, the Loom.**
 8. **The Creche, the Stump, the way out, the pad.**
 9. Tins, names, map pins, settings, sound for every area.

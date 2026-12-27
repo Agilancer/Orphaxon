@@ -18,7 +18,7 @@ finds not built yet.
 | Wall kick (Coils) | between two walls | the walls 4 or 5 tiles apart |
 | Unstrung | half his run | fits **1** |
 | Lash | reach 9 tiles, swing 7 | |
-| Overrun | 6 px a step after two screens of clear run. Crouch to keep it, for four seconds; it goes through one door with him | |
+| Overrun | 6 px a step after two screens of clear run. When he pulls up, the run stays standing for four seconds. Stepping back into it throws him the way he is moving, and ends his jumps until he lands | thrown **16 across** or **9 up** |
 
 Also: 6 steps of grace after walking off an edge, a jump pressed 7 steps early still counts, slide passes under 2 tiles, drop through thin floors with down
 and jump. `node game/tools/jumps.mjs` measures the numbers in brackets again.
@@ -35,20 +35,25 @@ with it.
 | Bare shaft, Coils | smooth walls **5 apart**, at least 11 high, nothing to stand on | wider and he cannot kick across |
 | Gap, Lash | at least **24** across, a ganglion every 7 | 19.17 without the Greaves |
 | Crack, Unstring | **1** high, 3 long or more | he needs 2 to slide |
-| Hot or cold | longer than 4 seconds at a run: **40 tiles** or more | without the Lining he has 4 seconds |
+| Gap, Lash or Coils (the Dark Room only) | **17 or 18** across | the Greaves with a dash reach about 16; the Coils with a dash 19.17 |
+| Hot or cold | **64 tiles** or more | without the Lining he has 4 seconds, and sliding again and again covers about 58 |
 | Ordinary climb | steps of **3 or 4**, never 5 | five is his limit and feels like a mistake |
 
 ## The screen, the doors and the thumbs
 
 - **The view is 40 x 22.5 tiles.** His feet are 15 tiles down it, so he sees 15 above them and 7 below. A thing 16 tiles overhead is not in view. If it
   has to be seen, paint it in the far layer.
-- **Doors in side walls** are 4 tiles high. The sill is on the floor line of both rooms, and floor lines are at tile 18 of each screen, counted from its top, unless both rooms
-  agree on something else. `at` in the data says which screen the door is on.
+- **Doors in side walls** are 4 tiles high, and the sill is on the floor line of both rooms. **The floor line is 15 tiles down each screen,** so that in a room one screen high he stands where the camera would
+  put him anyway, above the thumbs. In rows: `floor(22.5 x screens above) + 15`. `at` in the data says which screen the door is on.
+- **Rooms are a whole number of rows:** 1 screen is 23, 2 are 45, 3 are 68, 4 are 90. The half row over is rock at the bottom.
+- **Two rooms have their own lines.** The Line Store (W4): sill at 12, and the pit floor at 20, so the pit is 8 deep. The Listening Post (Q4): the ledge to the Cairn is 11 up, not 12.
 - **Doors in floors** are 4 wide, with a thin ledge beside them to climb back to.
 - **Ceilings.** A full jump needs **10 clear tiles** over the floor. Under that he bangs his head, which is a thing to do on purpose.
 - **Fights** need at least 28 tiles of floor with no step over 3.
 - **A boss is fought in its arena,** not its room. The sizes are in [BOSSES.md](BOSSES.md). The door shuts behind him at the arena's edge. The rest of the room is the empty walk before it. The arena is
-  no more than 60 wide, because two things more than about 90 apart cannot both be on the screen. Undertow is the exception and is always under him.
+  no more than 60 wide, except Undertow's, and Undertow is always under him.
+- **A boss may be off the screen.** The view is 40 tiles, and the camera leans toward the boss, but past about 27 tiles its middle is out of view. So it starts an attack from within 27, or the tell
+  for that attack has a sound of its own that comes from its side.
 - **Thumbs.** On a phone the buttons cover the lower right, from x 474 to 624 and y 232 to 351, and the stick the lower left, from x 48 to 124 and y 244 to 320. That is
   everything below his feet on both sides. No tell may be only there. Hints go at the top.
 - **Slopes.** The engine has none: a tile is air, solid, thin, or hurts. Until it has, a slope is a stair of single tiles, which he runs down without a jump. See [CODE.md](../CODE.md).
@@ -72,7 +77,8 @@ Every area has: a first room that says what it is; a hub; a save near the hub; a
 not the way in; one thing he cannot do yet, in plain view; at least one thing hidden; and one link to a neighbour he did not expect. The solver checks the loops. The Long Drop
 has none inside it because it is what the others loop through, and the Stump has none because there is only one way.
 
-**How each area begins must not be the same.** Corridor, hub, shaft is one shape. It is used in the Lung and the Works. The Tamar begins with a leap, the Quiet with silence, Low Water
+**How each area begins must not be the same.** Corridor, hub, shaft is one shape, and on paper six areas still have it: the Lung, the Works, the Quiet, the Rendery, the Glare and the Creche. What he **does** in the first room has to tell them apart, and whoever
+builds the last three should try to break the shape as well. The Tamar begins with a leap, the Quiet with silence, Low Water
 with a stair going under, the Glare blind, the Loom with a wall of thread, the Creche with a door that knows him.
 
 **One idea about finding your way,** and it is different in each:
@@ -122,37 +128,38 @@ First guesses, so that a builder has something to change. An idea has to work in
 | Area | The rule | In |
 |---|---|---|
 | Lung | The breath: 2 seconds in, 2 held, 2 out, 2 empty. Caps rise 3 tiles on the way in. Coughs empty on the way out | L1, L2, L3, L4, L9, and Threnody's grass |
-| Works | The press: a count of four at 40 steps to the count, down on four. 26 steps in the Press Line | W2, W5, W7 (one press over the yard), W10 (stones sink on two) |
-| Tamar | The lean: ten-tile slopes of 4 down and one step of 4 up, 20 tiles to a bay. Loose things slide 1.5 px a step downhill. When she rolls, down is the other way | T2, T3, T7, T8, T10 |
-| Quiet | Noise: a shot is heard 20 tiles away, a full charge 30, a landing from over 5 tiles 10, a door 12, a crouched walk 0. The first sound in range turns a Sleeper's head, the second wakes it | Q2, Q3, Q5, Q6 |
-| Low Water | Two streets, one over the other. On the roofs a bow wave follows him 1 second behind. Below, everything he does is at three quarters speed for others and full speed for him | S2, S3, S6, S7, S9 |
+| Works | The press: a count of four at 40 steps to the count, down on four. 26 steps in the Press Line | W2, W5, W7 (one press over the yard), W10 (stones sink 2 seconds after he lands) |
+| Tamar | The lean is twelve degrees, which is **one tile down in every five.** A bay is 20 tiles: four down, then one step of 4 back up. In the hold a bay is 16, three down and three up. Loose things slide 1.5 px a step, as far as the next step. When she rolls, each bay is turned end for end | T2, T3, T7, T8, T10 |
+| Quiet | Noise: a shot is heard 20 tiles away, a full charge 30, a landing from over 5 tiles 10, a door 12, a run 6, a crouched walk 0. The first sound in range turns a Sleeper's head, the second wakes it | Q2, Q3, Q5, Q6 |
+| Low Water | Two streets, one over the other. On the roofs a bow wave follows him 1 second behind. Below, foes and falling things move at three quarters of their speed. With Ballast he does not | S2, S3, S6, S7, S9 |
 | Rendery | The belt: 1.25 px a step, half his run. 2.2 when Glut feeds | R1, R2, R4, R8, R10 |
-| Glare | Light: 3 points every 10 steps he stands in it. Shade is any solid thing between him and it | G2, G3, G4, G6, G7 |
+| Glare | Light: 3 points every 10 steps he stands in it. Shade is any solid thing between him and it. The lamps in the Dark Room hurt the same | G2, G3, G4, G6, G7 |
 | Loom | Threads: red in N8 drops a frame in N4; black in N7 drops a beam into N2; white in N3 drops the curtain in N5. Each is mended when he has been two rooms away for a minute, and never quite the same | N2, N3, N4, N7, N8 |
 | Creche | Five bays, one thing wrong in each: see C2 in [AREAS.md](../world/AREAS.md). Later the same five bays are C4, C7 and C10 seen from other floors | C2, C4, C7, C10 |
 
 ## Saves and retries
 
-Eighteen saves. A boss door saves for that fight, quietly. The longest walks from a save are to The Quilt (20 screens, nothing to die to), the Canopy (17, the same) and Selvedge's and
-Manifest's doors (16), which save by themselves. Anywhere he can die outside a boss room is within 12.
+Eighteen saves. A boss door saves for that fight, quietly. The longest walk from a save is to The Quilt (20 screens, with nothing in it to die to). Selvedge's and
+Manifest's doors are 16 and 15, and save by themselves. In rooms with foes in them the longest are the Canopy (17), Offcuts (16) and
+Quarry Face (15). If one of them feels cruel when it is built, put a chair in it, not fewer foes.
 
 **The Nerve Line** joins six of them: Under the Pad, the Bellows, the Lamp Room, the Bone Store, the Pump House, the Dye Vat. With Unstring he stands on the plate, holds down, comes apart, and picks
 any station he has already stood at. It takes four seconds. The solver ignores it, because it only ever takes him where he has been.
 
 ## The Heir, hunting
 
-It hunts in the Stem, Gill Hall and Drip Stair; in the Tamar's gangway, crew deck and bridge; in Stairwell B, High Street and the Rooftops; and
-in four rooms of the Loom. On the map these have a dotted red edge. Everywhere else he is safe from it.
+It is seen in the Stem, Gill Hall and Drip Stair. It hunts in the Tamar's gangway, crew deck and bridge; in Stairwell B, High Street and the Rooftops; and
+in the Pattern Room, the Heddles and Bobbins in the Loom. On the map these have a dotted red edge. Everywhere else he is safe from it.
 
 1. **The room tells you first.** The music drops to one note. Something is wet on the floor. The door behind stays open.
 2. **It hears.** Shots, landings, doors. It goes to where the sound was.
 3. **It sees along a line,** as far as a screen, and not through things. When it sees you, you hear it breathe in.
 4. **It cannot be killed** until the Nursery. Shots knock it back. A counter puts it down for four seconds.
-5. **It is as quick as you are, and one find behind.** You get away through a door that needs what you found last. Every zone has two such doors, except in the Lung.
+5. **It is as quick as you are.** You get away by leaving the zone. Any door out of it will do.
 6. **Leaving the zone ends it.** It stops at the edge and watches. That is worse.
 7. **If it catches you,** there is one chance to counter, a short one. Miss, and you die, and start at the door of the zone.
 8. **Where each begins and ends.** It begins when he crosses the middle of the zone's first room and ends when he leaves the zone. It starts again only after another boss has died. The safe pockets at doors are not safe from it.
-9. **Never the same twice.** In the Lung it only stands there: the hunt is the walk back past where it was. It never comes into the Stem while he is climbing. In the Tamar it is dark. In Low Water it can come from below. In the Loom
+9. **Never the same twice.** In the Lung it does not hunt. It stands: behind the fourth curtain in Gill Hall, later at the top of the Stem, later on the Drip Stair, and when he comes within eight tiles it is gone. In the Tamar it is dark. In Low Water it can come from below. In the Loom
    it has been there before you, and mended things.
 
 ## Where to put foes

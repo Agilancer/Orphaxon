@@ -17,7 +17,7 @@ Lean, dark and damaged. He should look dangerous standing still. He is the last 
 | Legs | Long shins, a pointed cap over each knee, small feet |
 | Right arm | The cannon: flat-sided, ending in **two tines** with teal light between them. The blade is drawn off the tines |
 | Left arm | A working hand in a dark glove, no plate on it. It is the only hand he has, and he uses it |
-| Back | Two cords from the nape, violet and gold, always moving; two **torn rags**, dark and heavier. No pack |
+| Back | Two cords from the nape, always moving: a long one, violet and gold, and a short one that was cut, dark with a gold end; two **torn rags**, dark and heavier. No pack |
 
 ## Colour
 

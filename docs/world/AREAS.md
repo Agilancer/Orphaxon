@@ -37,11 +37,11 @@ Coming back with a jump is the first great moment in the game: up the tower, alo
 |  | Room | What it is | For | What he does there | Foes | To find | Leads to |
 |---|---|---|---|---|---|---|---|
 | B1 | **The Pad** 3 x 3; save, start, hub | The ship, facing you. It is where he saves, heals and ends. She comes down past the nest, close enough to see something look up; then it is out of sight, straight overhead. | rest | Lands. Can go left to the light or right to the dark. Saves by standing on the ship. |  |  | B2, B7, B6 (Cord Lash) |
-| B2 | **The Apron** 3 x 1 | Flat, open, one crawler alone. Teaches the shot on something slow. | teach | Shoots one crawler that comes to him along flat ground, with room behind to back off. | Gnawl |  | B1, B4 |
+| B2 | **The Apron** 3 x 3 | Flat and open under a crane arm too high to reach. One crawler alone. Teaches the shot on something slow. | teach | Shoots one crawler that comes to him along flat ground, with room behind to back off. | Gnawl |  | B1, B4, B5 (no way back) |
 | B3 | **Lift Head** 4 x 1 | A long low gallery under the apron, and a cage at the end of it. It goes down and does not come back up. The one way out until he can jump. | join | Walks onto the cage at the far end, and it goes. From below, later: jumps up the empty shaft and out. |  |  | B4, B12 (Unstring), D1 |
 | B4 | **Gantry Foot** 1 x 4 | A tower climbed from ledges just too far apart. He will try it, fail, and remember it. | show | Climbs four beams, misses the fifth by two tiles, drops through the floor hatch instead. With a jump: up it in ten seconds. |  |  | B3, B2, B5 (Greaves or Coils), B10 |
-| B5 | **Gantry Walk** 3 x 1 | Back over his own start, along the crane arm, with stolen metal hung off it. | test | Crosses the crane arm while three Rivets dive for whatever he knocks loose. Falling puts him on the ship. | Rivet |  | B4, B6 |
-| B6 | **Magpie's Nest** 4 x 2 | Magpie. A nest of hull plate, built over the pad so it could watch who lands. | boss | Fights Magpie; leaves by the hole it tore, swinging down to the ship. |  | **Magpie** | B5, B1 (Cord Lash) |
+| B5 | **Gantry Walk** 3 x 1 | Back over his own start, along the crane arm, with stolen metal hung off it. | test | Crosses the crane arm while three Rivets dive for whatever he knocks loose. Falling puts him back on the Apron, two screens down. | Rivet |  | B2, B4, B6 |
+| B6 | **Magpie's Nest** 4 x 2 | Magpie. A nest of hull plate, built over the pad so it could watch who lands. | boss | Fights Magpie over a net of cable; leaves through the hole it tore, knot to knot, down to the ship. |  | **Magpie** | B5, B1 (Cord Lash) |
 | B7 | **The Queue** 4 x 1; no foes | Numbers painted on the floor, and the people still on them. Nothing here fights. He has to walk through. | show | Walks past forty people who do not move. His shots pass over them. Picks up the first tin. |  | tin | B1, B8, B9 |
 | B8 | **Dispatch** 1 x 1; map | The list of names, and the map. | show | Reads the list and takes the map. Can see the queue through the hatch, from behind. |  |  | B7 |
 | B9 | **West Cut** 3 x 2 | Frost creeps in at the left edge. A ledge too high, with cold light behind it. | teach | Learns to look behind him: two Tarps lie on ground that looks like the rest. Breaks a cracked wall later with a Marrow Round. | Tarp, Gnawl | rounds (Marrow Rounds; behind cracked bone by the frost) | B7, Q1 (Greaves or Coils) |
@@ -88,7 +88,7 @@ Plumb is in a well off the side, so that the shaft itself is never closed by a f
 |---|---|---|---|---|---|---|---|
 | D1 | **Drop Head** 2 x 3 | The cage gives way and he goes down past doors he can see and cannot stop at. | frighten | Rides the cage down past two lit doors. The rope goes; he has a second to jump clear. |  |  | B3 (Greaves or Coils), D2, D9, D10, D12 (Lance) |
 | D2 | **First Landing** 2 x 3; hub | The first choice: a door that breathes on the left, a red door on the right. | join | Chooses left or right. Comes through here more than anywhere: three heights, no foes on the middle one. | Gnawl | rounds (Shear; behind a knot beside the first door he ever chose) | D1, D3 (Unstring, or Plumb dead), L1, W1 (Marrow Rounds) |
-| D3 | **The Choke** 2 x 1 | The shaft is plugged with nerve, wall to wall. Light shows through one crack. It comes out when Plumb does. | teach | Goes through a crack as a cord, twice, with a Latch between. When Plumb dies its line tears the plug out and this is a clear drop for good. | Latch | tin | D2 (Unstring, or Plumb dead), D4 (Unstring, or Plumb dead) |
+| D3 | **The Choke** 2 x 1 | The shaft is plugged with nerve, wall to wall. Light shows through one crack. It comes out when Plumb does. | teach | Goes through a crack as a cord, twice, with a Latch between. The line Plumb hangs on runs over a wheel in here. When Plumb dies the wheel goes down with it and tears the plug out, and this is a clear drop for good. | Latch | tin | D2 (Unstring, or Plumb dead), D4 (Unstring, or Plumb dead) |
 | D4 | **Second Landing** 2 x 4; hub | Cages on chains, some still full. Below, a stretch with no footing at all. | test | Works round five hanging cages. Two have a Latch on them. Then a bare drop he cannot take back. | Latch, Plummet | rounds (Greaves and Coils; on top of the highest cage) | D3 (Unstring, or Plumb dead), D5, D6 |
 | D5 | **The Weight** 2 x 3 | Plumb. A well with a thing on a line in it, and the line keeps paying out. | boss | Fights Plumb down a well; kicks from wall to wall to get out of the bottom of it. |  | **Plumb** | D4 (Reactor Coils), W7 (Overrun) |
 | D6 | **Third Landing** 2 x 4; hub | Wet from the left, white from the right. Three areas meet here. | join | Finds three ways on: wet, white, down. Rides a Plummet up to the high door. | Plummet |  | D4 (Reactor Coils), D7, D11, D13, S2, S11 (Ballast) |
@@ -111,7 +111,7 @@ Plumb is in a well off the side, so that the shaft itself is never closed by a f
 
 Caps rise on the breath in and sink on the breath out. First that is only a lift. Later it is a clock. The Rounds are at the far west, so the player crosses the garden once with nothing and once with something.
 
-The first sight of the Heir is in Gill Hall, behind the third curtain. It does nothing. It is standing there, and then it is not.
+The first sight of the Heir is in Gill Hall, behind the fourth curtain. It does nothing. It is standing there, and then it is not.
 
 ### Links
 
@@ -133,7 +133,7 @@ The first sight of the Heir is in Gill Hall, behind the third curtain. It does n
 | L3 | **The Stem** 1 x 6; hub, the Heir hunts | The upright. Every room here opens off it. | join | Climbs between seven doors on caps that move on an eight second breath: two up, two still, two down, two still. | Lumen, Gnawl | rounds (Shear; a knot at the foot of the stem) | L2, L4, L6, L7 (Marrow Rounds), L10, L11, L12 (Unstring) |
 | L4 | **Spore Loft** 3 x 1 | Pale dust that coughs when it is stepped on. Crawlers above and below at once. | test | Crosses dust that clouds when landed on, with Coughs in the wall that empty on the breath out. | Cough, Gnawl |  | L3, L5 |
 | L5 | **The Aid Post** 2 x 2 | The Marrow Rounds, in a hand that has to be opened. The door out is red. | reward | Opens the hand. Breaks the red door with what was in it. |  | **Marrow Rounds** | L4, L9 (Marrow Rounds) |
-| L6 | **Gill Hall** 4 x 1; the Heir hunts | Curtains of gill to push through. Something stands behind the third. | frighten | Pushes through four curtains. The third is held open for him by an Usher; the fourth has the Heir behind it, standing. | Usher | rounds (Stillshot; stop the gill curtain half open) | L3, L8 |
+| L6 | **Gill Hall** 4 x 1; the Heir hunts | Curtains of gill to push through. Something stands behind the fourth. | frighten | Pushes through four curtains. The third is held open for him by an Usher. The Heir is behind the fourth, standing. | Usher | rounds (Stillshot; stop the gill curtain half open) | L3, L8 |
 | L7 | **Threnody's Bower** 4 x 2 | Threnody. Tall caps, high grass, and a long quiet before it unfolds. | boss | Fights Threnody; goes out as a cord through the crack at the foot of the wall. |  | **Threnody** | L3 (Marrow Rounds), L12 (Unstring) |
 | L8 | **Dry Cupboard** 1 x 1; save | The only dry room. Somebody lived in it for a while. | rest | Reads what somebody wrote for eleven days. A cracked tile behind the stove hides a tin. |  | tin (hidden; Marrow Rounds; a cracked tile behind the stove) | L6 |
 | L9 | **The Bellows** 3 x 3; save, Nerve Line | The room that does the breathing. Ribs open and shut on an eight second count. | show | Stands inside the thing that breathes. Swings between two ribs, on the count, for a pack. | Cough | rounds (Cord Lash; between two ribs) | L5 (Marrow Rounds), Q9 (Stillshot) |
@@ -164,7 +164,7 @@ It joins four others: the shaft, the *Tamar* through the chimney, the Rendery, a
 | W7 Shift End | The Long Drop, D5 The Weight | Overrun | Overrun |
 | W11 The Flue | The Tamar, T11 Broken Keel | Reactor Coils | open |
 | W11 The Flue | The Rendery, R1 Intake | open | open |
-| W13 Tap Hole | The Glare, G4 Quarry Face | open | Greaves or Coils |
+| W13 Tap Hole | The Glare, G4 Quarry Face | open | Cinder Lining and Greaves or Coils |
 <!-- end -->
 
 ### Rooms
@@ -184,7 +184,7 @@ It joins four others: the shaft, the *Tamar* through the chimney, the Rendery, a
 | W10 | **Slag Bank** 3 x 2; heat | A lake of it, and stones that go under when stood on. | test | Crosses stones that sink two seconds after he lands, with a Stoker throwing at the far end. | Stoker | rounds (Cord Lash; over the lake) | W3 (Cinder Lining) |
 | W11 | **The Flue** 2 x 3 | A chimney with a ship through the top of it. | join | Goes round and up a chimney. With the Coils: all the way, and in through the bottom of a ship. | Clinker |  | W9 (Cinder Lining), T11 (Reactor Coils), R1 |
 | W12 | **Quench Tank** 3 x 1 | Cold, black, still. Behind it, one lamp somebody kept filling. | reward | Goes in as a cord, out of the heat into cold dark. One lamp, and an energy cell under it. |  | energy cell | W9 (Unstring) |
-| W13 | **Tap Hole** 4 x 1 | Where the melt was let out. It ran down and set like glass. | join | Slides on glass down to the light of the Glare. Climbs back with a jump. | Clinker | tin | W7 (Cinder Lining), W3 (Greaves or Coils), G4 |
+| W13 | **Tap Hole** 4 x 1; heat | Where the melt was let out. It ran down and set like glass, and it is still hot. | join | Slides on glass down to the light of the Glare. Climbs back with a jump. | Clinker | tin | W7 (Cinder Lining), W3 (Greaves or Coils), G4 |
 <!-- end -->
 
 ---
@@ -193,9 +193,9 @@ It joins four others: the shaft, the *Tamar* through the chimney, the Rendery, a
 
 *A ship lying twelve degrees over. Kill what hangs in her hold and she rolls the other way.*
 
-**Its plan:** A ship on her side. The plan of a ship, turned 12 degrees.
+**Its plan:** The plan of a ship, leaning 12 degrees.
 
-Dark. He goes from the lock to the bridge to the engine by knowing how a ship is laid out. Manifest hangs in her hold and is most of the weight on that side. When it dies she rolls: what was uphill is down, two doors that were overhead can be walked through, and he goes back through the same rooms with the slopes the other way.
+Dark. He goes from the lock to the bridge to the engine by knowing how a ship is laid out. Manifest hangs in her hold and is most of the weight on that side. When it dies she rolls: what was uphill is down, what had slid against three doors slides off them, and he goes back through the same rooms with the slopes the other way.
 
 There are two ways out below: a hole in the keel and a long fall into the Works, or the Lance, down through the reactor floor into the Rendery. From then on the far east is a loop.
 
@@ -216,16 +216,16 @@ There are two ways out below: a hole in the keel and a long fall into the Works,
 |---|---|---|---|---|---|---|---|
 | T1 | **Torn Lock** 2 x 1 | Every line in the room leans. His lamp is the only light. | teach | Stands still and is moved. Sees which way is down. |  |  | B11 (Cord Lash), T2 |
 | T2 | **The Long Gangway** 5 x 1; hub, the Heir hunts, dark | A corridor the length of the ship, in ten bays. Loose things slide when he lands. | frighten | Goes down the ship in ten bays, each a slope of four steps down and one high step up. A Draught comes from uphill. After Manifest, the same bays climb. | Draught |  | T1, T3, T6, T7 |
-| T3 | **Crew Deck** 3 x 2; the Heir hunts, dark | Bunks three high, and the blankets hang away from them. They are made. | frighten | Checks which beds are made. The wrong one closes. | Bunk | tin | T2, T4, T5 |
+| T3 | **Crew Deck** 3 x 2; the Heir hunts, dark | Bunks three high, and the blankets hang away from them. They are made. | frighten | Checks which beds are made. The wrong one closes: five presses of the blade, or Unstring, and he is out. | Bunk | tin | T2, T4, T5 |
 | T4 | **The Mate's Cabin** 1 x 1; save | Dry, square, and a letter on the desk with no name on it. | rest | Reads the letter. The pen has rolled into the low corner. |  |  | T3 |
 | T5 | **The Bridge** 3 x 2; map, the Heir hunts, dark | Everyone is at their station. The map. | show | Takes the map, among nine people sitting at their posts. | Bunk | tin (Lance; in the chart safe) | T3, T12 (Manifest dead) |
 | T6 | **Cold Stores** 3 x 1; dark | Racks of eighteen, three deep. The Echo is in the last drawer. | reward | Finds the Echo, and with it a hollow place in this same floor, which is the first thing it shows him. |  | **Echo** | T2, T10 (hidden; Unstring) |
-| T7 | **Engine Well** 1 x 4; hub, dark | A lift shaft with the lift jammed in it at a slant. | join | Climbs round a jammed lift. When she rolls, the lift slides to the other wall and the shut door is a floor. | Draught | rounds (Reactor Coils; top of the well) | T2, T8, T9 (Manifest dead), T10 (Unstring) |
-| T8 | **Hold Four** 4 x 2 | Manifest. A cargo net the width of the hold, with the crew in it. | boss | Fights Manifest in the dark, by the knocks. |  | **Manifest** | T7 |
-| T9 | **Reactor** 3 x 2 | The Lance: the arc cutter off the hull crane, and the crane is lying on it. When she rolls, it is not. | reward | Finds the crane arm slid down to the other wall, and the Lance lying clear. Cuts out through the hull with it, down into the Rendery. |  | **Lance** | T7 (Manifest dead), R3 (Lance) |
+| T7 | **Engine Well** 1 x 4; hub, dark | A lift shaft with the lift jammed in it at a slant. | join | Climbs round a jammed lift. When she rolls, the lift slides to the other wall, and there is a door where it was. | Draught | rounds (Reactor Coils; top of the well) | T2, T8, T9 (Manifest dead), T10 (Unstring) |
+| T8 | **Hold Four** 4 x 2 | Manifest. A cargo net the width of the hold, with the crew in it. | boss | Fights Manifest in the dark, by the knocks, on three leaning bays. Leaves through the hatch in the floor when she rolls. |  | **Manifest** | T7, T9 (Manifest dead) |
+| T9 | **Reactor** 3 x 2 | The Lance: the arc cutter off the hull crane. When she rolls, the crane slides off it. | reward | Finds the crane arm slid down to the other wall, and the Lance lying clear. Cuts out through the hull with it, down into the Rendery. |  | **Lance** | T8 (Manifest dead), T7 (Manifest dead), R3 (Lance) |
 | T10 | **Keel Crawl** 4 x 1 | Between the skins of the ship. Someone went this way with a lamp and stopped. | test | Goes along between two skins, as a cord, while something walks on the outer one. | Draught | rounds (hidden; Clot; between the skins) | T7 (Unstring), T11, T6 (hidden; Unstring) |
 | T11 | **Broken Keel** 1 x 1 | A hole, and warm air coming up. | join | Drops down the Flue. Comes back up it only by kicking. |  |  | T10, W11 |
-| T12 | **Hull Walk** 3 x 1 | Outside, on the plating, in the ash wind. Too steep to stand on until she rolls. | reward | Walks the outside in the wind, on what was a wall before she rolled. An energy cell at the bow light. | Stowage | energy cell (Greaves or Coils) | T5 (Manifest dead) |
+| T12 | **Hull Walk** 3 x 1 | Outside, on the plating, in the ash wind. The hatch is under a heap of lockers until she rolls. | reward | Climbs over the heap of lockers, out of the hatch, and along the hull in the wind. An energy cell at the bow light. | Stowage | energy cell (Greaves or Coils) | T5 (Manifest dead) |
 <!-- end -->
 
 ---
@@ -260,7 +260,7 @@ The bottom thaws and runs down into the Lung. The top looks out over the pad.
 | Q4 | **Listening Post** 2 x 1; map | Headphones on a chair. The map. | show | Takes the map. Puts the headphones on: it is his own footsteps. |  |  | Q3, Q10 (Greaves and Coils) |
 | Q5 | **The Sleepers** 3 x 2; cold | They lay down in rows, to be out of the way. | frighten | Walks between beds. Most are people. One Listener stands at the end, facing away. | Listener | tin (hidden; under the only bed that is not made) | Q3, Q7 (Stillshot) |
 | Q6 | **Black Ice** 3 x 1; cold | No grip and a long view. Everything that starts moving here keeps moving. | test | Slides on black ice, where stopping takes four tiles, past a Listener. | Listener, Sleeper | rounds (Stillshot; a sleeper stopped in the air is a step) | Q3, Q11 (Overrun) |
-| Q7 | **The Deaf Ground** 5 x 2 | Numb. It does not hear, it does not hurt, and it is between him and the wall. | boss | Fights Numb; stops the fall it froze across the door, and climbs it. |  | **Numb** | Q3 (Stillshot), Q5 (Stillshot) |
+| Q7 | **The Deaf Ground** 3 x 2 | Numb. It does not hear, it does not hurt, and it is between him and the wall. | boss | Fights Numb; stops the fall it froze across the door, and climbs it. |  | **Numb** | Q3 (Stillshot), Q5 (Stillshot) |
 | Q8 | **Warm Room** 1 x 1; save | A stove, still going. Nobody should have been able to do that. | rest | Fills the Lining at the stove. It is the only place in the area to do it. |  |  | Q3 |
 | Q9 | **Meltwater** 2 x 3; cold | The one place it thaws. It goes down into green light. | join | Climbs or drops through a fall of melt, stopped with the Stillshot, between ice and green. | Rime |  | Q3, L9 (Stillshot) |
 | Q10 | **The Cairn** 2 x 1 | Stones piled by hand over something, a long time before there was a mine. | reward | Takes the stones off, one at a time. An energy cell, and something older than the mine. |  | energy cell | Q4 (Greaves and Coils) |
@@ -305,7 +305,7 @@ The school has a child's map of the mine on the wall. It is right, and it shows 
 | S7 | **The Deep End** 5 x 2; hub, under fluid | The street he crossed, from underneath. They turn to look up as he goes by. | show | Walks the same street underneath, with the same shopfronts at the same places. The dead turn their faces up. | Cordling |  | S3 (Ballast), S8 (Ballast), S9 (Ballast), S10 (Ballast) |
 | S8 | **Pump House** 3 x 2; save, Nerve Line, under fluid | The pumps were stopped by hand, from inside. | rest | Walks in through the water to a dry gallery. Saves. The man who shut the pumps is at the valve. |  | tin (hidden; Lance; in the valve wheel) | S7 (Ballast), S11 (Ballast) |
 | S9 | **The Flats** 4 x 2; under fluid | Four flats with the walls out between them and the tables laid. | frighten | Goes through four flats with the tables laid, all lit by one Slick on the ceiling of the water. | Slick | energy cell | S6 (Ballast), S7 (Ballast) |
-| S10 | **The Drain** 2 x 3; under fluid | All the water in the place goes down here, and thread comes up. | join | Is pulled down the drain faster than he walks, and holds on at three gratings. | Cordling |  | S7 (Ballast), S13 (Stillshot), N4 (Ballast) |
+| S10 | **The Drain** 2 x 3; under fluid | All the water in the place goes down here, and thread comes up. | join | Is pulled down the drain, and holds on at three gratings. The pull is four seconds on and three off, so coming back he climbs from grating to grating in the lulls. | Cordling |  | S7 (Ballast), S13 (Stillshot), N4 (Ballast) |
 | S11 | **Back Stairs** 3 x 2; under fluid | The short way back to the shaft. | join | Climbs flooded stairs to the shaft. | Cordling, Slick |  | S8 (Ballast), D6 (Ballast) |
 | S12 | **Number 14** 2 x 1 | A flat above the waterline with the door nailed from the inside. | reward | Goes in under a door that was nailed from the inside. A tin, a cot, a chair against the door. |  | tin | S6 (Unstring and Ballast) |
 | S13 | **The Cistern** 4 x 2; under fluid | A fall as wide as the room, and a ledge behind it. | reward | Stops a fall and stands on it. A pack on the ledge behind. |  | rounds | S10 (Stillshot) |
@@ -362,7 +362,7 @@ He leaves by the chute with the waste, which comes out in the light.
 
 Beams stand in the rooms, and move. At the Prism Well he turns mirrors, and what he turns at the top changes where he can walk at the bottom. The Run is eight screens straight with a wall at the end marked with three worn arrows; he will find it long before he knows what it is for.
 
-Afterimage teaches the Overrun: you run where you ran before.
+Afterimage teaches the Overrun: a run that stays standing after you have stopped, and that you can step back into.
 
 ### Links
 
@@ -372,7 +372,7 @@ Afterimage teaches the Overrun: you run where you ran before.
 | G1 Blind Corner | The Long Drop, D11 Counterweight | open | open |
 | G9 Glass Stair | The Rendery, R10 The Chute | no way back | open |
 | G11 The Run | The Long Drop, D11 Counterweight | Overrun | Overrun |
-| G4 Quarry Face | The Works, W13 Tap Hole | Greaves or Coils | open |
+| G4 Quarry Face | The Works, W13 Tap Hole | Cinder Lining and Greaves or Coils | open |
 <!-- end -->
 
 ### Rooms
@@ -383,12 +383,12 @@ Afterimage teaches the Overrun: you run where you ran before.
 | G1 | **Blind Corner** 3 x 1 | It gets lighter until he cannot see. Then his visor closes, and he can. | teach | Walks into white until the visor shuts. Then sees one beam, and the shade beside it. |  |  | D11, G2 |
 | G2 | **The White Hall** 5 x 2; hub | Beams stand in it like pillars. Shade is the floor plan. | teach | Crosses five beams that stand still, then three that move, shadow to shadow. | Squint |  | G1, G3, G10 (Clot) |
 | G3 | **Prism Well** 1 x 6; hub | One beam comes down it. What he turns up here moves the light below. | join | Turns four mirrors. Each lights one door and darkens another. | Pane |  | G2, G4, G5, G6, G7 (Cord Lash or Reactor Coils), G8, G11, G12 (Lance) |
-| G4 | **Quarry Face** 5 x 2 | Cut blocks, some with somebody inside, all facing the same way. | test | Climbs cut blocks. Two have nobody in them and are Panes. | Pane | tin (Lance; inside a block) | G3, W13 (Greaves or Coils) |
+| G4 | **Quarry Face** 5 x 2 | Cut blocks, some with somebody inside, all facing the same way. | test | Climbs cut blocks. Two have nobody in them and are Panes. | Pane | tin (Lance; inside a block) | G3, W13 (Cinder Lining and Greaves or Coils) |
 | G5 | **The Shade** 1 x 1; save | A tarpaulin, a bucket, a chair with its back to it. | rest | Sits under the tarpaulin with his back to it. |  |  | G3 |
 | G6 | **Long Light** 5 x 1 | A beam sweeps the length of it. Move between, or lose skin. | test | Follows a sweeping beam at its own pace, for five screens, over three gaps. | Squint |  | G3, G9 |
 | G7 | **The Dark Room** 5 x 2 | Afterimage. The light goes out, and what he did two seconds ago is still there. | boss | Fights Afterimage; learns the Overrun by running its line, and goes out through the wall. |  | **Afterimage** | G3 (Cord Lash or Reactor Coils), G9 (Overrun) |
 | G8 | **Lapidary** 1 x 1; map | Lenses ground by somebody going blind. The map. | show | Takes the map. Looks through the last lens and sees the floor below. |  |  | G3 |
-| G9 | **Glass Stair** 4 x 3 | Steps that ring, and break, in that order. | test | Climbs steps that break a second after he leaves them, so there is no second try from the same side. | Pane | rounds (Overrun; cross before it finishes breaking) | G6, G7 (Overrun), R10 (no way back) |
+| G9 | **Glass Stair** 4 x 3 | Steps that ring, and break, in that order. | test | Climbs glass steps that break a second after he leaves them. That is one try for the pack at the top. A plain stair of cut stone, never more than four tiles to a step, goes from the floor to the way out. | Pane | rounds (Overrun; cross before it finishes breaking) | G6, G7 (Overrun), R10 (no way back) |
 | G10 | **The Furnace Glass** 4 x 1 | Where the melt from above went in and stopped, with what it was carrying. | frighten | Blows the scab and goes along a frozen river of glass with people in it, still hot enough to hurt. | Pane | energy cell (Cinder Lining; still hot after eleven years) | G2 (Clot) |
 | G11 | **The Run** 8 x 1 | Eight screens dead straight, and three worn arrows on the wall at the end. | show | Runs eight screens because he can, and hits a wall with three arrows on it. A tin, in the hand of the last one who did. |  | tin (in the hand of the last one who ran at that wall) | G3, D11 (Overrun) |
 | G12 | **The Lens** 3 x 2 | One perfect eye the size of a room, and something pressed against the other side. | show | Fires through the plate and lets the light into the great lens. What is on the other side moves away. |  | rounds | G3 (Lance) |
@@ -462,7 +462,7 @@ The Heir is at the bottom. It has nowhere to go, and by now it has everything he
 |  | Room | What it is | For | What he does there | Foes | To find | Leads to |
 |---|---|---|---|---|---|---|---|
 | C1 | **Ward Door** 2 x 1 | It opens for his hand. It has his hand on file. | show | Puts out his hand. It opens before he touches it. |  |  | D8, C2 |
-| C2 | **The Long Ward** 5 x 1; hub | Five bays, each the same, each further along. | teach | Walks five bays that are the same. Second: an empty cradle. Third: the lamp swings the other way. Fourth: the card has his name. Fifth: the floor is skin. Pass a wrong one without stopping in it and he is back at the first. |  |  | C1, C3, C7 |
+| C2 | **The Long Ward** 5 x 1; hub | Five bays, each the same, each further along. | teach | Walks five bays that are the same. Second: an empty cradle. Third: the lamp swings the other way. Fourth: the card has his name. Fifth: the floor is skin. Pass a wrong one without stopping in it and he is back at the first. Solved once, it stays solved. |  |  | C1, C3, C7 |
 | C3 | **Cord Shaft** 1 x 6; hub | All the cords go up together. So does he. | join | Climbs with the cords, which pull up for three seconds and rest for one. | Failure |  | C2, C4, C5, C6, C7, C8, C9 (Shear), C10 (Unstring) |
 | C4 | **First Cradles** 5 x 2 | What it made before it had seen a man stand up. | frighten | Goes among things that tried to stand. They crawl to the light he carries. | Failure | rounds (Greaves and Coils) | C3 |
 | C5 | **Night Desk** 1 x 1; map | A log of attempts. The map. | show | Takes the map. Reads forty attempts and what was wrong with each. |  |  | C3 |

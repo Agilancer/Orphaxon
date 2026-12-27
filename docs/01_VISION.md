@@ -22,10 +22,10 @@ Big enough to get lost in, small enough to finish. These numbers come out of `de
 | | |
 |---|---|
 | Areas | 12, one boss each |
-| Rooms | 143, on 722 screens (a screen is 640 x 360) |
-| Doors | 164, of which 23 cross from one area to another |
+| Rooms | 143, on 724 screens (a screen is 640 x 360) |
+| Doors | 166, of which 23 cross from one area to another |
 | Finds that open the way | 12, and 2 that only help |
-| Energy cells | 12, one hidden in each area |
+| Energy cells | 12: one in every area but the Stump, and two in the Drop |
 | Packs of rounds | 24, two an area on average |
 | Tins (a name, someone to take home) | 24, two an area |
 | Places to save | 18, with a retry at every boss door |
