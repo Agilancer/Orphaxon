@@ -1,7 +1,7 @@
 // The five rooms, as grids. The same grid is stood on by the game and read by the painter (art/rooms.mjs), so what is
 // drawn as floor is floor. 0 air, 1 solid, 2 a floor that can be jumped up through, 3 what burns.
-export const T = 16, AIR = 0, SOLID = 1, PLAT = 2, HURT = 3;
-class Room {
+export const T = 16, AIR = 0, SOLID = 1, PLAT = 2, HURT = 3, CRACK = 4;
+export class Room {
   constructor(id, name, w, h, o) { Object.assign(this, { id, name, w, h, g: new Uint8Array(w * h).fill(1), doors: [], foes: [], items: [], things: [], ...o }); }
   at(x, y) { return x < 0 || x >= this.w ? 1 : y < 0 ? (this.open ? 0 : 1) : y >= this.h ? 1 : this.g[y * this.w + x]; }
   set(x, y, w, h, v) { for (let j = Math.max(0, y); j < Math.min(this.h, y + h); j++) for (let i = Math.max(0, x); i < Math.min(this.w, x + w); i++) this.g[j * this.w + i] = v; return this; }
@@ -48,3 +48,6 @@ add(new Room('creche', 'The Creche', 68, 36, { theme: 'creche', map: [1, 0, 2, 1
   .door('r', 30, 'shaft').thing('gate', 63, 30, { rows: 25, id: 'c1' }).foe('heir', 16, 30, { boss: 'c1' });
 // where each door comes out
 for (const r of Object.values(ROOMS)) for (const d of r.doors) { const o = ROOMS[d.to], e = o.doors.find((q) => q.to === r.id); d.out = { side: e.side, y: e.y }; }
+// the big world: made from the plan, a room at a time, the first time each is asked for
+import { build } from './build.js'; import { PLAN } from './plan.js';
+for (const id of Object.keys(PLAN)) { let r = null; Object.defineProperty(ROOMS, id, { enumerable: false, get: () => (r ||= build(id)) }); }

@@ -130,3 +130,5 @@ TH.creche = (r) => {
 };
 const DIM = [P.glow[0], P.glow[0], P.glow[1], P.glow[1], P.glow[2], P.glow[2], P.glow[2]];
 export function paint(id) { return TH[ROOMS[id].theme](ROOMS[id]); }
+
+export { port, torn, cut, lampAt, pod, vat, fan, crystal, grate, skullBeast };

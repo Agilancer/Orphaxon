@@ -32,6 +32,14 @@ export const P = {
   basalt: ramp('#0c070c', '#180e14', '#28181c', '#3c2628', '#563a36', '#765448', '#9a7660', '#c09c80'),
   bone: ramp('#120c18', '#221a2a', '#382e3e', '#544856', '#786a70', '#a0928c', '#c8bca8', '#ece4cc'),
   dusk: ramp('#0a0a1c', '#12122e', '#1e1c46', '#302a60', '#4c3c78', '#74548a', '#a87494', '#dca094', '#f8d0a0'),
+  // the seven areas that came later
+  hull: ramp('#08100f', '#12201e', '#203431', '#344c46', '#52705f', '#7f9c86', '#b8ccb4'),
+  frost: ramp('#0a1020', '#14223a', '#223c58', '#3c6078', '#6c94a2', '#aacad0', '#e6f6f4'),
+  water: ramp('#030c12', '#06202a', '#0b3a44', '#17595c', '#347f78', '#6fae9c', '#b8dcc4'),
+  tallow: ramp('#140d08', '#2c1f12', '#4a3820', '#705a34', '#9c8450', '#c8b480', '#ece0b8'),
+  glare: ramp('#2a3036', '#56626a', '#8a9a9c', '#b8c8c2', '#dce8dc', '#f4faec', '#ffffff'),
+  thread: ramp('#1a0a14', '#381826', '#623040', '#925060', '#bf8086', '#e2b6b0', '#fae8dc'),
+  pith: ramp('#3a3448', '#6a6278', '#9a92a6', '#c4bcc8', '#e2dce2', '#f6f2f2', '#ffffff'),
 };
 export const LIGHT = (() => { const v = [0.42, -0.7, 0.58], l = Math.hypot(...v); return v.map((a) => a / l); })();
 // which ramp a colour belongs to, and one step up or down it
