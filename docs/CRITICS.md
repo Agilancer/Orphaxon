@@ -5,6 +5,9 @@ Taken from Vesperwrithe, by the owner's order, and fitted to this game. When the
 **The rule: both must approve before work counts as finished. That goes for writing too.** Two rounds for art, three for the world and its levels. If they still
 do not agree, the leftovers go into [HANDOFF.md](../HANDOFF.md), in their words, and it is said plainly that they did not approve.
 
+**The first pass is different,** by the owner's order ([00_PROMPT.md](00_PROMPT.md), "Said since"). While the world is being built for the first time, each area gets **one** quick round. Fix only what is major: he can be stuck,
+it is unfair, it cannot be read, it is broken. Everything else goes under that area in [HANDOFF.md](../HANDOFF.md), "Not fixed yet", and work goes on to the next area. The full rounds above come back for the polish, once the whole world stands.
+
 ## How it works
 
 - Two at a time, each in its own subagent (`general-purpose`), started together.

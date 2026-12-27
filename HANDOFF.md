@@ -23,19 +23,12 @@ The present five rooms were made before the plan and do not fit its sizes or doo
 
 ## What to do next, in this order
 
-Do one step, check it, show it to the critics, commit it, then the next.
+The owner's order: **one full pass over every area first, quickly and cheaply, then polish.** One quick critic round to an area, major faults only. What is not fixed goes in "Not fixed yet" below, under its area, before the next area is begun.
+An area without its notes is not done.
 
-1. **Make room for a big world.** The seven changes in [docs/CODE.md](docs/CODE.md), "Going from five rooms to 143". Keep the five rooms playing the whole time.
-2. **Berth Nine and the top of the Long Drop, all of it,** to the plan: B1 to B12, D1 to D3, D9, D10. No boss. This proves the whole way of working. Do not start anything else until it is good.
-3. **The Lung, all of it.** Marrow Rounds, Threnody with Unstring, the breath. After this the first hour is real.
-4. **The Works.** Spring Greaves, Haulback with the Lining.
-5. **Magpie and Plumb.** Now every early find works, and the first loop closes.
-6. **The *Tamar*, the Quiet, Low Water,** in any order. The first hunt comes with the *Tamar*. In the Lung it only stands and is gone.
-7. **The Rendery, the Glare, the Loom.**
-8. **The Creche, the Stump, the way out, the pad.**
-9. Tins, names, map pins, settings, sound for every area.
-
-For each area: rooms as bare grids first, played and passed by `reach.mjs`. Then the world critics. Then paint. Then foes. Then the boss. Then the art critics.
+1. **Make room for a big world.** The changes in [docs/CODE.md](docs/CODE.md), "Going from five rooms to 143". Keep the old game playing until the new one can replace it.
+2. **Every area, once:** its rooms to the plan's sizes and doors, its foes, its finds, its boss. Playable and fun before pretty. `reach.mjs` passes on each.
+3. **Polish,** area by area, from the notes, with the full critic rounds.
 
 ## Waiting on the owner
 
@@ -45,16 +38,67 @@ For each area: rooms as bare grids first, played and passed by `reach.mjs`. Then
 4. **The ship's name,** *Small Mercy*.
 5. **Merging to `main`,** which puts all this on the public page.
 
-## Known faults
+## Not fixed yet
 
-- `phone.mjs` fails its frame times on a busy computer, and did for the game before this work too. It has **not** passed since: the computer was never idle. `pace.mjs`, which counts processor time and
-  is steady, says the blood and ash cost 0.05 to 0.10 ms a frame on this machine (berth 0.41 to 0.51, creche 0.87 to 0.92). Small, but it is not nothing. Nobody has tried it on a real phone.
-- The Heir beats a plain player eight times in eight in `fights.mjs`. It did before. It is the last boss of the present game and meant to be hard, but nobody has tested it with people.
+By area. Take a line out when it is done.
+
+**Everywhere**
+- *(world)* If he can jump at the Overrun's 6 px a step he covers about 18 tiles, or 34 with the Coils, and passes Lash gaps of 24. End the run at the lip, or teach the solver that way across.
+- `phone.mjs` fails its frame times on a busy computer, and did for the game before this work too (run in turn with it, four times: the two are alike). It has **not** passed since: the computer was never idle. Nobody has tried it on a real phone.
 - There is no setting to turn blood off.
-- The save pod in the Drop is still the old one: clean, purple, no chair.
-- Haulback is 60 px high, no taller than the hero, and looks like a large dog. It is to be 96 when the Works is rebuilt.
 - No foe shows whether it can be countered. The glint in [docs/art/ENEMIES.md](docs/art/ENEMIES.md) is not made.
+- The thread's run along the floor lies two pixels under the soles, so the footing hides it. Raise it (`game/art/dead.mjs`, the `2.2`).
+
+**The hero**
+- The first frame of the counter is a solid gold cone on his fist.
+- His rags close up into one cape in some poses. Shorten the dark one, or open the gap by two or three pixels.
+
+**Berth Nine**
+- *(world)* It is three screens from the crane arm to the Apron's floor. Say whether the whole underside is open or only a gap at tile 25.
+- The first visit is two walks out and back.
+- The first hint can lie over the planet.
+- The lamps at the corners of the ship's grille are plain dots.
+
+**The Long Drop**
+- *(world)* D11's pack does not need the Overrun: a throw goes 9 up and the Coils reach 9.94. Put it behind a three-arrow plate in the roof, within 9 of the slab.
+- *(world)* D6 needs plain ledges of 3 to 4 tiles up to High Street. Someone without the Coils must be able to climb out.
+- The save pod is still the old one: clean, purple, no chair.
+
+**The Lung**
+- *(world)* L3, L6 and L10 are marked "hunts" and should be marked "seen".
+- The broken rock behind the acid pool is a regular zigzag. Make two or three of the points different.
+
+**The Works**
+- *(world)* W7: nothing says what fills the 40 tiles west of the yard. The Overrun has to get through it.
+- *(world)* The Tap Hole's way up needs the Lining as well as a jump. ITEMS_AND_LOCKS says only the jump.
+- Haulback is 60 px high, no taller than the hero, and looks like a large dog. It is to be 96.
+- The nerve stops at the floor line with a plain cut end. Give it a torn hole in the plate.
+
+**The Tamar**
+- *(world)* T8 needs three floors, not two: leaning, flat, leaning the other way. Lift him clear when it changes.
+
+**The Creche**
+- The Heir beats a plain player eight times in eight in `fights.mjs`. It did before. Nobody has tested it with people.
+
+**The Quiet**
+- *(world)* Numb: the cold goes forward only. Drop a new block from the wall each time it walks into it, so they cannot run out.
+- *(world)* Q7: the 40 tiles west of the arena are solid rock. Q4: put the floor at 17, so that a door fits over the ledge.
+
+**Low Water**
+- *(world)* Undertow: gaps of 8 are just past a plain jump (7.65). Make them 6. Say which house has two fronts, and keep the throat open when all are spent.
+- *(world)* He goes down the Drain with Ballast, not up it, as ITEMS_AND_LOCKS says.
+
+**The Glare**
+- *(world)* Afterimage: a lamp should also catch an echo that walks in while it is lit.
+
+**The Quiet, the Rendery, the Glare**
+- On paper each opens with a corridor, a hub and a shaft, as other areas do. What he does in the first room has to tell them apart.
 
 ## What the critics said
 
-*(filled in below as each round ends)*
+Two rounds on the pictures and the documents, three on the world.
+
+- **The veteran: approved,** documents and pictures.
+- **The young designer: approved,** documents and pictures. Both left small things, which are in the list above, open.
+- **The world designer: approved,** in the third round.
+- **The composition specialist: approved,** in the third round, if the second half of the Glut fight was corrected. It was, as they wrote it: fixed, not reviewed. Their notes for the builders are above, marked *(world)*.

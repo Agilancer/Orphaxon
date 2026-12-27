@@ -50,7 +50,7 @@ A boss is one and a half to six times his height. Four are not, for a reason: **
 | Manifest | T8, 160 x 45 | 48 x 40 | 100 to 148 | the far end of the hold: three bays of 16 |
 | Numb | Q7, 120 x 45 | 60 x 30 | 40 to 100 | the ice in front of the wall, with three blocks of it standing |
 | Undertow | S6, 200 x 45 | 120 x 40 | 60 to 180 | four roofs over 120 tiles; it is 100 long |
-| Glut | R8, 160 x 45 | 48 x 30 | 0 to 48 | the belt; it fills the west end |
+| Glut | R8, 160 x 45 | 48 x 30 | 24 to 72 | the belt; it fills the 24 tiles west of this, and comes out into it |
 | Afterimage | G7, 200 x 45 | 40 x 22 | 60 to 100 | one screen exactly, so both of them are always seen; then two and a half screens of bare floor to the wall |
 | Selvedge | N5, 200 x 45 | 52 x 40 | 90 to 142 | the web; 36 after it pulls the room in |
 | The Heir | C9, 200 x 45 | 48 x 40 | 70 to 118 | the nursery floor and two galleries |
@@ -231,9 +231,9 @@ then goes out.
 | **Sicks up** | It counts a weight aloud: 36 | Bones in an arc, then fat on the belt, where he slides | Up to a rail | 30 |
 | **Swells** | The walls of it shine: 45 | Pushes out ten tiles, for five seconds | Give ground. Shoot the thin skin while it is stretched | 60 |
 
-**The turn.** The belt stops. It comes out of the hopper after him on its own weight, at 1 px a step, and does not stop. A rail over the middle of the room drops a drum in front of it every eight seconds.
+**The turn.** The belt stops. It comes out of the hopper after him on its own weight, at half a px a step, and does not stop. A rail drops a drum ten tiles in front of it at once, and another every eight seconds.
 
-**The test.** Only a drum burning **inside** it does harm now. It swallows whatever is in its way. So he lights a drum when it is within 15 tiles, not before, or it burns out, and gets over the next one himself.
+**The test.** Only a drum burning **inside** it does harm now. It swallows whatever is in its way. So he lights a drum when it is within 7 tiles, not before, or it burns out. A drum that burns inside it does 60 and drives it back 15 tiles, which is what it gains between two drums. Four win it, and he can miss three in a row.
 
 **After.** The Clot is a part of it, still beating, that he can drop when he is a cord. The scab it left in the back wall is the first thing to use it on.
 

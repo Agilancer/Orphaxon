@@ -84,7 +84,7 @@ export default {
     size: [4, 2],                       // screens; must agree with design/world.mjs
     theme: 'garden',
     rows: ['####…', '#...…'],           // one letter to a tile: # rock, . air, = thin, ~ hurts, / \\ slope, > < belt, * ice, w deep
-    doors: { L1: ['r', 36], L3: ['l', 18], L13: ['up', 60] },   // which wall, and the tile where the sill is
+    doors: { L1: ['r', 37], L3: ['l', 37], L13: ['up', 60] },   // which wall, and the tile where the sill is
     foes:  [['lumen', 58, 12]],
     finds: [['cell', 44, 8]],
     things: [['cap', 30, 34, { rise: 3, beat: 0 }]],

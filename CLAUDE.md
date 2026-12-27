@@ -27,7 +27,7 @@ A 2D action game in a browser, after Super Metroid and Metroid Dread. Own engine
 
 ## Rules
 
-- **Both critics must approve,** pictures and writing alike, before anything counts as finished.
+- **Both critics must approve,** pictures and writing alike, before anything counts as finished. **On the first pass** each area gets one quick round, major faults only; the rest is noted in HANDOFF.md, "Not fixed yet".
 - **Nothing may look like Warhammer.** No pointed arches, no skull ornaments, no robes, no huge round shoulders.
 - **No Godot.** No libraries. No downloaded art or sound.
 - **Never use a paid generator** without the owner's yes to that one call, with its settings and likely cost told first.

@@ -41,7 +41,7 @@ export const BOSSES = {
   manifest: { name: 'Manifest',   room: 'T8',  root: 1, gives: 'roll',     line: 'Everyone aboard is accounted for.', arena: [48, 40, 'the far end of the hold: three bays of 16', 100] },
   numb:     { name: 'Numb',       room: 'Q7',  root: 1, gives: 'stillshot', line: 'It stopped feeling it years ago.', arena: [60, 30, 'the ice in front of the wall, with three blocks of it standing', 40] },
   undertow: { name: 'Undertow',   room: 'S6',  root: 1, gives: 'ballast',   line: 'The water was never the trouble.', arena: [120, 40, 'four roofs over 120 tiles; it is 100 long', 60] },
-  glut:     { name: 'Glut',       room: 'R8',  root: 1, gives: 'clot',      line: 'It has been fed every day for eleven years.', arena: [48, 30, 'the belt; it fills the west end', 0] },
+  glut:     { name: 'Glut',       room: 'R8',  root: 1, gives: 'clot',      line: 'It has been fed every day for eleven years.', arena: [48, 30, 'the belt; it fills the 24 tiles west of this, and comes out into it', 24] },
   afterimage: { name: 'Afterimage', room: 'G7', root: 1, gives: 'overrun',  line: 'It is where you were.', arena: [40, 22, 'one screen exactly, so both of them are always seen; then two and a half screens of bare floor to the wall', 60] },
   selvedge: { name: 'Selvedge',   room: 'N5',  root: 1, gives: 'shear',     line: 'It only wants to put you back together.', arena: [52, 40, 'the web; 36 after it pulls the room in', 90] },
   heir:     { name: 'The Heir',   room: 'C9',  root: 0, gives: 'twin',      line: 'They made another one of you.', arena: [48, 40, 'the nursery floor and two galleries', 70] },
