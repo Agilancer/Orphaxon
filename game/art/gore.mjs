@@ -1,0 +1,20 @@
+// What is left of a thing: lumps, bones, gut, shell, wing and plate, each in eight turns; and what it leaves on the wall.
+import { Img, P, INK, clamp, hash, vnoise, piece, W, stuff, frame, turn, rng } from './kit.mjs';
+const B = P.blood, meat = stuff(B, { lo: 0, hi: 4, spec: 0.96, cuts: [0.05, 0.42, 0.76], fn: (q, i) => (hash((q.x / 1.6) | 0, (q.y / 1.6) | 0, 4) > 0.8 ? i - 1 : i) }), fat = stuff([B[1], B[2], B[4], P.bone[6], P.bone[7]], { cuts: [0, 0.4, 0.7, 0.9] }), bone = stuff(P.bone, { lo: 2, hi: 7, cuts: [-0.1, 0.25, 0.55, 0.8, 0.93] });
+const KINDS = {
+  meat: (Q, f) => { Q.ball(f, [0, 0, 0], [5.4, 3.8, 4], meat, 1); Q.ball(f, [3.4, -1.6, 1], [2.8, 2.6, 2.6], meat, 2); Q.ball(f, [-3, 1.6, 1.6], [2.4, 1.6, 2], fat, 3); },
+  bone: (Q, f) => { Q.tube([f.at(-7, 1, 0), f.at(0, -0.6, 0), f.at(6, 0.4, 0)], [1.7, 1.1, 1.6], bone, 1); Q.ball(f, [6.8, -0.8, 0], [1.7, 1.5, 1.5], bone, 1); Q.ball(f, [-5.6, 0.8, 0], [3.2, 2.6, 2.6], meat, 2); },
+  rib: (Q, f) => { for (const k of [-2.6, 0.6]) Q.tube([f.at(-6, 3 + k, 0), f.at(-1, -3 + k, 0), f.at(5, -3.4 + k, 0), f.at(8, 0 + k, 0)], [1.3, 1.2, 1, 0.4], bone, 1 + (k > 0)); Q.ball(f, [-4.6, 0.6, 0.6], [3, 3.4, 2.4], meat, 3); },
+  gut: (Q, f) => { const L = []; for (let i = 0; i <= 14; i++) L.push(f.at(-8 + i * 1.2, Math.sin(i * 1.15) * 3.2, Math.cos(i * 0.9) * 1.6)); Q.tube(L, L.map((_, i) => (i === 0 || i === 14 ? 0.9 : 1.8 + (i % 3) * 0.2)), W(meat, (q, i) => ((q.u * 14) % 1 < 0.2 ? i - 1 : i)), 1); },
+  shell: (Q, f) => { Q.plate(f, [[-8, -1], [-3, -5], [1, -3], [7, -4.6], [4, -0.6], [8, 2], [1.6, 1.6], [-0.4, 5], [-3, 1.4]], 0.8, W(stuff(P.shell, { lo: 0, hi: 4, cuts: [0.1, 0.45, 0.78] }), (q, i) => ((q.a + q.b * 0.6 + 40) % 4 < 0.7 ? i - 1 : i)), 1, { bev: 1.2 }); Q.ball(f, [-2.6, 0.4, 0.8], [3, 2, 1.4], meat, 2); Q.ball(f, [2.6, -1.4, 0.8], [1.8, 1.2, 1], meat, 2); },
+  wing: (Q, f) => { Q.plate(f, [[-8, 0], [-2, -4.4], [8, -5], [5, -1], [7, 2.4], [0, 2]], 0.5, W(stuff(P.lure, { lo: 0, hi: 2 }), (q, i) => (Math.abs((q.a * 0.5 + q.b * 1.4) % 3) < 0.5 ? 0 : i)), 1, { bev: 0.6 }); Q.ball(f, [-7, 0.6, 0], [2.4, 2, 2], meat, 2); },
+  plate: (Q, f) => { Q.plate(f, [[-6, -4], [3, -5], [7, 0], [2, 4.6], [-5, 3]], 1, stuff(P.iron, { lo: 1, hi: 5, cuts: [0, 0.4, 0.75] }), 1, { bev: 1.4 }); Q.ball(f, [-4.4, 1, 0.6], [2.8, 2.4, 1.6], meat, 2); },
+};
+export function gore(put) {
+  for (const [n, f] of Object.entries(KINDS)) for (let t = 0; t < 8; t++) put(`gib_${n}.${t}`, piece(26, 26, 13, 13, (Q) => f(Q, turn(turn(frame([0, 0, 0]), { yaw: 24 }), { pitch: t * 45 })), { need: 0.4 }), 13, 13);
+  // thrown on a wall behind: a heart, spokes that tear loose into drops, and runs that go down from it. One dark wash, two tones
+  for (let s = 0; s < 6; s++) { const q = rng(40 + s * 7), S = 92, c = S / 2, I = new Img(S, S + 30), sp = Array.from({ length: 9 + (s % 3) * 2 }, () => [q.r(0, 6.283), q.r(0.45, 1), q.r(0.1, 0.22)]), r0 = 11 + (s % 3) * 4;
+    const put_ = (x, y, k) => I.px(Math.round(x), Math.round(y), B[k]); for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const dx = x - c, dy = y - c, d = Math.hypot(dx, dy), a = Math.atan2(dy, dx); let R = r0 * (0.75 + vnoise(Math.cos(a) * 2.4 + 9, Math.sin(a) * 2.4 + 9, s) * 0.6); for (const [sa, l, w] of sp) { let da = Math.abs(a - sa) % 6.2832; da = Math.min(da, 6.2832 - da); if (da < w) R = Math.max(R, r0 + l * 30 * (1 - da / w) ** 2.2); } if (d < R && !(d > r0 * 1.2 && hash(x >> 1, y >> 1, s) > 0.86)) put_(x, y, d < R * 0.5 && vnoise(x / 4, y / 4, s + 2) > 0.52 ? 1 : 0); }
+    for (let i = 0; i < 26; i++) { const [sa, l] = sp[i % sp.length], d = r0 + l * q.r(24, 42), x = c + Math.cos(sa + q.r(-0.12, 0.12)) * d, y = c + Math.sin(sa + q.r(-0.12, 0.12)) * d, w = q() > 0.7 ? 2 : 1; for (let a = 0; a < w; a++) for (let b = 0; b < w + 1; b++) put_(x + a, y + b, 0); }
+    for (let i = 0; i < 6; i++) { const x = Math.round(c + q.r(-r0, r0)), y0 = Math.round(c + q.r(2, r0 * 0.7)), l = q.r(12, 44); for (let k = 0; k < l; k++) { put_(x, y0 + k, k > l - 3 ? 1 : 0); if (k < l * 0.4 || k > l - 3) put_(x + 1, y0 + k, 0); } } put(`onwall.${s}`, I, c, c); }
+}

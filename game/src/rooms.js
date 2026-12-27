@@ -18,7 +18,7 @@ const add = (r) => (ROOMS[r.id] = r);
 add(new Room('berth', 'Berth Nine', 124, 36, { theme: 'berth', open: true, start: [23, 28], map: [0, 3, 3, 1] }))
   .carve(3, 0, 118, 28).rock(33, 26, 12, 2).rock(37, 24, 6, 2).carve(49, 28, 13, 5).plat(49, 28, 4).plat(58, 28, 4).rock(80, 21, 9, 7).carve(80, 26, 9, 2).rock(101, 0, 23, 20).rock(3, 0, 2, 28)
   .plat(65, 23, 9).plat(73, 18, 6).plat(66, 14, 4).plat(62, 10, 8).plat(91, 24, 5)
-  .door('r', 28, 'shaft').item('tank', 65.5, 10).thing('sign', 28, 28, { text: 'berth' })
+  .door('r', 28, 'shaft').item('tank', 65.5, 10).thing('sign', 28, 28, { text: 'berth' }).thing('ship', 17.5, 28)
   .foe('gnawl', 40, 24, { calm: true }).foe('gnawl', 55, 33).foe('gnawl', 69, 23).foe('gnawl', 85, 21).foe('gnawl', 108, 20, { side: 'ceil' }).foe('lumen', 76, 13).foe('lumen', 95, 17);
 
 // 2. the way between: everything hangs off this

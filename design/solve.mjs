@@ -1,0 +1,51 @@
+// Proves the world in world.mjs can be played: node design/solve.mjs [--json]
+// 1 the plan is sound (rooms do not overlap, doors join rooms that touch)   2 it can be finished, and everything can be got
+// 3 nobody can be stuck: from every state a player can reach, the end is still in reach   4 how open it is
+import { AREAS, ROOMS, DOORS, FINDS, KEYS, EXTRAS, BOSSES, WORDS, ROUTE, ROOTS_NEEDED } from './world.mjs';
+const errs = [], R = Object.values(ROOMS), bossAt = Object.fromEntries(Object.entries(BOSSES).map(([k, b]) => [b.room, k]));
+export const cells = new Map();
+for (const r of R) for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) { const k = x + ',' + y; if (cells.has(k)) errs.push(`${r.id} lies over ${cells.get(k)} at ${k}`); cells.set(k, r.id); }
+// where two rooms touch: { x, y, v } v true for a door in a side wall
+export function seam(d) { const a = ROOMS[d.a], b = ROOMS[d.b]; if (!a || !b) return null; const span = (p, q, r, s) => [Math.max(p, r), Math.min(p + q, r + s) - 1];
+  for (const [l, r] of [[a, b], [b, a]]) if (l.x + l.w === r.x) { const [s, e] = span(l.y, l.h, r.y, r.h); if (s <= e) { const y = d.at ?? s; if (y < s || y > e) return null; return { x: r.x, y, v: true }; } }
+  for (const [t, u] of [[a, b], [b, a]]) if (t.y + t.h === u.y) { const [s, e] = span(t.x, t.w, u.x, u.w); if (s <= e) { const x = d.at ?? s; if (x < s || x > e) return null; return { x, y: u.y, v: false }; } } return null; }
+for (const d of DOORS) if (!seam(d)) errs.push(`${d.a}-${d.b}: they do not touch there`);
+for (const f of FINDS) if (!ROOMS[f.where]) errs.push(`${f.id}: no room ${f.where}`); for (const [k, b] of Object.entries(BOSSES)) if (ROOMS[b.room]?.boss !== k) errs.push(`${k} is not in ${b.room}`);
+if (Object.keys(AREAS).length !== 12 || Object.keys(BOSSES).length !== 12) errs.push('there must be twelve areas and twelve bosses');
+
+const has = (need, S) => { if (!need) return true; if (need === 'none') return false; if (WORDS[need]) return has(WORDS[need], S); if (need.includes('|')) return need.split('|').some((n) => has(n, S)); if (need.includes('&')) return need.split('&').every((n) => has(n, S)); if (need === 'roots') return S.roots >= ROOTS_NEEDED; return S.k.has(need); };
+const near = new Map(R.map((r) => [r.id, []])), into = new Map(R.map((r) => [r.id, []])); for (const d of DOORS) { near.get(d.a)?.push([d.b, d.need]); near.get(d.b)?.push([d.a, d.back]); into.get(d.b)?.push([d.a, d.need]); into.get(d.a)?.push([d.b, d.back]); }
+export const flood = (from, S, near_ = near) => { const seen = new Set([from]), q = [from]; while (q.length) { const r = q.pop(); for (const [n, need] of near_.get(r)) if (!seen.has(n) && has(need, S)) { seen.add(n); q.push(n); } } return seen; };
+const START = R.find((r) => r.start).id, big = (id) => KEYS[id] || EXTRAS[id];
+// what can be taken from a room set: keys lying about and bosses to beat
+const takes = (seen, S, skip) => { const o = []; for (const f of FINDS) if (big(f.id) && !S.k.has(f.id) && seen.has(f.where) && has(f.need, S)) o.push({ id: f.id, at: f.where }); for (const [k, b] of Object.entries(BOSSES)) if (!S.k.has('boss:' + k) && seen.has(b.room) && !skip?.has(k)) o.push({ id: 'boss:' + k, at: b.room, boss: k }); return o; };
+const add = (S, t) => { const k = new Set(S.k); k.add(t.id); let roots = S.roots; if (t.boss) { k.add(BOSSES[t.boss].gives); roots += BOSSES[t.boss].root; } return { k, roots }; };
+export function run(skip, at = START, S = { k: new Set(), roots: 0 }) { const log = []; for (;;) { const seen = flood(at, S), T = takes(seen, S, skip); if (!T.length) return { S, seen, log, at }; const t = T.map((t) => ({ t, back: 0 }))[0].t; S = add(S, t); at = t.at; log.push(t); } }
+
+export function report() {
+  const o = {}, full = run(); o.end = full.S.k.has('end'); if (!o.end) errs.push('it cannot be finished');
+  // everything, with nothing left behind: judged from the pad with all keys (the way up is open after the end)
+  const all = { k: new Set([...Object.keys(KEYS), ...Object.keys(EXTRAS), 'power', ...Object.keys(BOSSES).map((b) => 'boss:' + b)]), roots: 10 }, reach = flood(START, all); o.unreached = R.filter((r) => !reach.has(r.id) && r.id !== 'O6').map((r) => r.id); if (o.unreached.length) errs.push('rooms nobody can reach: ' + o.unreached); for (const f of FINDS) if (!has(f.need, all)) errs.push(`${f.id} in ${f.where} cannot be got`);
+  // every state a player can be in: what he holds and where he is standing (one room stands for all it can walk to and back from)
+  const seenS = new Map(), stack = [{ at: START, S: { k: new Set(), roots: 0 }, n: 0 }]; let short = null; let stuck = null; const orders = new Map(), firsts = new Map(), avail = new Map(), ok = new Map();
+  const key = (S, home) => [...S.k].sort().join() + '@' + home, home = (at, S) => { const f = flood(at, S), b = flood(at, S, into); return [[...f].filter((r) => b.has(r)).sort()[0], f]; };
+  while (stack.length) { const { at, S, n: took } = stack.shift(), [h, f] = home(at, S), k = key(S, h); if (seenS.has(k)) continue; seenS.set(k, 1); if (S.k.has('end')) { if (!short || took < short.n) short = { n: took, bosses: [...S.k].filter((x) => x.startsWith('boss:')).length }; continue; } const T = takes(f, S); if (!T.length) { stuck = { at, k: [...S.k] }; break; } const inv = [...S.k].sort().join(); if (!avail.has(inv)) avail.set(inv, new Set()); for (const t of T) { avail.get(inv).add(t.id); stack.push({ at: t.at, S: add(S, t), n: took + 1 }); }
+    // stepping through a one-way door with nothing new in hand is a state too
+    for (const d of DOORS) for (const [a, b, n, m] of [[d.a, d.b, d.need, d.back], [d.b, d.a, d.back, d.need]]) if (f.has(a) && has(n, S) && !has(m, S)) stack.unshift({ at: b, S, n: took }); if (seenS.size > 400000) { o.capped = true; break; } }
+  o.states = seenS.size; o.short = short; if (short && short.bosses < ROOTS_NEEDED + 2) errs.push(`the end can be reached with only ${short.bosses} bosses dead: something goes round the roots`); o.stuck = stuck; if (stuck) errs.push(`stuck in ${stuck.at} holding ${stuck.k.filter((x) => !x.startsWith('boss')).join(', ')}`);
+  // the route a first game is expected to take
+  { let S = { k: new Set(), roots: 0 }, at = START; o.route = [{ name: 'Landing', rooms: flood(at, S).size }]; for (const [name, L] of ROUTE) { for (const id of L) { const t = takes(flood(at, S), S).find((t) => t.id === id); if (!t) { errs.push(`the route breaks at ${id}`); break; } S = add(S, t); at = t.at; } o.route.push({ name, rooms: flood(START, S).size, seen: [...flood(START, S)] }); } }
+  // how many things there are to go for, by how many bosses are down
+  const by = {}; for (const [inv, s] of avail) { const n = inv.split(',').filter((x) => x.startsWith('boss:')).length, m = [...s].filter((x) => x.startsWith('boss:')).length; (by[n] ||= []).push(m); } o.choice = Object.fromEntries(Object.entries(by).map(([n, v]) => [n, { least: Math.min(...v), most: Math.max(...v), mean: +(v.reduce((a, b) => a + b, 0) / v.length).toFixed(1) }]));
+  // which bosses can be left alive, alone and in pairs
+  const B = Object.keys(BOSSES).filter((b) => BOSSES[b].root), can = (s) => run(new Set(s)).S.k.has('end'); o.skipOne = B.filter((b) => can([b])); o.skipTwo = []; for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) if (can([B[i], B[j]])) o.skipTwo.push([B[i], B[j]]);
+  // the number of orders the bosses can fall in: how many distinct sets of dead bosses a game can pass through
+  o.sets = new Set([...avail.keys()].map((i) => i.split(',').filter((x) => x.startsWith('boss:')).join())).size;
+  // each key: what it opens and where
+  const uses = (n) => (WORDS[n] || n || '').split(/[|&]/); o.keys = {}; for (const k of Object.keys(KEYS)) { const L = []; for (const d of DOORS) if (uses(d.need).includes(k) || uses(d.back).includes(k)) L.push([ROOMS[d.a].area, `${d.a}-${d.b}`]); for (const f of FINDS) if (uses(f.need).includes(k)) L.push([ROOMS[f.where].area, `${f.id} in ${f.where}`]); const at = FINDS.find((f) => f.id === k)?.where || Object.values(BOSSES).find((b) => b.gives === k).room; o.keys[k] = { at, area: ROOMS[at].area, locks: L.length, areas: [...new Set(L.map((l) => l[0]))], list: L.map((l) => l[1]) }; if (new Set(L.map((l) => l[0])).size < 3) errs.push(`${k} is used in fewer than three areas`); }
+  o.count = { rooms: R.length, cells: cells.size, doors: DOORS.length, cells_: FINDS.filter((f) => f.id === 'cell').length, packs: FINDS.filter((f) => f.id === 'pack').length, tins: FINDS.filter((f) => f.id === 'tin').length, saves: R.filter((r) => r.save).length, perArea: Object.fromEntries(Object.values(AREAS).map((a) => [a.id, a.rooms.length])) };
+  // the farthest anyone is from a save, in screens walked
+  const dist = new Map(R.filter((r) => r.save).map((r) => [r.id, 0])), q = [...dist.keys()]; while (q.length) { q.sort((a, b) => dist.get(a) - dist.get(b)); const r = q.shift(); for (const [n] of near.get(r)) { const c = dist.get(r) + Math.max(ROOMS[n].w, ROOMS[n].h); if (c < (dist.get(n) ?? 1e9)) { dist.set(n, c); q.push(n); } } } o.saveFar = [...dist].sort((a, b) => b[1] - a[1]).slice(0, 5);
+  o.errs = errs; return o;
+}
+if (process.argv[1]?.endsWith('solve.mjs')) { const t = Date.now(), o = report(); if (process.argv.includes('--json')) console.log(JSON.stringify(o, null, 1)); else { console.log(o.errs.length ? 'NOT SOUND\n  ' + o.errs.join('\n  ') : 'SOUND: it can be finished, everything can be got, and nobody can be stuck.'); console.log(o.count); console.log('states', o.states, o.capped ? '(stopped early)' : '', '| sets of dead bosses', o.sets); console.log('bosses to choose from, by how many are dead', o.choice); console.log('can be left alive:', o.skipOne.join(', '), '| pairs', o.skipTwo.length); for (const [k, v] of Object.entries(o.keys)) console.log(' ', k.padEnd(10), 'from', v.at.padEnd(4), v.area.padEnd(8), 'opens', String(v.locks).padStart(2), 'in', v.areas.length, 'areas:', v.list.join('; ')); console.log('shortest game', o.short, '| the route opens', o.route.map((r) => `${r.name} ${r.rooms}`).join(', ')); console.log('farthest from a save', o.saveFar.map((s) => s.join(' ')).join(', ')); } console.log((Date.now() - t) / 1000 + 's'); process.exit(o.errs.length ? 1 : 0); }

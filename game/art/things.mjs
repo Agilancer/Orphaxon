@@ -1,8 +1,9 @@
 // Everything small: shots, sparks, blasts, what he picks up, doors, the press, the pod, the badge, and the name.
 import { Img, P, INK, clamp, lerp, hash, fbm, vnoise, bayer, rng, shift, piece, M, W, lit, stuff, frame, turn, bone, add } from './kit.mjs';
 import { boulder } from './haulback.mjs'; import { crescent } from './smear.mjs';
+import { ship } from './ship.mjs'; import { gore } from './gore.mjs';
 const rad = Math.PI / 180, DIRS = [0, 45, 90, -45, -90];
-export function things(put) {
+export function things(put) { ship(put); gore(put);
   // a dart of light: a head and a tail, at an angle, in hard bands
   const dart = (R, a, l, w, t, o = {}) => { const S = Math.ceil(l * 2 + 8), I = new Img(S, S), c = S / 2, dx = Math.cos(a * rad), dy = -Math.sin(a * rad); for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const px = x + 0.5 - c, py = y + 0.5 - c, u = (px * dx + py * dy) / l, v = Math.abs(-px * dy + py * dx) / w; if (u > 1 || u < -1) continue; const k = u > 0.55 ? 1 - ((u - 0.55) / 0.45) ** 2 : u > 0 ? 1 : Math.pow(1 + u, 0.75) * (1 + u * 0.22 * Math.sin(u * 9 + t * 2)); const q = v / Math.max(0.01, k); if (q > 1) continue; const n = R.length - 1; I.px(x, y, q < 0.36 && u > -0.5 ? R[n] : q < 0.66 && u > -0.7 ? R[n - 1] : u < -0.55 && (x + y) & 1 ? 0 : R[n - (o.d || 2)]); } return [I, c]; };
   const all = (name, n, f) => { for (const a of DIRS) for (let t = 0; t < n; t++) { const [I, c] = f(a, t); put(`${name}_${a}.${t}`, I, c, c); } };
