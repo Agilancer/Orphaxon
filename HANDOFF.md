@@ -16,7 +16,7 @@ Where Orphaxon stands, and what to do next. Keep this page true. Change it in th
 
 ## Planned and proved, not built
 
-The other rooms (142 in the plan), nine bosses, 28 foes, ten finds, the map screen, the hunts, the escape and the ending. The world is in `design/world.mjs` and the solver says it is sound.
+The rooms (143 in the plan, on 722 screens), nine bosses, 28 foes, ten finds, the map screen, the hunts, the escape and the ending. The world is in `design/world.mjs` and the solver says it is sound.
 Everything in [docs/](docs/) that is not marked built is a plan.
 
 The present five rooms were made before the plan and do not fit its sizes or doors. They stay until theirs replace them.
@@ -25,7 +25,7 @@ The present five rooms were made before the plan and do not fit its sizes or doo
 
 Do one step, check it, show it to the critics, commit it, then the next.
 
-1. **Make room for a big world.** The six changes in [docs/CODE.md](docs/CODE.md), "Going from five rooms to 142". Keep the five rooms playing the whole time.
+1. **Make room for a big world.** The seven changes in [docs/CODE.md](docs/CODE.md), "Going from five rooms to 143". Keep the five rooms playing the whole time.
 2. **Berth Nine and the top of the Long Drop, all of it,** to the plan: B1 to B12, D1 to D3, D9, D10. No boss. This proves the whole way of working. Do not start anything else until it is good.
 3. **The Lung, all of it.** Marrow Rounds, Threnody with Unstring, the breath. After this the first hour is real.
 4. **The Works.** Spring Greaves, Haulback with the Lining.
@@ -47,11 +47,13 @@ For each area: rooms as bare grids first, played and passed by `reach.mjs`. Then
 
 ## Known faults
 
-- `phone.mjs` measures frame time truly only when the computer is otherwise idle. The game before this work failed it as well. `pace.mjs`, old against new, turn about, found the new one no slower in any
-  room.
+- `phone.mjs` fails its frame times on a busy computer, and did for the game before this work too. It has **not** passed since: the computer was never idle. `pace.mjs`, which counts processor time and
+  is steady, says the blood and ash cost 0.05 to 0.10 ms a frame on this machine (berth 0.41 to 0.51, creche 0.87 to 0.92). Small, but it is not nothing. Nobody has tried it on a real phone.
 - The Heir beats a plain player eight times in eight in `fights.mjs`. It did before. It is the last boss of the present game and meant to be hard, but nobody has tested it with people.
 - There is no setting to turn blood off.
 - The save pod in the Drop is still the old one: clean, purple, no chair.
+- Haulback is 60 px high, no taller than the hero, and looks like a large dog. It is to be 96 when the Works is rebuilt.
+- No foe shows whether it can be countered. The glint in [docs/art/ENEMIES.md](docs/art/ENEMIES.md) is not made.
 
 ## What the critics said
 

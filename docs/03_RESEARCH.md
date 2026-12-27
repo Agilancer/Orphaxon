@@ -97,8 +97,8 @@ Super Metroid and Dread weigh the same, and more than the rest together.
 | Game | What we take | Where it is here | What we leave |
 |---|---|---|---|
 | **Super Metroid** | A quiet landing in the rain with nothing to fight. The ship as home. Rooms that teach with no words. A world stacked in depth around shafts. Items that turn up in rooms you thought were finished | The Pad, the Queue, the Long Drop as the spine, the empty walk before every boss | Its slow, floaty fall; hidden blocks with no sign at all |
-| **Metroid Dread** | How fast and close he moves. The counter. Areas threaded through each other by many short links. The hunter with marked zones. Bosses who are learned, and are fair | The movement; the Heir in four marked zones; 21 doors that cross between areas | Being carried to the next item. Hunt zones that all look alike |
+| **Metroid Dread** | How fast and close he moves. The counter. Areas threaded through each other by many short links. The hunter with marked zones. Bosses who are learned, and are fair | The movement; the Heir in four marked zones; 23 doors that cross between areas | Being carried to the next item. Hunt zones that all look alike |
 | **Metroid II** | A count of what is left, and a world that opens as it falls | The ten roots at the Collar | Sameness from room to room |
-| **Metroid** (NES) | Being nowhere, alone, with no help. Black space that is allowed to be black | The Tamar before the power is on; the Stump | Repeated rooms; starting at thirty energy |
+| **Metroid** (NES) | Being nowhere, alone, with no help. Black space that is allowed to be black | The Tamar, which has no lights; the Stump | Repeated rooms; starting at thirty energy |
 | **Metroid Fusion** | Something with your own face, that you cannot fight yet. An area that changes after you leave it | The Heir; the Loom, which mends | Being told where to go by a computer |
 | **Zero Mission** | An early game that flows, and shortcuts left in for people who are good | The two-door choice at First Landing; finds that skilled players take early | The last act without weapons |

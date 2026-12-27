@@ -6,8 +6,8 @@ The owner asked for lots of it. So: nothing in this game just disappears. It com
 
 ## What it is for
 
-Three things, in this order. It tells the player the shot landed. It makes a kill feel like one. And when he comes back an hour later, the
-room remembers.
+Three things, in this order. It tells the player the shot landed. It makes a kill feel like one. And when he comes back, the
+room remembers: the last eight rooms he was in keep their stains.
 
 ## How it works
 
@@ -17,8 +17,8 @@ room remembers.
 | **A kill** | The body breaks into 5 px squares of its own picture; 9 to 11 gibs come out of a small foe; 54 drops of blood; a splash on the wall behind |
 | **A boss dying** | It bleeds all through its death, gives 12 or so gibs when it drops and about 30 more at the end, and leaves up to four splashes |
 | **He is hurt** | He bleeds red, more for a harder hit |
-| **Gibs** | Turn in the air in eight steps, trail blood, bounce, slide, leave a mark where they land. They lie there until he leaves the room |
-| **Stains** | Spread along a floor, run down a wall. They stay when he leaves and comes back. The last eight rooms keep theirs |
+| **Gibs** | Turn in the air in eight steps, trail blood, bounce, slide, leave a mark where they land. Once still, they go two steps darker (`gibd_`), so a floor of them does not hide the next foe. They lie there until he leaves the room |
+| **Stains** | Spread along a floor, run down a wall. They stay when he leaves and comes back. After eight more rooms the oldest is wiped |
 | **Splashes** | Only where something is behind to catch them. Never on open sky |
 
 ## Kinds of gib
@@ -38,7 +38,7 @@ gnawl: [11, ['meat', 'shell', 'gut', 'shell', 'bone', 'meat'], 4.4, 1]
 Everything bleeds the same red. A thing may be teal or violet outside, and it is red in the middle. The acid flash of a Gnawl and the pink of a
 Lumen are its insides burning, and go in half a second. The blood is what is left.
 
-In the air, blood is bright (`blood` 2 to 4). When it lands it is dark (1 to 2), with a black edge (0). Dark, it does not fight with the floor.
+In the air, blood and gibs are bright (`blood` 2 to 4). When it lands it is dark (1 to 2), with a black edge (0). Dark, it does not fight with the floor.
 
 ## By area
 

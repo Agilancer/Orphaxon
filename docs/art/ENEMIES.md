@@ -1,6 +1,6 @@
 # Enemies
 
-Thirty kinds: about three to an area. Two are built (Gnawl and Lumen). The rest are designed here and not made.
+Thirty kinds: two or three to an area. Two are built (Gnawl and Lumen). The rest are designed here and not made.
 
 ## What every one of them needs
 
@@ -10,7 +10,7 @@ Thirty kinds: about three to an area. Two are built (Gnawl and Lumen). The rest 
 4. **One question it asks the player,** in a word or two: *stay off the floor*, *turn round*, *be quiet*.
 5. **A tell you can read at arm's length on a phone:** a gather of 14 to 30 frames that changes its outline, and a sound.
 6. **A counter answer.** What happens if he counters it, and whether it can be countered at all. A thing that cannot must show it: no
-   flash of light at the gather.
+   glint at the gather. The glint is a gold cross of five pixels, for four steps, at the part that will hit him, on the last steps of the gather. *To make.*
 7. **A way it comes apart.** Which gibs and how many ([GORE.md](GORE.md)). Everything bleeds red, whatever colour it is outside.
 
 **Learning them.** A new kind is met alone, in a room with nowhere worse to be, then in a pair, then with others. Two or three kinds to
@@ -64,7 +64,7 @@ takes four quick shots or one held one. The figures for the 28 not made yet are 
 |---|---|---|---|---|---|---|---|
 | **Draught** | 3 | Long and thin, flat to the floor. Only its edge shows in lamp light | Slides downhill at his feet. The ship leans, so it always comes from one side | Know which way is down | Jump, and shoot behind you | 18 | long bones, skin |
 | **Bunk** | 2 | A bed on the wall, made up, with someone still in it | Folds out when he is under it and holds on | Look at what is made up and what is not | Unstring out of it | 36 | rib, cloth, meat |
-| **Stowage** | 2 | A cargo net with arms through it | Hangs. Closes when he is underneath and drags him up | Look for hands | Shear or shoot the hook | 50 | many small pieces, many hands |
+| **Stowage** | 2 | A cargo net with arms through it, on a trolley rail | Slides downhill as the ship leans and fills the way like a door. What touches it is held | Get past, or bring it down | Shoot the hook it hangs by, or slide under as it swings away | 50 | many small pieces, many hands |
 
 ### The Quiet
 
@@ -118,7 +118,7 @@ takes four quick shots or one held one. The figures for the 28 not made yet are 
 
 ## Blood in the numbers
 
-Gnawl throws 11 pieces, Lumen 9. A small foe throws 6 to 10, a middle one 12 to 18, a big one 20 or more. See [GORE.md](GORE.md) for how.
+Gnawl throws 11 pieces, Lumen 9. A small foe throws 6 to 11, a middle one 12 to 18, a big one 20 or more. See [GORE.md](GORE.md) for how.
 
 ## Making one
 

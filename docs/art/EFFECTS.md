@@ -8,8 +8,8 @@ Three things make the light in a room, in `game/src/world.js`.
 
 | | What it is | Now |
 |---|---|---|
-| `VEIL` | A flat dark over everything **behind** the footing. It pushes the wall back | 0.1 to 0.5 |
-| `DARK` | A dark over the whole picture that lamps cut holes in | 0.3 to 0.42 |
+| `VEIL` | A flat dark over everything **behind** the footing. It pushes the wall back | 0.10 to 0.26 |
+| `DARK` | A dark over the whole picture that lamps cut holes in | 0.24 to 0.34 |
 | `light(x, y, r, colour, a)` | A glow in dithered rings, hard-edged. Colours: `gold ember teal pink red violet acid` | |
 
 - **Every light has a thing it comes from.** A lamp, a gill, a visor, a fire. Never a glow in mid-air.
@@ -55,7 +55,7 @@ Violet, gold and teal. Foes' shots are red, green, orange or pink and have a **d
 | Lance | A thin teal line, there all at once, that fades from the near end. What it goes through is lit from inside for a moment | to make |
 | Stillshot | A white dart. Where it lands, colour drains out to `frost`, in five steps, and comes back over the last second | to make |
 | Clot | A dark red lump that swells three times, then bursts wet | to make |
-| Overrun | Speed lines are the wrong idea. The **room's** loose things lift toward him as he goes by, and his outline goes gold | to make |
+| Overrun | The **room's** loose things lift toward him as he goes by, and his outline goes gold. No speed lines | to make |
 | Shear | A wheel of three crescents, violet edge, no trail | to make |
 | Unstring | He comes apart into the two cords from the head down in nine frames, and is a bright line with a gold end. Rags stay behind and catch up | to make |
 
@@ -76,10 +76,10 @@ Shake is in the settings, from none to full. *To make.*
 ## Set effects, one to an area (all to make)
 
 - **Lung:** the breath. Eight seconds. Grass, caps, motes, the light under the gills and the music all move together.
-- **Tamar:** power comes back a bay at a time, with a thud for each.
+- **Tamar:** when she rolls, everything loose slides to the other side, bay after bay from the hold to the lock, each with its own crash. It takes twelve seconds and he can hear it go past him.
 - **Quiet:** a ring runs out along the ground from any noise he makes. It is how he learns what is loud.
-- **Low Water:** below the surface everything slows by a fifth, his cords float up, and sound goes dull.
+- **Low Water:** below the surface foes and falling things move at three quarters of their speed, his cords float up, and sound goes dull. With Ballast he moves as he does on land.
 - **Glare:** entering it whites out the screen for two seconds, then his visor shuts and the picture comes back, darker than before.
 - **Loom:** cut a thread and the light runs away down it, off the edge of the screen. Something moves over there.
-- **Stump:** no effects at all until the hand closes. Then all of them.
+- **Stump:** none, until the hand closes.
 - **Escape:** the doors he opened are still open. Each one he passes goes dark behind him.

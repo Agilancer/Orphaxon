@@ -17,9 +17,9 @@ it has a face: a brow, two slanted panes for eyes, a grille for a mouth. It shou
 | Brow | One long gold line, thin, chipped, coming to a shallow V |
 | Panes | Teal, lit from inside. Dark until its heart is back |
 | Engines | Two round cowls with slats, and fire low behind the slats |
-| Blades | Four, swept up and out. **The right upper one is broken off** |
+| Blades | Two, swept up and out. **The right one is snapped at half its length.** The lower pair are the legs |
 | Legs | Two, thin, bent, on flat feet |
-| Number | **18**, stencilled small above the right pane |
+| Number | **18**, stencilled small in the middle of the brow |
 | Hands | Dark red marks along the lower hull, at the height of a person's hand. Nobody explains them |
 
 ## What it does

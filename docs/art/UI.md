@@ -9,8 +9,8 @@ The screen belongs to the game. Everything here is small, in a corner, and quiet
 | Energy | Top left | A number and a bar in ten pieces. Teal; red for what was just lost. A cell is a small block above the bar |
 | Rounds | Under it | A shell and a number. Not shown until he has them |
 | Small map | Top right | The room, him, doors, saves |
-| Boss | Bottom, middle | Name, a thin gold bar with a mark at the turn |
-| A line of words | Bottom, middle | One at a time. A gold stroke at its left |
+| Boss | Bottom, middle | Name, a thin red bar with a mark at each turn. The Heir's has two |
+| A line of words | Top, middle, at y 66 | One at a time. A gold stroke at its left. Never low down: on a phone the thumbs are there |
 | Place name | High in the middle, once, on first arrival | Gold, fades in two seconds |
 
 At a quarter of his strength the number turns red and his breath can be heard. No flashing screen edge.
@@ -29,12 +29,11 @@ Panels are `#1a1030` with a violet line. Gold is chosen, teal is health, red is 
 The most used screen in the game. It has to answer three questions: where am I, where have I not been, and what stopped me.
 
 - Shows rooms he has walked through, in the area's colour. A map room fills in the outline of the rest in grey.
-- **Marks each lock he has met with its sign,** the same one as on the wall. When he gains what opens it, those marks light up, once. That is all
-  the help there is.
+- **Marks each lock he has met with its sign,** the same one as on the wall. When he gains what opens it, those marks light up, once.
 - Marks finds he has seen and not reached.
 - Eight pins of his own.
 - No line to the next goal, ever.
-- When he is stuck, which is ten minutes with nothing new, one unlit lamp on the map comes on, at the nearest place with something new to do. It can
+- One piece of help beyond that. After ten minutes with no new room, find or dead boss, a lamp comes on on the map at the nearest place where there is one. It says where and never why. It can
   be turned off.
 
 Built: rooms, doors, saves, him, finds not taken. **To make:** the rest.

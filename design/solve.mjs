@@ -1,7 +1,7 @@
 // Proves the world in world.mjs can be played: node design/solve.mjs [--json]
 // 1 the plan is sound (rooms do not overlap, doors join rooms that touch)   2 it can be finished, and everything can be got
 // 3 nobody can be stuck: from every state a player can reach, the end is still in reach   4 how open it is
-import { AREAS, ROOMS, DOORS, FINDS, KEYS, EXTRAS, BOSSES, WORDS, ROUTE, ROOTS_NEEDED } from './world.mjs';
+import { PLAN, KINDS } from './plan.mjs'; import { AREAS, ROOMS, DOORS, FINDS, KEYS, EXTRAS, BOSSES, WORDS, ROUTE, ROOTS_NEEDED } from './world.mjs';
 const errs = [], R = Object.values(ROOMS), bossAt = Object.fromEntries(Object.entries(BOSSES).map(([k, b]) => [b.room, k]));
 export const cells = new Map();
 for (const r of R) for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) { const k = x + ',' + y; if (cells.has(k)) errs.push(`${r.id} lies over ${cells.get(k)} at ${k}`); cells.set(k, r.id); }
@@ -11,6 +11,11 @@ export function seam(d) { const a = ROOMS[d.a], b = ROOMS[d.b]; if (!a || !b) re
   for (const [t, u] of [[a, b], [b, a]]) if (t.y + t.h === u.y) { const [s, e] = span(t.x, t.w, u.x, u.w); if (s <= e) { const x = d.at ?? s; if (x < s || x > e) return null; return { x, y: u.y, v: false }; } } return null; }
 for (const d of DOORS) if (!seam(d)) errs.push(`${d.a}-${d.b}: they do not touch there`);
 for (const f of FINDS) if (!ROOMS[f.where]) errs.push(`${f.id}: no room ${f.where}`); for (const [k, b] of Object.entries(BOSSES)) if (ROOMS[b.room]?.boss !== k) errs.push(`${k} is not in ${b.room}`);
+for (const r of R) { const p = PLAN[r.id]; if (!p) errs.push(`${r.id} has no line in plan.mjs`); else { if (!'teach test rest frighten show reward join boss'.split(' ').includes(p[0])) errs.push(`${r.id}: ${p[0]} is not a purpose`); for (const k of (p[2] || '').split(' ').filter(Boolean)) if (!KINDS.includes(k)) errs.push(`${r.id}: no such foe as ${k}`); if (!!r.boss !== (p[0] === 'boss')) errs.push(`${r.id}: a boss room must say so`); if ((p[2] || '').split(' ').length > 3) errs.push(`${r.id}: more than three kinds of foe`); } }
+for (const k of Object.keys(PLAN)) if (!ROOMS[k]) errs.push(`plan.mjs has a line for ${k}, which is not a room`);
+for (const [k, b] of Object.entries(BOSSES)) if (!b.arena || b.arena[0] > ROOMS[b.room].w * 40 || b.arena[1] > ROOMS[b.room].h * 22.5) errs.push(`${k}: its arena does not fit in ${b.room}`);
+// a loop in every area but the last: more doors inside it than a tree of its rooms would have
+export const loops = Object.fromEntries(Object.values(AREAS).map((a) => { const L = DOORS.filter((d) => ROOMS[d.a]?.area === a.id && ROOMS[d.b]?.area === a.id); return [a.id, L.length - (a.rooms.length - 1)]; })); for (const [a, n] of Object.entries(loops)) if (n < 1 && a !== 'stump' && a !== 'drop') errs.push(`${a} has no loop in it: every way in is the way out`);
 if (Object.keys(AREAS).length !== 12 || Object.keys(BOSSES).length !== 12) errs.push('there must be twelve areas and twelve bosses');
 
 const has = (need, S) => { if (!need) return true; if (need === 'none') return false; if (WORDS[need]) return has(WORDS[need], S); if (need.includes('|')) return need.split('|').some((n) => has(n, S)); if (need.includes('&')) return need.split('&').every((n) => has(n, S)); if (need === 'roots') return S.roots >= ROOTS_NEEDED; return S.k.has(need); };
@@ -25,7 +30,7 @@ export function run(skip, at = START, S = { k: new Set(), roots: 0 }) { const lo
 export function report() {
   const o = {}, full = run(); o.end = full.S.k.has('end'); if (!o.end) errs.push('it cannot be finished');
   // everything, with nothing left behind: judged from the pad with all keys (the way up is open after the end)
-  const all = { k: new Set([...Object.keys(KEYS), ...Object.keys(EXTRAS), 'power', ...Object.keys(BOSSES).map((b) => 'boss:' + b)]), roots: 10 }, reach = flood(START, all); o.unreached = R.filter((r) => !reach.has(r.id) && r.id !== 'O6').map((r) => r.id); if (o.unreached.length) errs.push('rooms nobody can reach: ' + o.unreached); for (const f of FINDS) if (!has(f.need, all)) errs.push(`${f.id} in ${f.where} cannot be got`);
+  const all = { k: new Set([...Object.keys(KEYS), ...Object.keys(EXTRAS), 'roll', ...Object.keys(BOSSES).map((b) => 'boss:' + b)]), roots: 10 }, reach = flood(START, all); o.unreached = R.filter((r) => !reach.has(r.id) && r.id !== 'O6').map((r) => r.id); if (o.unreached.length) errs.push('rooms nobody can reach: ' + o.unreached); for (const f of FINDS) if (!has(f.need, all)) errs.push(`${f.id} in ${f.where} cannot be got`);
   // every state a player can be in: what he holds and where he is standing (one room stands for all it can walk to and back from)
   const seenS = new Map(), stack = [{ at: START, S: { k: new Set(), roots: 0 }, n: 0 }]; let short = null; let stuck = null; const orders = new Map(), firsts = new Map(), avail = new Map(), ok = new Map();
   const key = (S, home) => [...S.k].sort().join() + '@' + home, home = (at, S) => { const f = flood(at, S), b = flood(at, S, into); return [[...f].filter((r) => b.has(r)).sort()[0], f]; };
@@ -43,7 +48,7 @@ export function report() {
   o.sets = new Set([...avail.keys()].map((i) => i.split(',').filter((x) => x.startsWith('boss:')).join())).size;
   // each key: what it opens and where
   const uses = (n) => (WORDS[n] || n || '').split(/[|&]/); o.keys = {}; for (const k of Object.keys(KEYS)) { const L = []; for (const d of DOORS) if (uses(d.need).includes(k) || uses(d.back).includes(k)) L.push([ROOMS[d.a].area, `${d.a}-${d.b}`]); for (const f of FINDS) if (uses(f.need).includes(k)) L.push([ROOMS[f.where].area, `${f.id} in ${f.where}`]); const at = FINDS.find((f) => f.id === k)?.where || Object.values(BOSSES).find((b) => b.gives === k).room; o.keys[k] = { at, area: ROOMS[at].area, locks: L.length, areas: [...new Set(L.map((l) => l[0]))], list: L.map((l) => l[1]) }; if (new Set(L.map((l) => l[0])).size < 3) errs.push(`${k} is used in fewer than three areas`); }
-  o.count = { rooms: R.length, cells: cells.size, doors: DOORS.length, cells_: FINDS.filter((f) => f.id === 'cell').length, packs: FINDS.filter((f) => f.id === 'pack').length, tins: FINDS.filter((f) => f.id === 'tin').length, saves: R.filter((r) => r.save).length, perArea: Object.fromEntries(Object.values(AREAS).map((a) => [a.id, a.rooms.length])) };
+  o.count = { rooms: R.length, cells: cells.size, doors: DOORS.length, cells_: FINDS.filter((f) => f.id === 'cell').length, packs: FINDS.filter((f) => f.id === 'pack').length, tins: FINDS.filter((f) => f.id === 'tin').length, hidden: FINDS.filter((f) => f.hidden).length + DOORS.filter((d) => d.hidden).length, loops, saves: R.filter((r) => r.save).length, perArea: Object.fromEntries(Object.values(AREAS).map((a) => [a.id, a.rooms.length])) };
   // the farthest anyone is from a save, in screens walked
   const dist = new Map(R.filter((r) => r.save).map((r) => [r.id, 0])), q = [...dist.keys()]; while (q.length) { q.sort((a, b) => dist.get(a) - dist.get(b)); const r = q.shift(); for (const [n] of near.get(r)) { const c = dist.get(r) + Math.max(ROOMS[n].w, ROOMS[n].h); if (c < (dist.get(n) ?? 1e9)) { dist.set(n, c); q.push(n); } } } o.saveFar = [...dist].sort((a, b) => b[1] - a[1]).slice(0, 5);
   o.errs = errs; return o;

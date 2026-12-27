@@ -24,7 +24,7 @@ built, in Berth Nine, the Long Drop, the Lung, the Works and the Creche.
 5. **Openings** are pressed frames with their corners off, slab doors, or torn holes. No arches that come to a point.
 6. **Repeat nothing within two screens.** Turn it, break it, or leave it out.
 7. **The nerve goes in where there was power.** Follow a cable and you find it. It is thickest near the bottom of the world.
-8. **The queue is everywhere,** thinning out as you go down. People stopped where the line stopped moving. See `stander()` in
+8. **The queue is everywhere,** thinning out as you go down. Never on one screen with a Sleeper or an Usher: a player must not have to ask which of the still people is a foe. Where they are in one area, the queue has its back to us and no outline, and the foe has its face to us and one. People stopped where the line stopped moving. See `stander()` in
    `game/art/dead.mjs`; no two are the same. Under the Collar there are none.
 9. **Main doors have a lamp over them. Optional ones do not.**
 10. **Leave a third of the wall empty.** Dark, quiet wall is what makes the rest of it worth looking at.
@@ -44,7 +44,7 @@ built, in Berth Nine, the Long Drop, the Lung, the Works and the Creche.
 | Light | A low sun behind the planet, almost gone. Red lamps on the masts |
 | Air | Ash, falling slowly to the left |
 | Big things | The ship. The ringed planet. Magpie's nest overhead. The *Tamar* on its side at the right edge |
-| Props | Floor numbers, 55 to 212. Gantry. Fallen containers. Pipe ends. Teal salt crystals. A handrail worn bright in one place |
+| Props | Floor numbers, 55 to 212. Gantry. Fallen containers. Pipe ends. Salt, grown up in grey spikes. A handrail worn bright in one place |
 | Sound | Wind on wire. The ship ticking as it cools |
 | Never | Bright purple dusk. Plants |
 
@@ -101,15 +101,15 @@ built, in Berth Nine, the Long Drop, the Lung, the Works and the Creche.
 
 ## 5. The Tamar · the wreck
 
-*A ship lying twelve degrees over, dark until you give it back its power.*
+*A ship lying twelve degrees over. Kill what hangs in her hold and she rolls the other way.*
 
 | | |
 |---|---|
 | Was | The hauler that was to take everyone home |
-| Shape | Everything square, and everything leaning 12 degrees |
+| Shape | Everything square, and everything **painted** leaning 12 degrees. The room itself is level tiles and steps: see [LAYOUT.md](LAYOUT.md) |
 | Made of | Painted steel the green of old hospitals, chipped; padded walls; labels |
 | Ramps | New: `hull` (`#08100f #12201e #203431 #344c46 #52705f #7f9c86 #b8ccb4`), `iron`, `bone` |
-| Light | None but his lamp and his shots. After Manifest, strip lights that come on one bay at a time and leave corners dark |
+| Light | None but his lamp and his shots, before and after. When she has rolled, grey light from outside comes in at the torn lock, a third of the way along the Gangway |
 | Air | Dust that hangs along the real vertical, so you can see the ship is wrong |
 | Big things | A corridor the length of the ship. Hold Four. The bridge with everyone at their station |
 | Props | Bunks on the wall, made. Cups slid into one corner. Eighteen-drawer racks. A letter with no name on it |

@@ -13,6 +13,8 @@ soft one that moves.
 | **Follow** | 6 to 12 | It goes too far. Weight, cloth and cord catch up |
 | **Settle** | 10 to 40 | It gets its balance back. **This is the opening** |
 
+**Bosses are slower to read, so give more.** Gather 24 to 45, and an opening of at least 30, most of them 50 or more. The number for each attack is in [BOSSES.md](BOSSES.md).
+
 His gather is almost nothing, because the player already decided. A foe's is long, because the player has to.
 
 ## Weight

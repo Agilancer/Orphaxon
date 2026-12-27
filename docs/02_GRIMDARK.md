@@ -64,6 +64,7 @@ says the name, it has failed, however good it is.
 | Eagles, wings, laurels, wax seals, scrolls, scripture on armour | A stencilled number, a maker's plate, tape with handwriting on it |
 | Robes, hoods, censers, candles, monks, priests, choirs in Latin | Overalls, aprons, lab coats. Lamps with a cable |
 | Huge round shoulder balls, a chest like a barrel, a small head | He is lean. Shoulders are layered blades that lie along the arm |
+| The lean ones too: tall crested helms with a smooth blank face, coloured gems set in armour, sashes, leaf-shaped blades | This is the way **our hero** could drift, so watch it. His helm is bolted, chipped and broken on one side; the visor is a work light; there is a stump under the cannon and rags at his back. If a drawing of him is clean, even and elegant, it is wrong |
 | Backpack with vents and exhaust stacks | Two cords and a rag. His back is thin and open |
 | Boxy bolt guns, chainsaw swords, banners on poles | An arm that ends in two tines with light between |
 | Red robes with brass cogs, tubes into a hood | Rust, grease, a hi-vis stripe worn grey |

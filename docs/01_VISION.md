@@ -17,26 +17,26 @@ and a map that keeps folding back on itself as he learns to move.
 
 ## How big
 
-Big enough to get lost in, small enough to finish. These numbers come out of `design/solve.mjs`, not out of hope.
+Big enough to get lost in, small enough to finish. These numbers come out of `design/solve.mjs`, except the hours.
 
 | | |
 |---|---|
 | Areas | 12, one boss each |
-| Rooms | 142, on 710 screens (a screen is 640 x 360) |
-| Doors | 151 |
+| Rooms | 143, on 722 screens (a screen is 640 x 360) |
+| Doors | 164, of which 23 cross from one area to another |
 | Finds that open the way | 12, and 2 that only help |
 | Energy cells | 12, one hidden in each area |
 | Packs of rounds | 24, two an area on average |
 | Tins (a name, someone to take home) | 24, two an area |
-| Places to save | 17, with a retry at every boss door |
-| First play | 8 to 10 hours. This is a target, not a measurement |
-| Everything found | 13 to 15 hours, also a target |
+| Places to save | 18, with a retry at every boss door |
+| First play | About 7 to 9 hours. A target. One critic walked the plan on paper and made it 6½ to 8 |
+| Everything found | About 12 hours, also a target |
 | Shortest way through the locks | 11 finds and 10 bosses |
 
 For scale: Super Metroid and Dread each take most people about that long. Vesperwrithe is several times larger and is meant to
 be. **Do not add an area.** If something new is wanted, it replaces something.
 
-A room should take 40 seconds to 3 minutes the first time. An area should take 35 to 50 minutes, counting the return.
+A room should take 15 to 90 seconds the first time. An area should take 30 to 45 minutes, counting the return.
 
 ## What it is made of
 
@@ -48,7 +48,7 @@ A room should take 40 seconds to 3 minutes the first time. An area should take 3
 
 ## Where it stands
 
-Built: five rooms, four foes, a rival, the hero, the ship, the gore, all in the new style. Planned and proved: the other 137.
+Built: five rooms, four foes, a rival, the hero, the ship, the gore, all in the new style. Planned and proved: 143 rooms, which will replace those five.
 [HANDOFF.md](../HANDOFF.md) says exactly which is which. Never describe the plan as if it were the game.
 
 ## The Velscour tie

@@ -47,13 +47,13 @@ Runs everything below. About two minutes. `--quick` leaves out the last two, whi
 | `game/tools/phone.mjs [folder]` | Thumbs on glass, and how long a frame takes at a quarter of this machine's speed | 20 s |
 
 **About `phone.mjs`.** Its frame times are only true when the computer is doing nothing else. On a busy one the *original* game fails it too, by anything from
-5 to 62 ms. To ask "did I make it slower", use `pace.mjs`, which runs two copies turn about.
+5 to 62 ms. To ask "did I make it slower", use `pace.mjs`.
 
 | Also | What it is for |
 |---|---|
 | `game/tools/rig.mjs` | Not run by itself. It opens the game in a hidden Chrome with its clock in our hands: `open()`, `start(flags)`, `room(id, x, y)`, `step(n, keys)`, `shot(file)`. Every test above is built on it, and a new one should be |
 | `game/tools/jumps.mjs [speed ...]` | How high and how far he really gets. The locks in the world stand on it |
-| `game/tools/pace.mjs <other game folder>` | Is this slower than another copy? |
+| `game/tools/pace.mjs <other game folder> [--profile]` | Is this slower than another copy? Counts processor time, so a busy computer does not spoil it. One minute |
 
 ## See it
 

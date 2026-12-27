@@ -48,7 +48,7 @@ hit; return `false` to turn it away. `die()` starts the end. A boss then runs `a
 - **A foe:** the end of [art/ENEMIES.md](art/ENEMIES.md).
 - **A find:** a flag, a card in `CARD` in `ui.js`, an icon in `things.mjs`, then what it does in `player.js`.
 
-## Going from five rooms to 142
+## Going from five rooms to 143
 
 Measured, so nobody has to guess: the five rooms are 23 screens and 0.6 MB of pictures. The whole world at that rate is about **20 MB**, loaded a room at a time, and
 painting it all takes a few minutes. So rooms can go on being baked whole. **The size is not a problem.** Baking everything again and again is: each full bake adds up to 20 MB to
@@ -56,12 +56,42 @@ the history. Bake only what changed.
 
 What does have to change, in this order:
 
-1. **Rooms as data,** one file to an area, with a check that sizes and doors agree with `design/world.mjs`. `rooms.js` holds five by hand and would not be readable with 142.
+1. **Rooms as data,** one file to an area, with a check that sizes and doors agree with `design/world.mjs`. `rooms.js` holds five by hand and would not be readable with 143. The shape is below.
 2. **Finds as a list.** `missile` and `coils` are flags by name now. The plan has twelve, and each needs a card, an icon, a lock and a rule.
 3. **Doors that ask for any find,** in floors and ceilings as well as walls. Today a door is in a side wall, and is open or red.
 4. **Saves.** `orphaxon-2` holds room, flags and strength. Add rooms seen, finds, tins, pins, dead bosses, and a version number.
 5. **The map screen,** from `design/world.mjs`, with locks marked. Today it is drawn from tiles for five rooms placed by hand.
 6. **Loading ahead.** Fetch the rooms next door while he is in this one, so that no door waits.
+7. **New ground.** The engine has four tiles: air, rock, thin, hurts. The plan needs five more things, each with a test in `moves.mjs`:
+
+| | What it does | First needed |
+|---|---|---|
+| Slope | Up or down one tile in two. Until then a slope is a stair of single tiles | Tamar, Rendery |
+| Belt | Moves whatever stands on it, at a speed the room can change | Rendery; the Press Line |
+| Ice | He takes four tiles to stop | The Quiet |
+| Deep fluid | Stops him at the waist. With Ballast he walks in and through it | Low Water |
+| Moving floor | A cap, a ladle, a crate. Carries him, and never crushes him against rock | The Lung |
+
+### A room, as data
+
+*A proposal. Nothing reads this yet.*
+
+```js
+// game/rooms/lung.mjs
+export default {
+  L2: {
+    size: [4, 2],                       // screens; must agree with design/world.mjs
+    theme: 'garden',
+    rows: ['####…', '#...…'],           // one letter to a tile: # rock, . air, = thin, ~ hurts, / \\ slope, > < belt, * ice, w deep
+    doors: { L1: ['r', 36], L3: ['l', 18], L13: ['up', 60] },   // which wall, and the tile where the sill is
+    foes:  [['lumen', 58, 12]],
+    finds: [['cell', 44, 8]],
+    things: [['cap', 30, 34, { rise: 3, beat: 0 }]],
+  },
+};
+```
+
+The check to write with it: every room in the plan is there, at the right size; every door in the plan is there and no others; sills agree on both sides; every find is where the plan says.
 
 ## Traps
 

@@ -15,8 +15,8 @@ Lean, dark and damaged. He should look dangerous standing still. He is the last 
 | Chest | A narrow case around the reactor, with light running down the breastbone |
 | Waist | Thin. Dark weave shows. This is what makes him look fast |
 | Legs | Long shins, a pointed cap over each knee, small feet |
-| Right arm | The cannon: flat-sided, ending in **two tines** with light between them |
-| Left arm | A bare working hand in a dark glove. It is the only hand he has, and he uses it |
+| Right arm | The cannon: flat-sided, ending in **two tines** with teal light between them. The blade is drawn off the tines |
+| Left arm | A working hand in a dark glove, no plate on it. It is the only hand he has, and he uses it |
 | Back | Two cords from the nape, violet and gold, always moving; two **torn rags**, dark and heavier. No pack |
 
 ## Colour
@@ -43,8 +43,8 @@ must read as a black shape. If a pose does not read, change the pose and not the
 - **Run:** long low stride, head still, cords straight back.
 - **Jump:** knees up, cannon out for balance. The second jump throws light off the boots.
 - **Long fall:** *to make:* arms open, rags up, after five tiles.
-- **Counter:** two frames, blade of light from the elbow, everything else still. It is the best moment in the game. The game stops
-  for nine frames, then runs slow for half a second.
+- **Counter:** the cannon arm comes over, and gold light runs off the tines in one crescent. Two frames, everything else still. The game stops
+  for nine steps, then runs slow for half a second.
 - **Hurt:** he folds toward the hit and **bleeds red**. He is a man in there.
 - **Death:** eleven frames, and he bleeds a great deal.
 

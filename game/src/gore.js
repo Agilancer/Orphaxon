@@ -27,5 +27,5 @@ export function step() {
     if (floor && b.vy > 0) { const y = Math.floor((ny + 4) / T) * T; land(b.x, y + 1, 0, 1, true); if (b.vy > 3) { land(b.x + rnd(-5, 5), y + 1, 0, 1, true); bleed(b.x, y - 3, 4, { a: -1.57, w: 1.2, v: 2 }); if (b.vy > 4.5 && chance(0.5)) sfx('splat', pan(b.x), 0.22); } b.y = y - 4; b.vy *= -0.3; b.vx *= 0.62; b.vr *= 0.5; if (Math.abs(b.vy) < 0.7) { b.rest = true; b.r = Math.round(b.r) % 8; } } else if (b.vy < 0 && solidAt(b.x, ny - 4)) { land(b.x, ny - 4, 0, -1, true); b.vy *= -0.2; } else b.y = ny; if (b.t > 500) b.rest = true; } }
 const onwallHit = (b) => land(b.x + Math.sign(b.vx) * 5, b.y, b.vx, 0, true);
 export const drawBack = () => { const k = kept[W.room]; if (k) view(k.back[0]); };
-export const drawOn = () => { const k = kept[W.room]; if (k) view(k.on[0]); for (const b of gibs) S('things', b.k, b.r, b.x, b.y); };
+export const drawOn = () => { const k = kept[W.room]; if (k) view(k.on[0]); for (const b of gibs) S('things', b.rest ? b.k.replace('gib_', 'gibd_') : b.k, b.r, b.x, b.y); };
 export const drawAir = () => { for (const b of drops) { const x = Math.round(b.x - CX), y = Math.round(b.y - CY); g.fillStyle = RED[b.c]; if (Math.abs(b.vy) > 3.4) g.fillRect(x, y - 1, b.s, b.s + 2); else if (Math.abs(b.vx) > 3) g.fillRect(x - 1, y, b.s + 2, b.s); else g.fillRect(x, y, b.s, b.s); } };

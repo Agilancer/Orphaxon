@@ -27,14 +27,16 @@ Every picture is painted from the ramps in `game/art/pal.mjs` and nothing else. 
 [pictures/palette.png](pictures/palette.png). To add a colour, add a ramp, dark to light, seven steps, whose shadows lean to plum
 or night blue.
 
+Ramps have six to nine steps. **Step numbers on every page are for a ramp of seven:** 0 is the darkest and 6 the lightest. On a longer or shorter one, keep the place and not the number.
+
 **Shares of the screen**
 
 | Share | What | From the ramp |
 |---|---|---|
 | 75 to 87% | dark: the back, the far rock, the space around | steps 0 to 2 |
 | 11 to 20% | middle: footing, foes, props | steps 2 to 4 |
-| 2 to 5% | light: edges he can stand on, faces of things that matter | steps 4 to 5 |
-| Under 1% | burning: his visor, a live eye, a lamp, a find | the top step |
+| 2 to 5% | light: edges he can stand on, faces of things that matter | steps 4 to 6 |
+| Under 1% | burning: his visor, a live eye, a lamp, a find | the top step of a light ramp: `visor`, `gold`, `ember`, `glow` |
 
 Measure it: `node game/tools/values.mjs picture.png grey.png`. Past 88% dark, a room is too dark, however good it looks in a dark
 room on a good screen. The Creche was at 93 and had to be lifted. The Glare and the Stump are the other way up.
@@ -44,13 +46,13 @@ room on a good screen. The Creche was at 93 and had to be lifted. The Glare and 
 | Colour | Means |
 |---|---|
 | Violet and gold | Him, his ship, and what was made for him |
-| Teal, burning | His sight, his strength, somewhere safe |
+| Teal, burning | His sight, his strength, somewhere safe. The gills in the Lung are lit teal and mean nothing: keep them dimmer than he is |
 | Red, wet | Blood. Living nerve. A door that needs Marrow Rounds |
-| Gold on a nerve | A ganglion: it can be caught with the Lash |
+| Gold on a nerve | A ganglion: it can be caught with the Lash. The bands along an ordinary nerve are dull bone, never gold |
 | Acid green | It will hurt you, and it came out of an animal |
 | Orange, burning | It will hurt you, and it is heat |
-| White | The Glare and the Stump, and nothing else in the game |
-| Pink | A lure. Something wants you to come closer |
+| White, in any amount | The Glare and the Stump. Elsewhere white is small and brief: the hit flash, a Stillshot, the lamp on the Night Desk, clean tile in the Wash House |
+| Pink | Alive, and wants you closer: a Lumen, its puffs, whatever it is dangling |
 
 ## 3. Values: how it stays readable while dark
 
@@ -61,7 +63,7 @@ This is where dark games fail. Check it on every picture, in grey.
 3. No thing in the back is as light as the lightest part of a foe.
 4. He can be found in half a second in a screenshot shrunk to 320 wide. So can every foe.
 5. A shot aimed at him is the brightest moving thing on the screen, with a dark edge round it.
-6. Blood that has landed is **dark** (steps 0 to 2). Only blood in the air is bright. Otherwise a fight paints out its own floor.
+6. Blood **and gibs** that have come to rest are **dark** (steps 0 to 2). They are bright only in the air. Otherwise a fight paints out its own floor.
 
 The Glare and the Stump turn this over: the back is light and the footing is dark. Rules 1, 4 and 5 still hold.
 
@@ -77,8 +79,8 @@ The Glare and the Stump turn this over: the back is light and the footing is dar
 | Rock | Broken slabs that lie along one direction in each area | It was cut |
 
 **Size.** He is 64 px, four tiles. A door is 64 px of opening. A rail is at 34. A chair seat is at 16. A lamp hangs at 110 or more.
-A person is about 58. The smallest foe comes to his knee. A boss is between one and a half and six times his height, except the
-Heir, who is exactly his size.
+A person is about 58. The smallest foe comes to his knee. A boss is between one and a half and six times his height. Four are not,
+and the reasons are in [art/BOSSES.md](art/BOSSES.md).
 
 ## 5. Menace, on a dial
 

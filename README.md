@@ -17,7 +17,7 @@ then open http://localhost:8123. The controls are in [game/README.md](game/READM
 
 ## How far along it is
 
-Five rooms, four foes and a rival can be played now. The full game is planned: twelve areas, twelve bosses, 142 rooms. The plan is drawn, and proved by a program that it can be finished.
+Five rooms, four foes and a rival can be played now. The full game is planned: twelve areas, twelve bosses, 143 rooms. The plan is drawn, and proved by a program that it can be finished.
 
 [![The planned world](docs/world/map.png)](docs/world/WORLD.md)
 

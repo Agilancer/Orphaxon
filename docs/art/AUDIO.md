@@ -26,7 +26,7 @@ time to fight, a pulse comes in **under** what was already there.
 | The Creche | Forty hearts | His four notes, played back wrong | They all come together |
 | The Stump | Nothing at all | Nothing | Every one of the above |
 
-**His four notes** are the only tune in the game. They turn up whole just once, at the end, on the pad.
+**His four notes** are the game's tune, and turn up whole just once, at the end, on the pad. Low Water and the Loom each have a scrap of someone else's, with notes missing. Nothing else has a tune.
 
 ## Things that must be heard
 
