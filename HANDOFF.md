@@ -48,10 +48,9 @@ By area. Take a line out when it is done.
 - The rooms are laid out by rule. The first room of each area and every place a find is first needed should be drawn by hand.
 - New foes have two frames to a tell and two to an attack. They want more, and their own deaths.
 - Some areas share songs or have a simple one.
-- Painting new pieces of a room still drops a frame now and then at a quarter of this computer's speed. Not tried on a real phone.
+- **`phone.mjs` fails its frame times.** At a quarter of this computer's speed a usual frame takes under 1 ms, but painting a new piece of a room makes about one in fifty take 17 to 51 ms. Pieces of 64 px instead of 128 were tried and were worse. Painting in a worker is the next thing to try. Not tried on a real phone.
 - The Unstring card says how, but nothing shows him the first time where to use it.
 - *(world)* If he can jump at the Overrun's 6 px a step he covers about 18 tiles, or 34 with the Coils, and passes Lash gaps of 24. End the run at the lip, or teach the solver that way across.
-- `phone.mjs` fails its frame times on a busy computer, and did for the game before this work too (run in turn with it, four times: the two are alike). It has **not** passed since: the computer was never idle. Nobody has tried it on a real phone.
 - There is no setting to turn blood off.
 - No foe shows whether it can be countered. The glint in [docs/art/ENEMIES.md](docs/art/ENEMIES.md) is not made.
 - The thread's run along the floor lies two pixels under the soles, so the footing hides it. Raise it (`game/art/dead.mjs`, the `2.2`).
