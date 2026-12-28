@@ -128,7 +128,7 @@ TH.creche = (r) => {
   let k = 0; for (const x of [6, 10.6, 15, 53, 57.4, 62]) { const al = x !== 15; set(back, dull(pod(al, x), 1), x * T, 30 * T + 1); if (al) lights.push([x * T, 27 * T, 54, 'red', 0.18]); k++; } for (const x of [11, 56]) { set(back, dull(pod(true, x), 1), x * T, 15 * T + 1); lights.push([x * T, 12 * T, 50, 'red', 0.18]); }
   const tiles = footing(r, th); ways(r, tiles, P.bone, P.gold, lights, P.gold); return { far, mid, back, tiles, front: new Img(w, h), lights, air: 'mote', tint: 'blood' };
 };
-const DIM = [P.glow[0], P.glow[0], P.glow[1], P.glow[1], P.glow[2], P.glow[2], P.glow[2]];
+export const DIM = [P.glow[0], P.glow[0], P.glow[1], P.glow[1], P.glow[2], P.glow[2], P.glow[2]];
 export function paint(id) { return TH[ROOMS[id].theme](ROOMS[id]); }
 
 export { port, torn, cut, lampAt, pod, vat, fan, crystal, grate, skullBeast };
