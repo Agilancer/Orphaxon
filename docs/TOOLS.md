@@ -33,7 +33,7 @@ Then open http://localhost:8123.
 node game/tools/check.mjs
 ```
 
-Runs everything below. About two minutes. `--quick` leaves out the last two, which need the machine to themselves.
+Runs everything below. About five minutes. `--quick` leaves out the last two, which need the machine to themselves.
 
 | Tool | What it proves | Alone |
 |---|---|---|
@@ -42,7 +42,9 @@ Runs everything below. About two minutes. `--quick` leaves out the last two, whi
 | `game/tools/reach.mjs` | Every door and item in the built rooms can be stood at | 30 s |
 | `game/tools/moves.mjs` | His moves, by the keys | 30 s |
 | `game/tools/fights.mjs [kind] [--good]` | Each foe against a plain player, or a careful one: what it did, how often it hit, how long it took. Fails if an attack is never used | 60 s |
-| `game/tools/through.mjs` | The game from first door to last word, on real saves | 30 s |
+| `game/tools/ways.mjs [room…] [-v] [-s]` | Every one of the 143 rooms can be crossed, and every find in it reached, with what the plan says he has. `-v` prints a room that fails, `-s` where he can stand. No browser | 10 s |
+| `game/tools/rules.mjs [bosses\|locks\|doors\|exits\|moves\|saves]` | In the real game: every boss wakes, hits, dies and leaves its find; every lock holds and opens; every way in and out works by the keys; each ability does its job; a save comes back. Six parts, best run side by side | 60 s |
+| `game/tools/tour.mjs [room…] [--shot folder]` | Walks into every room and lets it run. Reports anything that throws or falls out of the world. With `--shot`, a picture of each | 80 s |
 | `game/tools/live.mjs` | On the real clock with sound: sixty a second, every sound plays, nothing too loud | 20 s |
 | `game/tools/phone.mjs [folder]` | Thumbs on glass, and how long a frame takes at a quarter of this machine's speed | 20 s |
 
@@ -97,3 +99,10 @@ The first Orphaxon was a 3D game in Godot, with models made in Tripo. It was thr
 
 None was used for anything in this game. If one is ever wanted: the owner has to say yes to **each** call first, after being told the tool, its settings and what it is likely to
 cost. Then the prompt and the settings go in the repository.
+
+## Make the big world
+
+| Tool | What it does |
+|---|---|
+| `game/tools/plan.mjs` | Writes `game/src/plan.js` from `design/world.mjs` and `design/plan.mjs`. **Run it after changing either,** then `ways.mjs`. Never edit `plan.js` by hand |
+| `game/tools/bake.mjs set_<area>` | One area's walls, floors and props, from `game/art/sets.mjs`. Also `common` (locks, people, map desk), `foes`, `finds`, `clinker`, and `lord_<boss>`, one sheet to a boss, from `game/art/foes.mjs`. Several names at once are painted side by side |

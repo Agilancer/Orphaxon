@@ -12,6 +12,12 @@ Plain JavaScript modules. No libraries, no build. `game/index.html` loads `game/
 | `player.js` | The hero. **Every number in it was chosen by hand and tested. Change one at a time** |
 | `foes.js` | Gnawl, Lumen, Haulback, Threnody |
 | `heir.js` | The Heir, which moves as he does and plans with a jump map |
+| `plan.js` | **Made by a tool.** The world as the game reads it: areas, rooms, doors, finds, bosses |
+| `build.js` | Makes a room's grid from the plan: floors, climbs, doors, foes, finds. The same every time |
+| `big.js` | Paints a big room in the browser, 128 px at a time, from the area's set |
+| `locks.js` | What each lock is, what opens it, and what it says |
+| `beasts.js` | The 28 new foes: one table of numbers, six ways to behave |
+| `lords.js` | The nine new bosses |
 | `gore.js` | Blood, gibs, stains |
 | `ui.js` | Letters, bars, map, menus, cards |
 | `audio.js` | Every sound and all the music |
@@ -49,6 +55,8 @@ hit; return `false` to turn it away. `die()` starts the end. A boss then runs `a
 - **A find:** a flag, a card in `CARD` in `ui.js`, an icon in `things.mjs`, then what it does in `player.js`.
 
 ## Going from five rooms to 143
+
+**Done,** on 27 December 2026, by making the rooms from the plan (`plan.js`, `build.js`, `big.js`). What follows is what was planned before; where it differs, the code is right.
 
 Measured, so nobody has to guess: the five rooms are 23 screens and 0.6 MB of pictures. The whole world at that rate is about **20 MB**, loaded a room at a time, and
 painting it all takes a few minutes. So rooms can go on being baked whole. **The size is not a problem.** Baking everything again and again is: each full bake adds up to 20 MB to

@@ -43,9 +43,11 @@ From the top of the repository:
 
 ```
 node game/tools/serve.mjs            play, at http://localhost:8123
-node game/tools/check.mjs            every check, about two minutes
+node game/tools/check.mjs            every check, about five minutes
 node game/tools/bake.mjs <names>     paint what you changed, then commit the pictures too
-node design/solve.mjs                prove the world after changing design/world.mjs
+node design/solve.mjs                prove the world after changing design/world.mjs,
+node game/tools/plan.mjs             then hand it to the game,
+node game/tools/ways.mjs             and walk every room
 ```
 
 Needs Node, Chrome, and Playwright installed globally.
