@@ -19,17 +19,11 @@ Play it: `node tools/serve.mjs`, then open http://localhost:8123. Any static web
 
 On a phone, hold it sideways: the left thumb runs and aims, the right has the buttons.
 
-## How it is made
+## The rest
 
-`art/` paints every picture from the colour ramps in `art/pal.mjs`: figures are solid forms turned into pixels one
-ramp colour at a time (`vol.mjs`), rooms are painted from the same grid the game stands on (`src/rooms.js`).
-`node tools/bake.mjs` paints it all again in a few seconds; name a sprite or a room to paint only that.
+How the code is laid out is in [../docs/CODE.md](../docs/CODE.md). Every tool, and every check, is in [../docs/TOOLS.md](../docs/TOOLS.md). How it should look is in
+[../docs/04_STYLE_GUIDE.md](../docs/04_STYLE_GUIDE.md).
 
-`src/engine.js` screen, clock, input. `world.js` collision, camera, light, shots. `player.js` the hero. `foes.js` four
-foes. `heir.js` the rival. `ui.js` letters, bars, map, menus. `audio.js` all the sound, made as it plays.
-
-## Checks
-
-`reach.mjs` every door and item can be got to. `moves.mjs` his moves, by the keys. `fights.mjs` each foe against a plain
-player (`--good` for a careful one). `phone.mjs` thumbs, and frame time. `live.mjs` sound and frame rate. `film.mjs` a
-strip of stills from any moment. They need Playwright and Chrome.
+```
+node game/tools/check.mjs      every check, from the top of the repository
+```

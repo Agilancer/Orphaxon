@@ -1,24 +1,37 @@
 # Orphaxon
 
-A 2D action game after Metroid that runs in a browser: five rooms, five enemies, two bosses among them and a rival who moves the way you do. The engine, the art and the sound were all written for it. There is nothing to install and no build step.
+A 2D action game in a browser, after Super Metroid and Metroid Dread. A pilot goes back down a dead mine to find the people he promised to come back for. The engine, the art
+and the sound were all written for it. There is nothing to install and no build step.
 
-**Play it:** https://agilancer.github.io/Orphaxon/. On a phone, hold it sideways.
+**Play it:** https://agilancer.github.io/Orphaxon/. On a phone, hold it sideways. There is a lot of blood.
 
-**On your own machine**, with Node:
+![He lands](docs/pictures/berth.png)
+
+**On your own machine,** with Node:
 
 ```
 node game/tools/serve.mjs
 ```
 
-then open http://localhost:8123.
+then open http://localhost:8123. The controls are in [game/README.md](game/README.md).
 
-The controls, how it is made and how to check it are in [game/README.md](game/README.md).
+## How far along it is
+
+The whole world can be played, as a first pass: twelve areas, twelve bosses, 143 rooms. It is rough, and [HANDOFF.md](HANDOFF.md) says where.
+
+[![The planned world](docs/world/map.png)](docs/world/WORLD.md)
+
+## What is where
 
 | | |
 |---|---|
-| `game/` | the game, the scripts that paint it, and its checks |
-| `play/` | sends the old address on to the new game |
-| `story/` | the story and script written for the earlier 3D game |
-| `docs/tripo/` | the prompts behind that game's models |
+| [HANDOFF.md](HANDOFF.md) | Where it stands, and what comes next |
+| [CLAUDE.md](CLAUDE.md) | The way in for whoever builds the next part, and the list of all the documents |
+| `docs/` | The style guide, the directives, the world, the research, the tools |
+| `design/` | The world as data, the program that proves it, and the one that draws it |
+| `game/` | The game, what paints it, and its checks |
+| `story/` | What happened at the mine |
+| `docs/tripo/` | Prompts from an earlier 3D version. Not used |
+| `play/` | Sends the old address on to the game |
 
-The earlier game, in 3D and made in Godot, is in this repository's history: its last commit is `20c844f`.
+The 3D version, made in Godot, is in this repository's history up to `20c844f`.
